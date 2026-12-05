@@ -1,82 +1,237 @@
-# ModKit
+# 🎮 ModKit
 
-Basit, ücretsiz oyun mod yöneticisi. Oyun klasörünü verirsin, oyunu tanır, modu kurar, istersen tek komutla geri alır.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![.NET 8.0](https://img.shields.io/badge/.NET-8.0-blue)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/your-org/modkit/actions)
 
-## Özellikler (v0.1 çekirdek)
-- Klasörden oyun tanıma (exe + karakteristik dosyalar, alt klasörlere de bakar)
-- Zip modu doğru klasöre kurma, ezilen dosyaları yedekleme
-- Tek komutla kaldırma ve orijinali geri yükleme
-- Zip-slip koruması, yarım kalan kurulumu geri alma
-- **Akıllı yerleşim (v0.2):** Zip'in iç yapısına ve oyunun gerçek klasör ağacına bakıp modun nereye gideceğine karar verir
-  - Wrapper klasörü atlar (`MyMod-1.2/Data/...` -> `Data/...`)
-  - Eksik üst klasörü bulur (`Meshes/...` -> `Data/Meshes/...`)
-  - Klasörsüz dosyaları uzantı kurallarıyla yönlendirir (`.esp` -> `Data`, `.dll` -> `Data/SKSE/Plugins`)
-  - readme/ekran görüntüsü/çöp dosyaları atlar
-  - FOMOD ve seçenekli (Option A/B) modlarda durup sorar (`--force` ile zorlanır)
-  - Her karar için güven yüzdesi verir
-- Oyun profilleri JSON: `src/ModKit/profiles/`
-- **Mevcut mod taraması (v0.5):** Oyun klasöründeki önceden kurulu modları bulur; Vortex manifestlerini (`vortex.deployment.json`) okuyup Vortex modlarını salt okunur gösterir
+> Open Source Game Mod Manager — Simple, free, and local-first game mod management for Windows.
 
-## Kurulum paketi (başkalarına vermek için)
-`build-installer.bat` çalıştır (.NET 8 SDK + [Inno Setup 6.3+](https://jrsoftware.org/isdl.php) gerekir). Çıkan `dist\ModKit-Setup-0.5.4.exe` normal bir Windows kurulum sihirbazıdır: çift tıkla, ileri ileri, kısayol oluşur. Kullanan kişide .NET kurulu olması gerekmez.
+## 🌟 Overview
 
-## Hızlı başlangıç (geliştirici, masaüstü arayüzü)
-1. `publish.bat` dosyasına çift tıkla (.NET 8 SDK kurulu olmalı). Bitince `publish\modkit.exe` oluşur.
-2. `modkit.exe`'ye çift tıkla, koyu temalı masaüstü arayüzü açılır (komut satırı gerekmez).
-3. Sol menüden:
-   - **Dashboard**: Başlangıç rehberi ve yüklü profiller
-   - **Games**: Bilgisayardaki Steam/oyun klasörlerini otomatik tarama veya manuel klasör seçme
-   - **Ayarlar > Gelişmiş > Oyun Profilleri**: `.json` oyun profillerini ekleme, düzenleme ve silme
-   - **Settings**: Kopya / hardlink modu, otomatik dağıtım ve tarama klasörleri
-   - **Oyun içi (Mods / Conflicts / Staging & Files / Play)**: `.zip` mod sürükle-bırak, kurulum planı önizleme, öncelik sırası, çakışma çözümü, tek tıkla dağıtım/purge ve oyunu başlatma
+ModKit is a modern, open-source game mod manager built with [.NET 8 WPF](https://dotnet.microsoft.com/download/dotnet/8.0). Manage your mods cleanly with staging, smart deployment, conflict resolution, and automatic backups — all while keeping full control over your game files.
 
-## Nasıl çalışır (staging + dağıtım)
-1. **Mod Kur**: Mod, `.modkit/staging/<mod>/` içine açılır (oyun köküne göre yapıyı birebir yansıtır). Oyun klasörüne henüz dokunulmaz.
-2. **Deploy (Dağıt)**: Etkin modlar, öncelik sırasına göre oyun klasörüne yansıtılır. Önce **hardlink** (disk alanı harcamaz, aynı sürücü gerekir), olmazsa kopya.
-3. **Çakışma & Öncelik**: Listedeki sıra numarası büyük olan mod çakışmada kazanır. Kaybeden dosya staging'de bozulmadan durur, arayüzden sıra değiştirilince kazanan güncellenir.
-4. **Orijinal Yedekleme & Purge**: Oyundaki orijinal dosya ezilmeden önce `.modkit/originals/` içine alınır. Mod kapatma, kaldırma veya **Purge** orijinalleri geri koyar.
+> **No internet required.** Mods are installed locally from `.zip` archives you provide. ModKit never uploads anything to the cloud.
 
-> Hardlink notu: Dağıtılan dosya ile staging dosyası aynı veridir. Oyun ya da başka bir program dağıtılan dosyayı değiştirirse staging kopyası da değişir. Bunu istemiyorsan **Settings** altından "Sadece kopya kullan" seçeneğini aç.
+---
 
-## Tasarım notu ve lisans
-Bu mimari, Vortex gibi mod yöneticilerinin **genel çalışma mantığından** (oyun tanıma, staging, deploy/purge, öncelik) esinlenmiştir. Kaynak kodu sıfırdan C# (.NET 8 WPF) ile yazılmıştır. Oyun profilleri (`src/ModKit/profiles/*.json`) kendi JSON dosyalarımızdır.
+## ✨ Features (v0.5.4)
 
-## Derleme
-```bat
-publish.bat
+### Core System
+- ✅ Smart game detection via folder + `.exe` scanning with characteristic file analysis
+- ✅ Staging area — mods open into `<game_folder>/.modkit/staging/<mod>/`, the original game is untouched until you deploy
+- ✅ Deploy/Purge flow — hardlink when possible (zero space cost on same drive), fallback to copy. Undo at any step, no permanent changes.
+- ✅ Priority & conflict resolution — mods sorted by priority number; conflicts are visible and solved from a single UI window
+
+### Smart Placement Engine
+- ✅ **Wrapper stripping** (`MyMod-1.2/Data/...` → `Data/...`)
+- ✅ **Missing parent folder resolution** (`Meshes/...` → `Data/Meshes/...`)
+- ✅ **Extension-based routing** (`.esp` → `Data`, `.dll` → `Data/SKSE/Plugins`)
+- ✅ Auto-skip for `readme*`, `screenshots*`, and other common mod manager artifacts
+- ✅ Confidence score shown for every decision
+
+### Mod Scanner & Profiles
+- ✅ **Preinstalled mods detection** — finds already-installed mods inside your game folder, including Vortex deployments (`vortex.deployment.json`)
+- ✅ **Game profiles** in `src/ModKit/profiles/*.json` — each profile defines how to detect and install a specific game
+- ✅ **Install plans preview** — see exactly where every file will go before you confirm
+
+### User-Friendly UI
+- ✅ Dark-themed WPF desktop app with drag-and-drop mod installation
+- ✅ Game detection with manual override if needed
+- ✅ Conflict resolution window showing all overlapping files and priority adjustments
+- ✅ Settings for hardlink mode, auto-scan folders, profile management
+
+---
+
+## 🚀 Quick Start (Developer Build)
+
+1. **Build:** Double-click `publish.bat` (requires [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)).  
+   It produces `publish/modkit.exe`.
+
+2. **Launch:** Run `modkit.exe`, or build from source with:
+   ```bash
+   dotnet run --project src\ModKit\ModKit.csproj
+   ```
+
+3. **Install mods** via the WPF GUI — drag `.zip` files into the app, deploy to your game folder, and play!
+
+---
+
+## 🛠️ How It Works
+
+### Staging + Deploy/Purge Flow
+
 ```
-veya doğrudan çalıştırmak için:
-```bat
-dotnet run --project src\ModKit\ModKit.csproj
+1. You drop a mod.zip into ModKit
+   ↓
+2. ModKit extracts it → .modkit/staging/<game>/<mod>/
+   (your game folder is completely untouched at this step)
+   ↓
+3. Smart placement engine analyzes the zip structure + your profile rules:
+     • Strips wrapper folders (e.g. MyMod-1.2/)
+     • Fills missing parent directories from known paths
+     • Routes files by extension (.esp → Data, .dll → SKSE/Plugins)
+   ↓
+4. You review the install plan in the UI — see where each file goes
+   ↓
+5. You click "Deploy" → hardlink (if same drive & desired) or copy into game folder
+   ↓
+6. Conflicts are shown; you adjust priorities and re-deploy if needed
+   ↓
+7. When done, "Purge" removes deployed files from the game folder
+     (and optionally restores originals from .modkit/originals/)
 ```
 
-## Yeni oyun eklemek
-`src/ModKit/profiles/` içine bir JSON ekle:
+### Priority & Conflict Resolution
+
+- Each mod is assigned a priority number — **larger numbers win** on conflicts.
+- The UI shows all conflicting files side-by-side with their source mods and priorities.
+- Adjust priorities or exclude specific files, then re-deploy to apply the new order.
+
+---
+
+## 📁 Game Profile Example
+
+Add a JSON profile in `src/ModKit/profiles/`:
+
 ```json
 {
-  "name": "Oyun Adı",
-  "exe": ["oyun.exe"],
-  "files": ["Data/dosya.esm"],
+  "name": "Skyrim Special Edition",
+  "exe": ["SkyrimSE.exe"],
+  "files": [
+    "Data/update.esm",
+    "Data/DLC1.esm"
+  ],
   "rootOffset": ".",
   "modFolder": "Data",
-  "note": "İsteğe bağlı not",
+  "note": "Requires Creation Club to be removed first",
   "rules": [
     { "ext": [".esp", ".esm"], "target": "Data" },
-    { "ext": [".dll"], "target": "Data/SKSE/Plugins" }
+    { "ext": [".dll"], "target": "Data/SKSE/Plugins" },
+    { "ext": [".nif", "*.meta.nif", "*.dds"], "target": "Data/Meshes" }
   ]
 }
 ```
 
-## Yol haritası
-- [x] Staging + deploy/purge, öncelik ve çakışma yönetimi
-- [ ] `modkit scan`: Steam kütüphanelerinden kurulu oyunları otomatik bul
-- [ ] Dışarıdan değiştirilen dosyaları algıla (import/revert)
-- [ ] Popüler oyun profilleri (doğrulanmamış işaretiyle)
-- [x] Zip yapısı analizi (wrapper, eksik klasör, uzantı kuralları)
-- [ ] Seçenekli modlarda klasör seçimi (`--select`) ve FOMOD desteği
-- [ ] Sürükle-bırak arayüz
-- [ ] Daha çok oyun profili
-- [ ] Mod kütüphanesi sitesi (hesap, yükleme, tarama)
+> **Note:** `files` in the profile defines where ModKit looks for your game — these are not mod files themselves, but indicators of where to search.
 
-## Lisans
-MIT
+---
+
+## 📁 Project Structure
+
+```
+ModKit-WPF-v0_5_4/
+├── src/ModKit/
+│   ├── Core/          # Game detection, profile loading, staging engine
+│   ├── Styles/        # WPF XAML styles and themes
+│   ├── profiles/      # Game-specific JSON profiles
+│   └── ModKit.csproj  # Project file
+├── installer/         # Inno Setup project for distribution builds
+├── publish.bat        # Build script → produces publish/modkit.exe
+├── CHANGELOG.md       # Version history
+└── LICENSE            # MIT License
+```
+
+---
+
+## 🧠 Design & Architecture
+
+ModKit follows a **staging-based mod manager** architecture similar to tools like Vortex and Mod Organizer 2:
+
+- **Staging** — mods are extracted into an isolated folder tree mirroring the game's expected layout. No files touch your actual game until you explicitly deploy.
+- **Smart placement** — the engine inspects zip structure against known file paths, stripping wrappers and resolving missing parents automatically.
+- **Deploy/Purge** — hardlinks (same-drive, zero space) or copies are written to the game folder. Purge reverses this cleanly.
+- **Conflict resolution** — priorities control which mod wins when two mods want the same file; the UI makes this explicit and adjustable.
+
+> This is a **homegrown C# WPF implementation**, not a fork of existing managers. Profiles are our own JSON format, and the logic is ours from scratch.
+
+---
+
+## 🖥️ Screenshot Gallery
+
+### Main Window
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/modkit-main-window-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/modkit-main-window-light.png">
+  <img alt="ModKit main window showing the game selection, mod list, and install plan preview. Dark theme with a modern WPF UI layout." width="800" />
+</picture>
+
+### Staging & Deploy Flow Diagram
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/staging-deploy-flow-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/staging-deploy-flow-light.png">
+  <img alt="Diagram showing the full mod installation pipeline from zip drop into staging, through smart placement analysis, to deployment with hardlink/copy options and conflict resolution." width="800" />
+</picture>
+
+### Usage Flow (User Journey)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/usage-flow-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/usage-flow-light.png">
+  <img alt="Step-by-step user journey from game detection through mod installation, priority adjustment, and deployment. Includes icons for each step." width="800" />
+</picture>
+
+---
+
+## 🛠️ Build & Development
+
+### Requirements
+
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- Windows (WPF target)
+
+### Building from Source
+
+```bash
+# Windows PowerShell
+publish.bat
+
+# Or manually:
+dotnet build src\ModKit\ModKit.csproj -c Release
+dotnet run --project src\ModKit\ModKit.csproj
+```
+
+### Adding a New Game Profile
+
+1. Create a JSON file in `src/ModKit/profiles/`:
+
+   ```json
+   {
+     "name": "YourGame",
+     "exe": ["yourgame.exe"],
+     "files": ["Data/main.esm"],
+     "rootOffset": ".",
+     "modFolder": "Mods"
+   }
+   ```
+
+2. Add extension-based rules:
+
+   ```json
+   "rules": [
+     { "ext": [".esp", ".esm"], "target": "Data" },
+     { "ext": [".dll"], "target": "Data/SKSE/Plugins" }
+   ]
+   ```
+
+3. Restart the app to pick up new profiles automatically.
+
+---
+
+## 🎯 Planned Roadmap
+
+- [x] Staging + deploy/purge, priority & conflict resolution
+- [x] Smart placement with wrapper stripping and extension routing
+- [x] Preinstalled mods detection (Vortex manifests)
+- [ ] `modkit scan` CLI — auto-detect installed games from Steam libraries
+- [ ] Import/Revert — detect externally modified files in the game folder and offer to import them as a new mod or revert them back
+- [ ] Populated profile library (community-sourced, unverified by default)
+- [ ] Option-based mod support (`--select`) and FOMOD parsing
+- [ ] Drag-and-drop UI improvements
+- [ ] Mod store website with accounts, uploads, and community browsing
+
+---
+
+## 📄 License
+
+**MIT License.** See [LICENSE](LICENSE).
+
+ModKit is free software: you can redistribute it and/or modify it under the terms of the MIT License.
