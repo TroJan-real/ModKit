@@ -1,0 +1,13 @@
+{
+  "name": "The Witcher 3",
+  "exe": [
+    "witcher3.exe"
+  ],
+  "files": [
+    "content"
+  ],
+  "rootOffset": "../..",
+  "modFolder": "mods",
+  "note": "Menü/script modları ayrıca dlc veya bin klasörü isteyebilir; mod açıklamasına bak.",
+  "steamAppId": "292030"
+}

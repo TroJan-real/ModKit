@@ -1,0 +1,8679 @@
+[
+  {
+    "name": "7 Days to Die",
+    "exe": [
+      "7DaysToDie.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "251570"
+  },
+  {
+    "name": "A Hat in Time",
+    "exe": [
+      "HatinTimeGame.exe"
+    ],
+    "files": [],
+    "modFolder": "HatinTimeGame/Mods",
+    "rules": [],
+    "steamAppId": "253230"
+  },
+  {
+    "name": "A Quiet Place: The Road Ahead",
+    "exe": [
+      "AQuietPlace.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2233120"
+  },
+  {
+    "name": "Abiotic Factor",
+    "exe": [
+      "AbioticFactor-Win64-Shipping.exe",
+      "AbioticFactor.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "427410"
+  },
+  {
+    "name": "Ace Combat 7: Skies Unknown",
+    "exe": [
+      "Ace7.exe"
+    ],
+    "files": [],
+    "modFolder": "Game/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "502500"
+  },
+  {
+    "name": "AEW: Fight Forever",
+    "exe": [
+      "AEWFF-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1913210"
+  },
+  {
+    "name": "Against the Storm",
+    "exe": [
+      "Against the Storm.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1336490"
+  },
+  {
+    "name": "Age of Empires II: Definitive Edition",
+    "exe": [
+      "AoE2DE_s.exe"
+    ],
+    "files": [],
+    "modFolder": "mods/local",
+    "rules": [],
+    "steamAppId": "813780"
+  },
+  {
+    "name": "Age of Empires III: Definitive Edition",
+    "exe": [
+      "AoE3DE_s.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "933110"
+  },
+  {
+    "name": "Age of Empires IV",
+    "exe": [
+      "RelicCardinal.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1466860"
+  },
+  {
+    "name": "Age of Mythology: Retold",
+    "exe": [
+      "AoMRT_s.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1934680"
+  },
+  {
+    "name": "Age of Wonders 4",
+    "exe": [
+      "AOW4.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1669000"
+  },
+  {
+    "name": "AI Limit",
+    "exe": [
+      "AI-LIMIT.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2407270"
+  },
+  {
+    "name": "Alien: Isolation",
+    "exe": [
+      "AI.exe"
+    ],
+    "files": [],
+    "modFolder": "DATA",
+    "rules": [],
+    "steamAppId": "214490"
+  },
+  {
+    "name": "Aliens: Dark Descent",
+    "exe": [
+      "ASF-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1150440"
+  },
+  {
+    "name": "Aliens: Fireteam Elite",
+    "exe": [
+      "Endeavor-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1549970"
+  },
+  {
+    "name": "American Truck Simulator",
+    "exe": [
+      "amtrucks.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "270880"
+  },
+  {
+    "name": "Amnesia: Rebirth",
+    "exe": [
+      "AmnesiaRebirth.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "999220"
+  },
+  {
+    "name": "Amnesia: The Bunker",
+    "exe": [
+      "AmnesiaTheBunker.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1944430"
+  },
+  {
+    "name": "Amnesia: The Dark Descent",
+    "exe": [
+      "Amnesia.exe"
+    ],
+    "files": [],
+    "modFolder": "custom_stories",
+    "rules": [],
+    "steamAppId": "57300"
+  },
+  {
+    "name": "Among Us",
+    "exe": [
+      "Among Us.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "945360"
+  },
+  {
+    "name": "Ancestors: The Humankind Odyssey",
+    "exe": [
+      "Ancestors-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "536270"
+  },
+  {
+    "name": "Anno 1800",
+    "exe": [
+      "Anno1800.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "916440"
+  },
+  {
+    "name": "Another Crab's Treasure",
+    "exe": [
+      "AnotherCrabsTreasure.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1887840"
+  },
+  {
+    "name": "Ape Out",
+    "exe": [
+      "ApeOut.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "447150"
+  },
+  {
+    "name": "ARK: Survival Ascended",
+    "exe": [
+      "ArkAscended.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2399830"
+  },
+  {
+    "name": "ARK: Survival Evolved",
+    "exe": [
+      "ShooterGame.exe"
+    ],
+    "files": [],
+    "modFolder": "ShooterGame/Content/Mods",
+    "rules": [],
+    "steamAppId": "346110"
+  },
+  {
+    "name": "Arma 3",
+    "exe": [
+      "arma3_x64.exe",
+      "arma3.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "107410"
+  },
+  {
+    "name": "Arma Reforger",
+    "exe": [
+      "ArmaReforgerSteam.exe"
+    ],
+    "files": [],
+    "modFolder": "addons",
+    "rules": [],
+    "steamAppId": "1874880"
+  },
+  {
+    "name": "Armored Core VI: Fires of Rubicon",
+    "exe": [
+      "armoredcore6.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1888160"
+  },
+  {
+    "name": "Ashen",
+    "exe": [
+      "Ashen-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "649950"
+  },
+  {
+    "name": "Assassin's Creed Odyssey",
+    "exe": [
+      "ACOdyssey.exe"
+    ],
+    "files": [],
+    "modFolder": "ForgerPatches",
+    "rules": [],
+    "steamAppId": "812140"
+  },
+  {
+    "name": "Assassin's Creed Origins",
+    "exe": [
+      "ACOrigins.exe"
+    ],
+    "files": [],
+    "modFolder": "ForgerPatches",
+    "rules": [],
+    "steamAppId": "582160"
+  },
+  {
+    "name": "Assassin's Creed Valhalla",
+    "exe": [
+      "ACValhalla.exe"
+    ],
+    "files": [],
+    "modFolder": "ForgerPatches",
+    "rules": [],
+    "steamAppId": "2208920"
+  },
+  {
+    "name": "Assetto Corsa",
+    "exe": [
+      "acs.exe"
+    ],
+    "files": [],
+    "modFolder": "content",
+    "rules": [],
+    "steamAppId": "244210"
+  },
+  {
+    "name": "Assetto Corsa Competizione",
+    "exe": [
+      "AC2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "805550"
+  },
+  {
+    "name": "Astroneer",
+    "exe": [
+      "Astro-Win64-Shipping.exe",
+      "Astro.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "361420"
+  },
+  {
+    "name": "Atelier Ryza: Ever Darkness & the Secret Hideout",
+    "exe": [
+      "Atelier_Ryza.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [],
+    "steamAppId": "1121560"
+  },
+  {
+    "name": "Atomic Heart",
+    "exe": [
+      "AtomicHeart-Win64-Shipping.exe",
+      "AtomicHeart.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "668580"
+  },
+  {
+    "name": "Atomicrops",
+    "exe": [
+      "Atomicrops.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "757320"
+  },
+  {
+    "name": "Avorion",
+    "exe": [
+      "Avorion.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "445220"
+  },
+  {
+    "name": "Avowed",
+    "exe": [
+      "Avowed-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2457220"
+  },
+  {
+    "name": "Back 4 Blood",
+    "exe": [
+      "Back4Blood.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "924970"
+  },
+  {
+    "name": "Backpack Battles",
+    "exe": [
+      "BackpackBattles.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2427700"
+  },
+  {
+    "name": "Balatro",
+    "exe": [
+      "Balatro.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "2379780"
+  },
+  {
+    "name": "Baldur's Gate 3",
+    "exe": [
+      "bg3.exe",
+      "bg3_dx11.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [],
+    "steamAppId": "1086940"
+  },
+  {
+    "name": "Baldur's Gate: Enhanced Edition",
+    "exe": [
+      "Baldur.exe"
+    ],
+    "files": [],
+    "modFolder": "override",
+    "rules": [],
+    "steamAppId": "228280"
+  },
+  {
+    "name": "Banishers: Ghosts of New Eden",
+    "exe": [
+      "Banishers-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1493640"
+  },
+  {
+    "name": "Barotrauma",
+    "exe": [
+      "Barotrauma.exe"
+    ],
+    "files": [],
+    "modFolder": "LocalMods",
+    "rules": [],
+    "steamAppId": "602960"
+  },
+  {
+    "name": "Batman: Arkham Asylum",
+    "exe": [
+      "ShippingPC-BmGame.exe"
+    ],
+    "files": [],
+    "modFolder": "BmGame",
+    "rules": [],
+    "steamAppId": "35140"
+  },
+  {
+    "name": "Batman: Arkham City",
+    "exe": [
+      "BatmanAC.exe"
+    ],
+    "files": [],
+    "modFolder": "BmGame",
+    "rules": [],
+    "steamAppId": "200260"
+  },
+  {
+    "name": "Batman: Arkham Knight",
+    "exe": [
+      "BatmanAK.exe"
+    ],
+    "files": [],
+    "modFolder": "DLC",
+    "rules": [],
+    "steamAppId": "208650"
+  },
+  {
+    "name": "Battle Brothers",
+    "exe": [
+      "BattleBrothers.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "365360"
+  },
+  {
+    "name": "BattleTech",
+    "exe": [
+      "BattleTech.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "637090"
+  },
+  {
+    "name": "BeamNG.drive",
+    "exe": [
+      "BeamNG.drive.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "284160"
+  },
+  {
+    "name": "Beat Saber",
+    "exe": [
+      "Beat Saber.exe"
+    ],
+    "files": [],
+    "modFolder": "Plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "plugins"
+      }
+    ],
+    "steamAppId": "620980"
+  },
+  {
+    "name": "Besiege",
+    "exe": [
+      "Besiege.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "346010"
+  },
+  {
+    "name": "Binding of Isaac: Rebirth",
+    "exe": [
+      "isaac-ng.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "250900"
+  },
+  {
+    "name": "Black Mesa",
+    "exe": [
+      "bms.exe"
+    ],
+    "files": [],
+    "modFolder": "bms/custom",
+    "rules": [],
+    "steamAppId": "362890"
+  },
+  {
+    "name": "Black Myth: Wukong",
+    "exe": [
+      "b1-Win64-Shipping.exe",
+      "b1.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2358720"
+  },
+  {
+    "name": "Blade & Sorcery",
+    "exe": [
+      "BladeAndSorcery.exe"
+    ],
+    "files": [],
+    "modFolder": "BladeAndSorcery_Data/StreamingAssets/Mods",
+    "rules": [],
+    "steamAppId": "629730"
+  },
+  {
+    "name": "Blasphemous",
+    "exe": [
+      "Blasphemous.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "774361"
+  },
+  {
+    "name": "Blasphemous 2",
+    "exe": [
+      "Blasphemous 2.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "2114740"
+  },
+  {
+    "name": "Bleak Faith: Forsaken",
+    "exe": [
+      "BleakFaith-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1173220"
+  },
+  {
+    "name": "Bloodstained: Ritual of the Night",
+    "exe": [
+      "BloodstainedRotN-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "692850"
+  },
+  {
+    "name": "Bloons TD 6",
+    "exe": [
+      "BloonsTD6.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "960090"
+  },
+  {
+    "name": "Bodycam",
+    "exe": [
+      "Bodycam-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2406770"
+  },
+  {
+    "name": "Bomba Rush Cyberfunk",
+    "exe": [
+      "Bomb Rush Cyberfunk.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1353230"
+  },
+  {
+    "name": "BONELAB",
+    "exe": [
+      "BONELAB_Steam_Windows64.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1592190"
+  },
+  {
+    "name": "Borderlands 2",
+    "exe": [
+      "Borderlands2.exe"
+    ],
+    "files": [],
+    "modFolder": "Binaries/Win32/Mods",
+    "rules": [],
+    "steamAppId": "49520"
+  },
+  {
+    "name": "Borderlands 3",
+    "exe": [
+      "Borderlands3.exe"
+    ],
+    "files": [],
+    "modFolder": "OakGame/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "397540"
+  },
+  {
+    "name": "Borderlands: The Pre-Sequel",
+    "exe": [
+      "BorderlandsPreSequel.exe"
+    ],
+    "files": [],
+    "modFolder": "Binaries/Win32/Mods",
+    "rules": [],
+    "steamAppId": "261640"
+  },
+  {
+    "name": "Bramble: The Mountain King",
+    "exe": [
+      "Bramble-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1623940"
+  },
+  {
+    "name": "Breath of the Wild (Cemu)",
+    "exe": [
+      "Cemu.exe"
+    ],
+    "files": [],
+    "modFolder": "graphicPacks",
+    "rules": []
+  },
+  {
+    "name": "Brotato",
+    "exe": [
+      "Brotato.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1942280"
+  },
+  {
+    "name": "Buckshot Roulette",
+    "exe": [
+      "Buckshot Roulette.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2835570"
+  },
+  {
+    "name": "Calico",
+    "exe": [
+      "Calico.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1112890"
+  },
+  {
+    "name": "Call of Duty: Black Ops III",
+    "exe": [
+      "BlackOps3.exe"
+    ],
+    "files": [],
+    "modFolder": "usermaps",
+    "rules": [],
+    "steamAppId": "311210"
+  },
+  {
+    "name": "Call of Duty: World at War",
+    "exe": [
+      "CoDWaW.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "10090"
+  },
+  {
+    "name": "Car Mechanic Simulator 2021",
+    "exe": [
+      "Car Mechanic Simulator 2021.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "1190000"
+  },
+  {
+    "name": "Cassette Beasts",
+    "exe": [
+      "CassetteBeasts.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1321440"
+  },
+  {
+    "name": "Cataclysm: Dark Days Ahead",
+    "exe": [
+      "cataclysm-tiles.exe"
+    ],
+    "files": [],
+    "modFolder": "data/mods",
+    "rules": []
+  },
+  {
+    "name": "Caves of Qud",
+    "exe": [
+      "CoQ.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "333640"
+  },
+  {
+    "name": "Celeste",
+    "exe": [
+      "Celeste.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "504230"
+  },
+  {
+    "name": "Chained Together",
+    "exe": [
+      "ChainedTogether-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2567870"
+  },
+  {
+    "name": "Chernobylite",
+    "exe": [
+      "ChernobylGame-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1016800"
+  },
+  {
+    "name": "Chivalry 2",
+    "exe": [
+      "Chivalry2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1824220"
+  },
+  {
+    "name": "Cities: Skylines",
+    "exe": [
+      "Cities.exe"
+    ],
+    "files": [],
+    "modFolder": "Files/Mods",
+    "rules": [],
+    "steamAppId": "255710"
+  },
+  {
+    "name": "Cities: Skylines II",
+    "exe": [
+      "Cities2.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "949230"
+  },
+  {
+    "name": "Clair Obscur: Expedition 33",
+    "exe": [
+      "Sandfall-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1903340"
+  },
+  {
+    "name": "Cloudpunk",
+    "exe": [
+      "Cloudpunk.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "746850"
+  },
+  {
+    "name": "Clustertruck",
+    "exe": [
+      "Clustertruck.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "397950"
+  },
+  {
+    "name": "Cobalt Core",
+    "exe": [
+      "CobaltCore.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "2179850"
+  },
+  {
+    "name": "Code Vein",
+    "exe": [
+      "CodeVein-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "678960"
+  },
+  {
+    "name": "Colony Survival",
+    "exe": [
+      "ColonyClient.exe"
+    ],
+    "files": [],
+    "modFolder": "gamedata/mods",
+    "rules": [],
+    "steamAppId": "366090"
+  },
+  {
+    "name": "Command & Conquer Remastered Collection",
+    "exe": [
+      "ClientG.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1213210"
+  },
+  {
+    "name": "Company of Heroes 2",
+    "exe": [
+      "RelicCoH2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "231430"
+  },
+  {
+    "name": "Company of Heroes 3",
+    "exe": [
+      "RelicCoH3.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1677280"
+  },
+  {
+    "name": "Conan Exiles",
+    "exe": [
+      "ConanSandbox.exe"
+    ],
+    "files": [],
+    "modFolder": "ConanSandbox/Mods",
+    "rules": [],
+    "steamAppId": "440900"
+  },
+  {
+    "name": "Content Warning",
+    "exe": [
+      "Content Warning.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2881650"
+  },
+  {
+    "name": "Control",
+    "exe": [
+      "Control_DX12.exe",
+      "Control_DX11.exe"
+    ],
+    "files": [],
+    "modFolder": "data_packfiles",
+    "rules": [],
+    "steamAppId": "870780"
+  },
+  {
+    "name": "Core Keeper",
+    "exe": [
+      "CoreKeeper.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1621690"
+  },
+  {
+    "name": "Coromon",
+    "exe": [
+      "Coromon.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1218210"
+  },
+  {
+    "name": "Craftopia",
+    "exe": [
+      "Craftopia.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1307550"
+  },
+  {
+    "name": "Crash Bandicoot 4",
+    "exe": [
+      "Lava-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1378990"
+  },
+  {
+    "name": "Crisis Core: Final Fantasy VII Reunion",
+    "exe": [
+      "CCFF7R-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1608070"
+  },
+  {
+    "name": "CrossCode",
+    "exe": [
+      "CrossCode.exe"
+    ],
+    "files": [],
+    "modFolder": "assets/mods",
+    "rules": [],
+    "steamAppId": "368340"
+  },
+  {
+    "name": "Crusader Kings II",
+    "exe": [
+      "CK2game.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "203770"
+  },
+  {
+    "name": "Crusader Kings III",
+    "exe": [
+      "ck3.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "1158310"
+  },
+  {
+    "name": "Crysis Remastered",
+    "exe": [
+      "CrysisRemastered.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1715130"
+  },
+  {
+    "name": "Cult of the Lamb",
+    "exe": [
+      "Cult Of The Lamb.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1313140"
+  },
+  {
+    "name": "Cuphead",
+    "exe": [
+      "Cuphead.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "268910"
+  },
+  {
+    "name": "Cyberpunk 2077",
+    "exe": [
+      "Cyberpunk2077.exe"
+    ],
+    "files": [],
+    "modFolder": "archive/pc/mod",
+    "rules": [
+      {
+        "ext": [
+          ".archive"
+        ],
+        "target": "archive/pc/mod"
+      }
+    ],
+    "steamAppId": "1091500"
+  },
+  {
+    "name": "Dark and Darker",
+    "exe": [
+      "DungeonCrawler.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2016590"
+  },
+  {
+    "name": "Dark Messiah of Might & Magic",
+    "exe": [
+      "mm.exe"
+    ],
+    "files": [],
+    "modFolder": "mm",
+    "rules": [],
+    "steamAppId": "2100"
+  },
+  {
+    "name": "Dark Souls II: Scholar of the First Sin",
+    "exe": [
+      "DarkSoulsII.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "335300"
+  },
+  {
+    "name": "Dark Souls III",
+    "exe": [
+      "DarkSoulsIII.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "374320"
+  },
+  {
+    "name": "Dark Souls: Prepare To Die Edition",
+    "exe": [
+      "DATA.exe"
+    ],
+    "files": [],
+    "modFolder": "dsfix",
+    "rules": [],
+    "steamAppId": "211420"
+  },
+  {
+    "name": "Dark Souls: Remastered",
+    "exe": [
+      "DarkSoulsRemastered.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "570940"
+  },
+  {
+    "name": "Darkest Dungeon",
+    "exe": [
+      "Darkest.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "262060"
+  },
+  {
+    "name": "Darkest Dungeon II",
+    "exe": [
+      "Darkest Dungeon II.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1940340"
+  },
+  {
+    "name": "Darksiders III",
+    "exe": [
+      "Darksiders3-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "606280"
+  },
+  {
+    "name": "Darkwood",
+    "exe": [
+      "Darkwood.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "274520"
+  },
+  {
+    "name": "Dave the Diver",
+    "exe": [
+      "DaveTheDiver.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1868140"
+  },
+  {
+    "name": "DayZ",
+    "exe": [
+      "DayZ_x64.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "221100"
+  },
+  {
+    "name": "Days Gone",
+    "exe": [
+      "DaysGone.exe"
+    ],
+    "files": [],
+    "modFolder": "BendGame/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1259420"
+  },
+  {
+    "name": "Dead by Daylight",
+    "exe": [
+      "DeadByDaylight-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "381210"
+  },
+  {
+    "name": "Dead Cells",
+    "exe": [
+      "deadcells.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "588650"
+  },
+  {
+    "name": "Dead Island 2",
+    "exe": [
+      "DeadIsland-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "934700"
+  },
+  {
+    "name": "Dead Island Definitive Edition",
+    "exe": [
+      "DeadIslandGame.exe"
+    ],
+    "files": [],
+    "modFolder": "DI/Data",
+    "rules": [],
+    "steamAppId": "383150"
+  },
+  {
+    "name": "Dead Rising 2",
+    "exe": [
+      "deadrising2.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "45740"
+  },
+  {
+    "name": "Deadlock",
+    "exe": [
+      "deadlock.exe"
+    ],
+    "files": [],
+    "modFolder": "game/citadel/addons",
+    "rules": [],
+    "steamAppId": "1422450"
+  },
+  {
+    "name": "Death Stranding",
+    "exe": [
+      "ds.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "1190460"
+  },
+  {
+    "name": "Death Stranding Director's Cut",
+    "exe": [
+      "ds.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "1850570"
+  },
+  {
+    "name": "Death's Door",
+    "exe": [
+      "DeathsDoor.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "894020"
+  },
+  {
+    "name": "Deep Rock Galactic",
+    "exe": [
+      "FSD-Win64-Shipping.exe",
+      "FSD.exe"
+    ],
+    "files": [],
+    "modFolder": "FSD/Mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "548430"
+  },
+  {
+    "name": "Deep Rock Galactic: Survivor",
+    "exe": [
+      "DRGSurvivor.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2321470"
+  },
+  {
+    "name": "Demon's Tilt",
+    "exe": [
+      "DEMONS TILT.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "422510"
+  },
+  {
+    "name": "Demonologist",
+    "exe": [
+      "Demonologist-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1929610"
+  },
+  {
+    "name": "Descenders",
+    "exe": [
+      "Descenders.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "681280"
+  },
+  {
+    "name": "Destroy All Humans!",
+    "exe": [
+      "DH-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "803330"
+  },
+  {
+    "name": "Deus Ex: Game of the Year Edition",
+    "exe": [
+      "DeusEx.exe"
+    ],
+    "files": [],
+    "modFolder": "System",
+    "rules": [],
+    "steamAppId": "6910"
+  },
+  {
+    "name": "Deus Ex: Human Revolution",
+    "exe": [
+      "dxhr.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "238010"
+  },
+  {
+    "name": "Devil May Cry 4 Special Edition",
+    "exe": [
+      "DevilMayCry4SpecialEdition.exe"
+    ],
+    "files": [],
+    "modFolder": "nativeDX10",
+    "rules": [],
+    "steamAppId": "329050"
+  },
+  {
+    "name": "Devil May Cry 5",
+    "exe": [
+      "DevilMayCry5.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "601150"
+  },
+  {
+    "name": "Diablo II: Resurrected",
+    "exe": [
+      "D2R.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": []
+  },
+  {
+    "name": "Die in the Dungeon",
+    "exe": [
+      "Die in the Dungeon.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2026820"
+  },
+  {
+    "name": "Digimon Story Cyber Sleuth",
+    "exe": [
+      "Digimon Story CS.exe"
+    ],
+    "files": [],
+    "modFolder": "app_0/DSDB",
+    "rules": [],
+    "steamAppId": "1042550"
+  },
+  {
+    "name": "Disco Elysium",
+    "exe": [
+      "disco.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "632470"
+  },
+  {
+    "name": "Distant Worlds 2",
+    "exe": [
+      "DistantWorlds2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1531540"
+  },
+  {
+    "name": "Divinity: Original Sin 2",
+    "exe": [
+      "EoCApp.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [],
+    "steamAppId": "435150"
+  },
+  {
+    "name": "Divinity: Original Sin Enhanced Edition",
+    "exe": [
+      "EoCApp.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [],
+    "steamAppId": "373420"
+  },
+  {
+    "name": "Doki Doki Literature Club!",
+    "exe": [
+      "DDLC.exe"
+    ],
+    "files": [],
+    "modFolder": "game",
+    "rules": [],
+    "steamAppId": "698780"
+  },
+  {
+    "name": "Dome Keeper",
+    "exe": [
+      "domekeeper.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1637320"
+  },
+  {
+    "name": "Don't Starve",
+    "exe": [
+      "dontstarve_steam.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "219740"
+  },
+  {
+    "name": "Don't Starve Together",
+    "exe": [
+      "dontstarve_steam.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "322330"
+  },
+  {
+    "name": "DOOM Eternal",
+    "exe": [
+      "DOOMEternalx64vk.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "782330"
+  },
+  {
+    "name": "Dorf Romantik",
+    "exe": [
+      "Dorfromantik.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1455840"
+  },
+  {
+    "name": "Dragon Age II",
+    "exe": [
+      "DragonAge2.exe"
+    ],
+    "files": [],
+    "modFolder": "packages/core/override",
+    "rules": [],
+    "steamAppId": "1238040"
+  },
+  {
+    "name": "Dragon Age: Inquisition",
+    "exe": [
+      "DragonAgeInquisition.exe"
+    ],
+    "files": [],
+    "modFolder": "ModData",
+    "rules": [],
+    "steamAppId": "1222690"
+  },
+  {
+    "name": "Dragon Age: Origins",
+    "exe": [
+      "DAOrigins.exe"
+    ],
+    "files": [],
+    "modFolder": "packages/core/override",
+    "rules": [],
+    "steamAppId": "17450"
+  },
+  {
+    "name": "Dragon Age: The Veilguard",
+    "exe": [
+      "Dragon Age The Veilguard.exe"
+    ],
+    "files": [],
+    "modFolder": "ModData",
+    "rules": [],
+    "steamAppId": "1845910"
+  },
+  {
+    "name": "Dragon Ball Xenoverse 2",
+    "exe": [
+      "DBXV2.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "454650"
+  },
+  {
+    "name": "Dragon Ball Z: Kakarot",
+    "exe": [
+      "AT-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "851850"
+  },
+  {
+    "name": "Dragon's Dogma 2",
+    "exe": [
+      "DD2.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "2054970"
+  },
+  {
+    "name": "Dragon's Dogma: Dark Arisen",
+    "exe": [
+      "DDDA.exe"
+    ],
+    "files": [],
+    "modFolder": "nativePC",
+    "rules": [],
+    "steamAppId": "367500"
+  },
+  {
+    "name": "Dread Hunger",
+    "exe": [
+      "DreadHunger-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1418630"
+  },
+  {
+    "name": "DREDGE",
+    "exe": [
+      "DREDGE.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1562430"
+  },
+  {
+    "name": "Duck Game",
+    "exe": [
+      "DuckGame.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "312530"
+  },
+  {
+    "name": "Dune: Spice Wars",
+    "exe": [
+      "D4X.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1605220"
+  },
+  {
+    "name": "Dungeons & Dragons: Dark Alliance",
+    "exe": [
+      "DarkAlliance-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "623280"
+  },
+  {
+    "name": "Dwarf Fortress",
+    "exe": [
+      "Dwarf Fortress.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "975370"
+  },
+  {
+    "name": "Dying Light",
+    "exe": [
+      "DyingLightGame.exe"
+    ],
+    "files": [],
+    "modFolder": "DW/Data",
+    "rules": [],
+    "steamAppId": "239140"
+  },
+  {
+    "name": "Dying Light 2 Stay Human",
+    "exe": [
+      "DyingLightGame_x64_rwdi.exe"
+    ],
+    "files": [],
+    "modFolder": "ph/source",
+    "rules": [],
+    "steamAppId": "534380"
+  },
+  {
+    "name": "Dyson Sphere Program",
+    "exe": [
+      "DSPGAME.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1366540"
+  },
+  {
+    "name": "Elden Ring",
+    "exe": [
+      "eldenring.exe"
+    ],
+    "files": [],
+    "modFolder": "Game/mods",
+    "rules": [],
+    "steamAppId": "1245620"
+  },
+  {
+    "name": "Elden Ring Nightreign",
+    "exe": [
+      "nightreign.exe"
+    ],
+    "files": [],
+    "modFolder": "Game/mods",
+    "rules": [],
+    "steamAppId": "2622380"
+  },
+  {
+    "name": "ELEX",
+    "exe": [
+      "ELEX.exe"
+    ],
+    "files": [],
+    "modFolder": "data/packed",
+    "rules": [],
+    "steamAppId": "411300"
+  },
+  {
+    "name": "ELEX II",
+    "exe": [
+      "ELEX2.exe"
+    ],
+    "files": [],
+    "modFolder": "data/packed",
+    "rules": [],
+    "steamAppId": "900040"
+  },
+  {
+    "name": "Empyrion - Galactic Survival",
+    "exe": [
+      "Empyrion.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Mods",
+    "rules": [],
+    "steamAppId": "383120"
+  },
+  {
+    "name": "Enshrouded",
+    "exe": [
+      "enshrouded.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1203620"
+  },
+  {
+    "name": "Enter the Gungeon",
+    "exe": [
+      "EtG.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "311690"
+  },
+  {
+    "name": "Escape the Backrooms",
+    "exe": [
+      "Backrooms-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1943950"
+  },
+  {
+    "name": "Euro Truck Simulator 2",
+    "exe": [
+      "eurotrucks2.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "227300"
+  },
+  {
+    "name": "Europa Universalis IV",
+    "exe": [
+      "eu4.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "236850"
+  },
+  {
+    "name": "Evil West",
+    "exe": [
+      "EvilWest-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1065310"
+  },
+  {
+    "name": "Factorio",
+    "exe": [
+      "factorio.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "427520"
+  },
+  {
+    "name": "Fallout 3",
+    "exe": [
+      "Fallout3.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "22300"
+  },
+  {
+    "name": "Fallout 3: Game of the Year Edition",
+    "exe": [
+      "Fallout3.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "22370"
+  },
+  {
+    "name": "Fallout 4",
+    "exe": [
+      "Fallout4.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "377160"
+  },
+  {
+    "name": "Fallout 4 VR",
+    "exe": [
+      "Fallout4VR.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "611660"
+  },
+  {
+    "name": "Fallout: New Vegas",
+    "exe": [
+      "FalloutNV.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "22380"
+  },
+  {
+    "name": "Far Cry 3",
+    "exe": [
+      "farcry3.exe",
+      "fc3.exe"
+    ],
+    "files": [],
+    "modFolder": "data_win32",
+    "rules": [],
+    "steamAppId": "220240"
+  },
+  {
+    "name": "Far Cry 4",
+    "exe": [
+      "FarCry4.exe"
+    ],
+    "files": [],
+    "modFolder": "data_win32",
+    "rules": [],
+    "steamAppId": "298110"
+  },
+  {
+    "name": "Far Cry 5",
+    "exe": [
+      "FarCry5.exe"
+    ],
+    "files": [],
+    "modFolder": "data_final/pc",
+    "rules": [],
+    "steamAppId": "552520"
+  },
+  {
+    "name": "Far Cry 6",
+    "exe": [
+      "FarCry6.exe"
+    ],
+    "files": [],
+    "modFolder": "data_final/pc",
+    "rules": [],
+    "steamAppId": "2369390"
+  },
+  {
+    "name": "Far Cry New Dawn",
+    "exe": [
+      "FarCryNewDawn.exe"
+    ],
+    "files": [],
+    "modFolder": "data_final/pc",
+    "rules": [],
+    "steamAppId": "939960"
+  },
+  {
+    "name": "Far Cry Primal",
+    "exe": [
+      "FCPrimal.exe"
+    ],
+    "files": [],
+    "modFolder": "data_win32",
+    "rules": [],
+    "steamAppId": "371660"
+  },
+  {
+    "name": "Farming Simulator 19",
+    "exe": [
+      "FarmingSimulator2019Game.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "787860"
+  },
+  {
+    "name": "Farming Simulator 22",
+    "exe": [
+      "FarmingSimulator2022Game.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1248130"
+  },
+  {
+    "name": "Farming Simulator 25",
+    "exe": [
+      "FarmingSimulator2025Game.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2300320"
+  },
+  {
+    "name": "Fear & Hunger",
+    "exe": [
+      "Game.exe"
+    ],
+    "files": [],
+    "modFolder": "www",
+    "rules": [],
+    "steamAppId": "1002300"
+  },
+  {
+    "name": "Fear & Hunger 2: Termina",
+    "exe": [
+      "Game.exe"
+    ],
+    "files": [],
+    "modFolder": "www",
+    "rules": [],
+    "steamAppId": "2171440"
+  },
+  {
+    "name": "Fields of Mistria",
+    "exe": [
+      "FieldsOfMistria.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2142790"
+  },
+  {
+    "name": "Final Fantasy VII Remake Intergrade",
+    "exe": [
+      "ff7remake_.exe"
+    ],
+    "files": [],
+    "modFolder": "End/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1462040"
+  },
+  {
+    "name": "Final Fantasy VII Rebirth",
+    "exe": [
+      "ff7rebirth_.exe"
+    ],
+    "files": [],
+    "modFolder": "End/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2909400"
+  },
+  {
+    "name": "Final Fantasy XIV Online",
+    "exe": [
+      "ffxiv_dx11.exe"
+    ],
+    "files": [],
+    "modFolder": "game",
+    "rules": [],
+    "steamAppId": "39210"
+  },
+  {
+    "name": "Final Fantasy XV",
+    "exe": [
+      "ffxv_s.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "637650"
+  },
+  {
+    "name": "Final Fantasy XVI",
+    "exe": [
+      "ffxvi.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2515020"
+  },
+  {
+    "name": "For The King",
+    "exe": [
+      "FTK.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "527230"
+  },
+  {
+    "name": "For The King II",
+    "exe": [
+      "For The King II.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1676840"
+  },
+  {
+    "name": "Forager",
+    "exe": [
+      "Forager.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "751780"
+  },
+  {
+    "name": "FOREWARNED",
+    "exe": [
+      "FOREWARNED.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1562420"
+  },
+  {
+    "name": "Foundry",
+    "exe": [
+      "Foundry.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "983870"
+  },
+  {
+    "name": "Frostpunk 2",
+    "exe": [
+      "Frostpunk2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1601580"
+  },
+  {
+    "name": "FTL: Faster Than Light",
+    "exe": [
+      "FTLGame.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "212680"
+  },
+  {
+    "name": "Gang Beasts",
+    "exe": [
+      "Gang Beasts.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "285900"
+  },
+  {
+    "name": "Garry's Mod",
+    "exe": [
+      "gmod.exe",
+      "hl2.exe"
+    ],
+    "files": [],
+    "modFolder": "garrysmod/addons",
+    "rules": [],
+    "steamAppId": "4000"
+  },
+  {
+    "name": "Generation Zero",
+    "exe": [
+      "GenerationZero_F.exe"
+    ],
+    "files": [],
+    "modFolder": "dropzone",
+    "rules": [],
+    "steamAppId": "704270"
+  },
+  {
+    "name": "Ghostrunner",
+    "exe": [
+      "Ghostrunner-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1139900"
+  },
+  {
+    "name": "Ghostrunner 2",
+    "exe": [
+      "Ghostrunner2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2144740"
+  },
+  {
+    "name": "Ghostwire: Tokyo",
+    "exe": [
+      "GWT.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1475810"
+  },
+  {
+    "name": "Gloomhaven",
+    "exe": [
+      "GH.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "780290"
+  },
+  {
+    "name": "God of War",
+    "exe": [
+      "GoW.exe"
+    ],
+    "files": [],
+    "modFolder": "exec/mods",
+    "rules": [],
+    "steamAppId": "1593500"
+  },
+  {
+    "name": "God of War Ragnarök",
+    "exe": [
+      "GoWR.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2322010"
+  },
+  {
+    "name": "Going Medieval",
+    "exe": [
+      "Going Medieval.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1029780"
+  },
+  {
+    "name": "Gorilla Tag",
+    "exe": [
+      "Gorilla Tag.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1533390"
+  },
+  {
+    "name": "Gotham Knights",
+    "exe": [
+      "GothamKnights.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1496790"
+  },
+  {
+    "name": "Grand Theft Auto IV: The Complete Edition",
+    "exe": [
+      "GTAIV.exe"
+    ],
+    "files": [],
+    "modFolder": "plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "plugins"
+      }
+    ],
+    "steamAppId": "12210"
+  },
+  {
+    "name": "Grand Theft Auto V",
+    "exe": [
+      "GTA5.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "271590"
+  },
+  {
+    "name": "Grand Theft Auto: San Andreas",
+    "exe": [
+      "gta_sa.exe"
+    ],
+    "files": [],
+    "modFolder": "modloader",
+    "rules": [],
+    "steamAppId": "12120"
+  },
+  {
+    "name": "Grand Theft Auto: Vice City",
+    "exe": [
+      "gta-vc.exe"
+    ],
+    "files": [],
+    "modFolder": "modloader",
+    "rules": [],
+    "steamAppId": "12110"
+  },
+  {
+    "name": "Grand Theft Auto III",
+    "exe": [
+      "gta3.exe"
+    ],
+    "files": [],
+    "modFolder": "modloader",
+    "rules": [],
+    "steamAppId": "12100"
+  },
+  {
+    "name": "Graveyard Keeper",
+    "exe": [
+      "Graveyard Keeper.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "599140"
+  },
+  {
+    "name": "Gray Zone Warfare",
+    "exe": [
+      "GZWClientSteam-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2479810"
+  },
+  {
+    "name": "GreedFall",
+    "exe": [
+      "GreedFall.exe"
+    ],
+    "files": [],
+    "modFolder": "datalocal",
+    "rules": [],
+    "steamAppId": "606880"
+  },
+  {
+    "name": "Green Hell",
+    "exe": [
+      "GH.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "815370"
+  },
+  {
+    "name": "Grim Dawn",
+    "exe": [
+      "Grim Dawn.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "219990"
+  },
+  {
+    "name": "Grounded",
+    "exe": [
+      "Maine-Win64-Shipping.exe",
+      "Grounded.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "962130"
+  },
+  {
+    "name": "GTFO",
+    "exe": [
+      "GTFO.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "493520"
+  },
+  {
+    "name": "Guilty Gear -Strive-",
+    "exe": [
+      "GGST-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1384160"
+  },
+  {
+    "name": "Gunfire Reborn",
+    "exe": [
+      "Gunfire Reborn.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1217060"
+  },
+  {
+    "name": "Hades",
+    "exe": [
+      "Hades.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Mods",
+    "rules": [],
+    "steamAppId": "1145360"
+  },
+  {
+    "name": "Hades II",
+    "exe": [
+      "Hades2.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Mods",
+    "rules": [],
+    "steamAppId": "1145350"
+  },
+  {
+    "name": "Half-Life",
+    "exe": [
+      "hl.exe"
+    ],
+    "files": [],
+    "modFolder": "valve",
+    "rules": [],
+    "steamAppId": "70"
+  },
+  {
+    "name": "Half-Life 2",
+    "exe": [
+      "hl2.exe"
+    ],
+    "files": [],
+    "modFolder": "hl2/custom",
+    "rules": [],
+    "steamAppId": "220"
+  },
+  {
+    "name": "Half-Life: Alyx",
+    "exe": [
+      "hlvr.exe"
+    ],
+    "files": [],
+    "modFolder": "game/hlvr_addons",
+    "rules": [],
+    "steamAppId": "546560"
+  },
+  {
+    "name": "Halo: The Master Chief Collection",
+    "exe": [
+      "MCC-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "halo",
+    "rules": [],
+    "steamAppId": "976730"
+  },
+  {
+    "name": "Hardspace: Shipbreaker",
+    "exe": [
+      "Shipbreaker.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "1161580"
+  },
+  {
+    "name": "Hearts of Iron IV",
+    "exe": [
+      "hoi4.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "394360"
+  },
+  {
+    "name": "Hell Let Loose",
+    "exe": [
+      "HLL-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "686810"
+  },
+  {
+    "name": "Helldivers 2",
+    "exe": [
+      "helldivers2.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "553850"
+  },
+  {
+    "name": "Hello Neighbor",
+    "exe": [
+      "HelloNeighbor-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "521890"
+  },
+  {
+    "name": "Hellblade: Senua's Sacrifice",
+    "exe": [
+      "HellbladeGame-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "414340"
+  },
+  {
+    "name": "High On Life",
+    "exe": [
+      "Oregon-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1583230"
+  },
+  {
+    "name": "HITMAN World of Assassination",
+    "exe": [
+      "HITMAN3.exe"
+    ],
+    "files": [],
+    "modFolder": "Runtime",
+    "rules": [],
+    "steamAppId": "1659040"
+  },
+  {
+    "name": "Hogwarts Legacy",
+    "exe": [
+      "HogwartsLegacy.exe"
+    ],
+    "files": [],
+    "modFolder": "Phoenix/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "990080"
+  },
+  {
+    "name": "Hollow Knight",
+    "exe": [
+      "hollow_knight.exe"
+    ],
+    "files": [],
+    "modFolder": "hollow_knight_Data/Managed/Mods",
+    "rules": [],
+    "steamAppId": "367520"
+  },
+  {
+    "name": "Homeworld 3",
+    "exe": [
+      "Homeworld3-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1840080"
+  },
+  {
+    "name": "Homeworld Remastered Collection",
+    "exe": [
+      "HomeworldRM.exe"
+    ],
+    "files": [],
+    "modFolder": "DataWorkshopMODs",
+    "rules": [],
+    "steamAppId": "244160"
+  },
+  {
+    "name": "Horizon Forbidden West Complete Edition",
+    "exe": [
+      "HorizonForbiddenWest.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2420110"
+  },
+  {
+    "name": "Horizon Zero Dawn",
+    "exe": [
+      "HorizonZeroDawn.exe"
+    ],
+    "files": [],
+    "modFolder": "Packed_DX12",
+    "rules": [],
+    "steamAppId": "1151640"
+  },
+  {
+    "name": "House Flipper",
+    "exe": [
+      "HouseFlipper.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "613100"
+  },
+  {
+    "name": "House Flipper 2",
+    "exe": [
+      "HouseFlipper2.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1190970"
+  },
+  {
+    "name": "Human Fall Flat",
+    "exe": [
+      "Human.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "477160"
+  },
+  {
+    "name": "HUMANKIND",
+    "exe": [
+      "Humankind.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1124300"
+  },
+  {
+    "name": "Hydroneer",
+    "exe": [
+      "Mining-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1106840"
+  },
+  {
+    "name": "Icarus",
+    "exe": [
+      "Icarus-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Icarus/Content/Paks/mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1149460"
+  },
+  {
+    "name": "Imperator: Rome",
+    "exe": [
+      "imperator.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "859580"
+  },
+  {
+    "name": "Insurgency: Sandstorm",
+    "exe": [
+      "InsurgencyClient-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "581320"
+  },
+  {
+    "name": "Into the Breach",
+    "exe": [
+      "Breach.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "590380"
+  },
+  {
+    "name": "Into the Radius VR",
+    "exe": [
+      "IntoTheRadius-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1012790"
+  },
+  {
+    "name": "Iron Harvest",
+    "exe": [
+      "IronHarvest.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "826630"
+  },
+  {
+    "name": "ISLANDERS",
+    "exe": [
+      "ISLANDERS.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1046030"
+  },
+  {
+    "name": "It Takes Two",
+    "exe": [
+      "ItTakesTwo.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1426210"
+  },
+  {
+    "name": "Ixion",
+    "exe": [
+      "IXION.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1113120"
+  },
+  {
+    "name": "Jagged Alliance 3",
+    "exe": [
+      "JA3.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1084160"
+  },
+  {
+    "name": "Jade Empire: Special Edition",
+    "exe": [
+      "JadeEmpire.exe"
+    ],
+    "files": [],
+    "modFolder": "override",
+    "rules": [],
+    "steamAppId": "7110"
+  },
+  {
+    "name": "Journey to the Savage Planet",
+    "exe": [
+      "Towers-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "979810"
+  },
+  {
+    "name": "Jump King",
+    "exe": [
+      "JumpKing.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1061090"
+  },
+  {
+    "name": "Jurassic World Evolution",
+    "exe": [
+      "JWE.exe"
+    ],
+    "files": [],
+    "modFolder": "Win64/ovldata",
+    "rules": [],
+    "steamAppId": "648350"
+  },
+  {
+    "name": "Jurassic World Evolution 2",
+    "exe": [
+      "JWE2.exe"
+    ],
+    "files": [],
+    "modFolder": "Win64/ovldata",
+    "rules": [],
+    "steamAppId": "1244460"
+  },
+  {
+    "name": "Just Cause 3",
+    "exe": [
+      "JustCause3.exe"
+    ],
+    "files": [],
+    "modFolder": "dropzone",
+    "rules": [],
+    "steamAppId": "225540"
+  },
+  {
+    "name": "Just Cause 4",
+    "exe": [
+      "JustCause4.exe"
+    ],
+    "files": [],
+    "modFolder": "dropzone",
+    "rules": [],
+    "steamAppId": "517630"
+  },
+  {
+    "name": "Kena: Bridge of Spirits",
+    "exe": [
+      "Kena-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1954200"
+  },
+  {
+    "name": "Kenshi",
+    "exe": [
+      "kenshi_x64.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "233860"
+  },
+  {
+    "name": "Kerbal Space Program",
+    "exe": [
+      "KSP_x64.exe"
+    ],
+    "files": [],
+    "modFolder": "GameData",
+    "rules": [],
+    "steamAppId": "220200"
+  },
+  {
+    "name": "Kerbal Space Program 2",
+    "exe": [
+      "KSP2_x64.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "954850"
+  },
+  {
+    "name": "Kingdom Come: Deliverance",
+    "exe": [
+      "KingdomCome.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "379430"
+  },
+  {
+    "name": "Kingdom Come: Deliverance II",
+    "exe": [
+      "KingdomCome.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1771300"
+  },
+  {
+    "name": "Kingdom Two Crowns",
+    "exe": [
+      "KingdomTwoCrowns.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "701160"
+  },
+  {
+    "name": "Labyrinthine",
+    "exe": [
+      "Labyrinthine.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "1302240"
+  },
+  {
+    "name": "Last Epoch",
+    "exe": [
+      "Last Epoch.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "899770"
+  },
+  {
+    "name": "Left 4 Dead",
+    "exe": [
+      "left4dead.exe"
+    ],
+    "files": [],
+    "modFolder": "left4dead/addons",
+    "rules": [],
+    "steamAppId": "500"
+  },
+  {
+    "name": "Left 4 Dead 2",
+    "exe": [
+      "left4dead2.exe"
+    ],
+    "files": [],
+    "modFolder": "left4dead2/addons",
+    "rules": [],
+    "steamAppId": "550"
+  },
+  {
+    "name": "Lethal Company",
+    "exe": [
+      "Lethal Company.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1966720"
+  },
+  {
+    "name": "Lies of P",
+    "exe": [
+      "LOP-Win64-Shipping.exe",
+      "LiesofP.exe"
+    ],
+    "files": [],
+    "modFolder": "LiesofP/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1627720"
+  },
+  {
+    "name": "Life is Feudal: Forest Village",
+    "exe": [
+      "forestvillage.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "496460"
+  },
+  {
+    "name": "Life is Strange: True Colors",
+    "exe": [
+      "Siren-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "936790"
+  },
+  {
+    "name": "Lightyear Frontier",
+    "exe": [
+      "LightyearFrontier.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1677110"
+  },
+  {
+    "name": "Like a Dragon: Infinite Wealth",
+    "exe": [
+      "startup.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2072450"
+  },
+  {
+    "name": "Like a Dragon: Ishin!",
+    "exe": [
+      "LikeaDragonIshin-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1805480"
+  },
+  {
+    "name": "Little Nightmares",
+    "exe": [
+      "LittleNightmares.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "424840"
+  },
+  {
+    "name": "Little Nightmares II",
+    "exe": [
+      "Little Nightmares II.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "860510"
+  },
+  {
+    "name": "Lords of the Fallen (2023)",
+    "exe": [
+      "LOTF2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1501750"
+  },
+  {
+    "name": "Lobotomy Corporation",
+    "exe": [
+      "LobotomyCorp.exe"
+    ],
+    "files": [],
+    "modFolder": "LobotomyCorp_Data/BaseMods",
+    "rules": [],
+    "steamAppId": "568220"
+  },
+  {
+    "name": "Library Of Ruina",
+    "exe": [
+      "LibraryOfRuina.exe"
+    ],
+    "files": [],
+    "modFolder": "LibraryOfRuina_Data/Mods",
+    "rules": [],
+    "steamAppId": "1256670"
+  },
+  {
+    "name": "Lonely Mountains: Downhill",
+    "exe": [
+      "LonelyMountains.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "711540"
+  },
+  {
+    "name": "The Long Dark",
+    "exe": [
+      "tld.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "305620"
+  },
+  {
+    "name": "Luma Island",
+    "exe": [
+      "Luma Island.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2408820"
+  },
+  {
+    "name": "Mad Max",
+    "exe": [
+      "MadMax.exe"
+    ],
+    "files": [],
+    "modFolder": "dropzone",
+    "rules": [],
+    "steamAppId": "234140"
+  },
+  {
+    "name": "Mafia II: Definitive Edition",
+    "exe": [
+      "Mafia II Definitive Edition.exe"
+    ],
+    "files": [],
+    "modFolder": "pc/sds",
+    "rules": [],
+    "steamAppId": "1030830"
+  },
+  {
+    "name": "Mafia III: Definitive Edition",
+    "exe": [
+      "Mafia3DefinitiveEdition.exe"
+    ],
+    "files": [],
+    "modFolder": "sds_retail",
+    "rules": [],
+    "steamAppId": "360430"
+  },
+  {
+    "name": "Manor Lords",
+    "exe": [
+      "ManorLords-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1363080"
+  },
+  {
+    "name": "Marvel's Midnight Suns",
+    "exe": [
+      "MidnightSuns-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "368260"
+  },
+  {
+    "name": "Marvel's Spider-Man Remastered",
+    "exe": [
+      "Spider-Man.exe"
+    ],
+    "files": [],
+    "modFolder": "asset_archive",
+    "rules": [],
+    "steamAppId": "1817070"
+  },
+  {
+    "name": "Marvel's Spider-Man: Miles Morales",
+    "exe": [
+      "MilesMorales.exe"
+    ],
+    "files": [],
+    "modFolder": "asset_archive",
+    "rules": [],
+    "steamAppId": "1817190"
+  },
+  {
+    "name": "Marvel's Spider-Man 2",
+    "exe": [
+      "Spider-Man2.exe"
+    ],
+    "files": [],
+    "modFolder": "asset_archive",
+    "rules": [],
+    "steamAppId": "2651280"
+  },
+  {
+    "name": "Marvel Rivals",
+    "exe": [
+      "Marvel-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2767030"
+  },
+  {
+    "name": "Mass Effect (2007)",
+    "exe": [
+      "MassEffect.exe"
+    ],
+    "files": [],
+    "modFolder": "BioGame",
+    "rules": [],
+    "steamAppId": "17460"
+  },
+  {
+    "name": "Mass Effect 2",
+    "exe": [
+      "MassEffect2.exe"
+    ],
+    "files": [],
+    "modFolder": "BioGame",
+    "rules": [],
+    "steamAppId": "24980"
+  },
+  {
+    "name": "Mass Effect 3",
+    "exe": [
+      "MassEffect3.exe"
+    ],
+    "files": [],
+    "modFolder": "BioGame/DLC",
+    "rules": [],
+    "steamAppId": "1238020"
+  },
+  {
+    "name": "Mass Effect: Andromeda",
+    "exe": [
+      "MassEffectAndromeda.exe"
+    ],
+    "files": [],
+    "modFolder": "ModData",
+    "rules": [],
+    "steamAppId": "1238000"
+  },
+  {
+    "name": "Mass Effect Legendary Edition",
+    "exe": [
+      "MassEffectLauncher.exe"
+    ],
+    "files": [],
+    "modFolder": "Game",
+    "rules": [],
+    "steamAppId": "1328670"
+  },
+  {
+    "name": "MechWarrior 5: Clans",
+    "exe": [
+      "MechWarrior-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2000890"
+  },
+  {
+    "name": "MechWarrior 5: Mercenaries",
+    "exe": [
+      "MechWarrior-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "MW5Mercs/Mods",
+    "rules": [],
+    "steamAppId": "784080"
+  },
+  {
+    "name": "Medieval Dynasty",
+    "exe": [
+      "Medieval_Dynasty-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1129580"
+  },
+  {
+    "name": "Metal Gear Solid V: Ground Zeroes",
+    "exe": [
+      "MgsGroundZeroes.exe"
+    ],
+    "files": [],
+    "modFolder": "master",
+    "rules": [],
+    "steamAppId": "311340"
+  },
+  {
+    "name": "Metal Gear Solid V: The Phantom Pain",
+    "exe": [
+      "mgsvtpp.exe"
+    ],
+    "files": [],
+    "modFolder": "master",
+    "rules": [],
+    "steamAppId": "287700"
+  },
+  {
+    "name": "Metal: Hellsinger",
+    "exe": [
+      "MetalHellsinger.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1061910"
+  },
+  {
+    "name": "Minecraft",
+    "exe": [
+      "Minecraft.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": []
+  },
+  {
+    "name": "Minecraft Dungeons",
+    "exe": [
+      "Dungeons-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1672970"
+  },
+  {
+    "name": "Mindustry",
+    "exe": [
+      "Mindustry.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1127400"
+  },
+  {
+    "name": "Mirror's Edge",
+    "exe": [
+      "MirrorsEdge.exe"
+    ],
+    "files": [],
+    "modFolder": "TdGame",
+    "rules": [],
+    "steamAppId": "17410"
+  },
+  {
+    "name": "Mirror's Edge Catalyst",
+    "exe": [
+      "MirrorsEdgeCatalyst.exe"
+    ],
+    "files": [],
+    "modFolder": "ModData",
+    "rules": [],
+    "steamAppId": "1233570"
+  },
+  {
+    "name": "Monster Hunter Stories 2: Wings of Ruin",
+    "exe": [
+      "MHStories2.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "1277400"
+  },
+  {
+    "name": "Monster Hunter Wilds",
+    "exe": [
+      "MonsterHunterWilds.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "2246340"
+  },
+  {
+    "name": "Monster Hunter: World",
+    "exe": [
+      "MonsterHunterWorld.exe"
+    ],
+    "files": [],
+    "modFolder": "nativePC",
+    "rules": [],
+    "steamAppId": "582010"
+  },
+  {
+    "name": "Monster Hunter Rise",
+    "exe": [
+      "MonsterHunterRise.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "1446780"
+  },
+  {
+    "name": "Monster Sanctuary",
+    "exe": [
+      "Monster Sanctuary.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "814370"
+  },
+  {
+    "name": "Monster Train",
+    "exe": [
+      "MonsterTrain.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1102190"
+  },
+  {
+    "name": "Moonlighter",
+    "exe": [
+      "Moonlighter.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "606150"
+  },
+  {
+    "name": "MORDHAU",
+    "exe": [
+      "Mordhau-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "629760"
+  },
+  {
+    "name": "Mortal Kombat 1",
+    "exe": [
+      "MK12.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1971870"
+  },
+  {
+    "name": "Mortal Shell",
+    "exe": [
+      "Dungeonhaven-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1110910"
+  },
+  {
+    "name": "Mount & Blade",
+    "exe": [
+      "mount&blade.exe"
+    ],
+    "files": [],
+    "modFolder": "Modules",
+    "rules": [],
+    "steamAppId": "22100"
+  },
+  {
+    "name": "Mount & Blade II: Bannerlord",
+    "exe": [
+      "Bannerlord.exe"
+    ],
+    "files": [],
+    "modFolder": "Modules",
+    "rules": [],
+    "steamAppId": "261550"
+  },
+  {
+    "name": "Mount & Blade: Warband",
+    "exe": [
+      "mb_warband.exe"
+    ],
+    "files": [],
+    "modFolder": "Modules",
+    "rules": [],
+    "steamAppId": "48700"
+  },
+  {
+    "name": "Mount & Blade: With Fire & Sword",
+    "exe": [
+      "mb_wfas.exe"
+    ],
+    "files": [],
+    "modFolder": "Modules",
+    "rules": [],
+    "steamAppId": "48720"
+  },
+  {
+    "name": "Moving Out",
+    "exe": [
+      "Moving Out.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "996770"
+  },
+  {
+    "name": "MudRunner",
+    "exe": [
+      "MudRunner.exe"
+    ],
+    "files": [],
+    "modFolder": "Media",
+    "rules": [],
+    "steamAppId": "675010"
+  },
+  {
+    "name": "My Time at Portia",
+    "exe": [
+      "Portia.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "666140"
+  },
+  {
+    "name": "My Time at Sandrock",
+    "exe": [
+      "Sandrock.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1084600"
+  },
+  {
+    "name": "MYHERO ULTRA RUMBLE",
+    "exe": [
+      "MHUR.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1607250"
+  },
+  {
+    "name": "Myth of Empires",
+    "exe": [
+      "MOE-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1371580"
+  },
+  {
+    "name": "Need for Speed Heat",
+    "exe": [
+      "NeedForSpeedHeat.exe"
+    ],
+    "files": [],
+    "modFolder": "ModData",
+    "rules": [],
+    "steamAppId": "1222680"
+  },
+  {
+    "name": "Need for Speed Most Wanted (2005)",
+    "exe": [
+      "speed.exe"
+    ],
+    "files": [],
+    "modFolder": "scripts",
+    "rules": []
+  },
+  {
+    "name": "Need for Speed Unbound",
+    "exe": [
+      "NeedForSpeedUnbound.exe"
+    ],
+    "files": [],
+    "modFolder": "ModData",
+    "rules": [],
+    "steamAppId": "1846380"
+  },
+  {
+    "name": "Necesse",
+    "exe": [
+      "Necesse.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1169040"
+  },
+  {
+    "name": "Neon White",
+    "exe": [
+      "Neon White.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "1533420"
+  },
+  {
+    "name": "Nier Replicant ver.1.22474487139...",
+    "exe": [
+      "NieR Replicant ver.1.22474487139.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "1113560"
+  },
+  {
+    "name": "NieR:Automata",
+    "exe": [
+      "NieRAutomata.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "524220"
+  },
+  {
+    "name": "Nightingale",
+    "exe": [
+      "NWXClient-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1928980"
+  },
+  {
+    "name": "Nine Sols",
+    "exe": [
+      "NineSols.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1809540"
+  },
+  {
+    "name": "Nioh 2 – The Complete Edition",
+    "exe": [
+      "nioh2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1325200"
+  },
+  {
+    "name": "No Man's Sky",
+    "exe": [
+      "NMS.exe"
+    ],
+    "files": [],
+    "modFolder": "GAMEDATA/PCBANKS/MODS",
+    "rules": [],
+    "steamAppId": "275850"
+  },
+  {
+    "name": "Noita",
+    "exe": [
+      "noita.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "881100"
+  },
+  {
+    "name": "Nuclear Throne",
+    "exe": [
+      "nuclearthrone.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "242680"
+  },
+  {
+    "name": "OBLIVION (The Elder Scrolls IV)",
+    "exe": [
+      "Oblivion.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "22330"
+  },
+  {
+    "name": "Oblivion Remastered",
+    "exe": [
+      "OblivionRemastered-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2623190"
+  },
+  {
+    "name": "Octopath Traveler",
+    "exe": [
+      "Octopath_Traveler-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "921570"
+  },
+  {
+    "name": "Octopath Traveler II",
+    "exe": [
+      "Octopath_Traveler2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1971650"
+  },
+  {
+    "name": "Old World",
+    "exe": [
+      "OldWorld.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "597180"
+  },
+  {
+    "name": "OMORI",
+    "exe": [
+      "OMORI.exe"
+    ],
+    "files": [],
+    "modFolder": "www/mods",
+    "rules": [],
+    "steamAppId": "1150690"
+  },
+  {
+    "name": "One Piece Odyssey",
+    "exe": [
+      "odyssey-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "814000"
+  },
+  {
+    "name": "One Step From Eden",
+    "exe": [
+      "OSFE.exe"
+    ],
+    "files": [],
+    "modFolder": "OSFE_Data/StreamingAssets/Mods",
+    "rules": [],
+    "steamAppId": "960690"
+  },
+  {
+    "name": "OpenTTD",
+    "exe": [
+      "openttd.exe"
+    ],
+    "files": [],
+    "modFolder": "content_download",
+    "rules": [],
+    "steamAppId": "1536610"
+  },
+  {
+    "name": "Ori and the Will of the Wisps",
+    "exe": [
+      "oriwotw.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1057090"
+  },
+  {
+    "name": "Outer Wilds",
+    "exe": [
+      "OuterWilds.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "753640"
+  },
+  {
+    "name": "Outlast Trials (The Outlast Trials)",
+    "exe": [
+      "TOTClient-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1304930"
+  },
+  {
+    "name": "Outward Definitive Edition",
+    "exe": [
+      "Outward Definitive Edition.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "794260"
+  },
+  {
+    "name": "Overcooked! 2",
+    "exe": [
+      "Overcooked2.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "728880"
+  },
+  {
+    "name": "Overcooked! All You Can Eat",
+    "exe": [
+      "Overcooked All You Can Eat.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1243830"
+  },
+  {
+    "name": "Oxygen Not Included",
+    "exe": [
+      "OxygenNotIncluded.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "457140"
+  },
+  {
+    "name": "Pacific Drive",
+    "exe": [
+      "PenDriverPro-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1458140"
+  },
+  {
+    "name": "Palworld",
+    "exe": [
+      "Palworld-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1623730"
+  },
+  {
+    "name": "Pathfinder: Kingmaker",
+    "exe": [
+      "Kingmaker.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "640820"
+  },
+  {
+    "name": "Pathfinder: Wrath of the Righteous",
+    "exe": [
+      "Wrath.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1184370"
+  },
+  {
+    "name": "PAYDAY 2",
+    "exe": [
+      "payday2_win32_release.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "218620"
+  },
+  {
+    "name": "PAYDAY 3",
+    "exe": [
+      "PAYDAY3Client-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1272080"
+  },
+  {
+    "name": "Persona 3 Reload",
+    "exe": [
+      "P3R.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2161700"
+  },
+  {
+    "name": "Persona 4 Golden",
+    "exe": [
+      "P4G.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1113000"
+  },
+  {
+    "name": "Persona 5 Royal",
+    "exe": [
+      "P5R.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1687950"
+  },
+  {
+    "name": "Persona 5 Strikers",
+    "exe": [
+      "game.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1382330"
+  },
+  {
+    "name": "Phasmophobia",
+    "exe": [
+      "Phasmophobia.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "739630"
+  },
+  {
+    "name": "Phoenix Point",
+    "exe": [
+      "PhoenixPointWin64.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "839770"
+  },
+  {
+    "name": "Pillars of Eternity",
+    "exe": [
+      "PillarsOfEternity.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "291650"
+  },
+  {
+    "name": "Pillars of Eternity II: Deadfire",
+    "exe": [
+      "PillarsOfEternityII.exe"
+    ],
+    "files": [],
+    "modFolder": "PillarsOfEternityII_Data/override",
+    "rules": [],
+    "steamAppId": "560130"
+  },
+  {
+    "name": "PlateUp!",
+    "exe": [
+      "PlateUp.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1599600"
+  },
+  {
+    "name": "Planet Coaster",
+    "exe": [
+      "PlanetCoaster.exe"
+    ],
+    "files": [],
+    "modFolder": "Win64/ovldata",
+    "rules": [],
+    "steamAppId": "493340"
+  },
+  {
+    "name": "Planet Coaster 2",
+    "exe": [
+      "PlanetCoaster2.exe"
+    ],
+    "files": [],
+    "modFolder": "Win64/ovldata",
+    "rules": [],
+    "steamAppId": "2688950"
+  },
+  {
+    "name": "Planet Crafter (The Planet Crafter)",
+    "exe": [
+      "Planet Crafter.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1284190"
+  },
+  {
+    "name": "Planet Zoo",
+    "exe": [
+      "PlanetZoo.exe"
+    ],
+    "files": [],
+    "modFolder": "Win64/ovldata",
+    "rules": [],
+    "steamAppId": "703080"
+  },
+  {
+    "name": "Portal",
+    "exe": [
+      "hl2.exe"
+    ],
+    "files": [],
+    "modFolder": "portal/custom",
+    "rules": [],
+    "steamAppId": "400"
+  },
+  {
+    "name": "Portal 2",
+    "exe": [
+      "portal2.exe"
+    ],
+    "files": [],
+    "modFolder": "portal2_dlc3",
+    "rules": [],
+    "steamAppId": "620"
+  },
+  {
+    "name": "Potion Craft: Alchemist Simulator",
+    "exe": [
+      "Potion Craft.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1210320"
+  },
+  {
+    "name": "PowerWash Simulator",
+    "exe": [
+      "PowerWashSimulator.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1290000"
+  },
+  {
+    "name": "Prey",
+    "exe": [
+      "Prey.exe"
+    ],
+    "files": [],
+    "modFolder": "GameSDK/Precache",
+    "rules": [],
+    "steamAppId": "480490"
+  },
+  {
+    "name": "Prison Architect",
+    "exe": [
+      "Prison Architect64.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "233450"
+  },
+  {
+    "name": "Project Wingman",
+    "exe": [
+      "ProjectWingman-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "895870"
+  },
+  {
+    "name": "Project Zomboid",
+    "exe": [
+      "ProjectZomboid64.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "108600"
+  },
+  {
+    "name": "Psychonauts 2",
+    "exe": [
+      "Psychonauts2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "607080"
+  },
+  {
+    "name": "Quake",
+    "exe": [
+      "Quake_x64_steam.exe"
+    ],
+    "files": [],
+    "modFolder": "id1",
+    "rules": [],
+    "steamAppId": "2310"
+  },
+  {
+    "name": "Quake II",
+    "exe": [
+      "quake2ex_steam.exe"
+    ],
+    "files": [],
+    "modFolder": "baseq2",
+    "rules": [],
+    "steamAppId": "2320"
+  },
+  {
+    "name": "R.E.P.O.",
+    "exe": [
+      "REPO.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "3241660"
+  },
+  {
+    "name": "Raft",
+    "exe": [
+      "Raft.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "648800"
+  },
+  {
+    "name": "Rain World",
+    "exe": [
+      "RainWorld.exe"
+    ],
+    "files": [],
+    "modFolder": "RainWorld_Data/StreamingAssets/mods",
+    "rules": [],
+    "steamAppId": "312520"
+  },
+  {
+    "name": "Ranch Simulator",
+    "exe": [
+      "Ranch_Simulator-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1119730"
+  },
+  {
+    "name": "Ravenfield",
+    "exe": [
+      "ravenfield.exe"
+    ],
+    "files": [],
+    "modFolder": "ravenfield_Data/Mods",
+    "rules": [],
+    "steamAppId": "636480"
+  },
+  {
+    "name": "Ready or Not",
+    "exe": [
+      "ReadyOrNot-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1144200"
+  },
+  {
+    "name": "Red Dead Redemption",
+    "exe": [
+      "RDR.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2668510"
+  },
+  {
+    "name": "Red Dead Redemption 2",
+    "exe": [
+      "RDR2.exe"
+    ],
+    "files": [],
+    "modFolder": "lml",
+    "rules": [],
+    "steamAppId": "1174180"
+  },
+  {
+    "name": "Redfall",
+    "exe": [
+      "Redfall.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1294810"
+  },
+  {
+    "name": "Remnant: From the Ashes",
+    "exe": [
+      "Remnant-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "617290"
+  },
+  {
+    "name": "Remnant II",
+    "exe": [
+      "Remnant2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1282100"
+  },
+  {
+    "name": "Resident Evil 0",
+    "exe": [
+      "re0hd.exe"
+    ],
+    "files": [],
+    "modFolder": "nativePC",
+    "rules": [],
+    "steamAppId": "339340"
+  },
+  {
+    "name": "Resident Evil 2 (2019)",
+    "exe": [
+      "re2.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "883710"
+  },
+  {
+    "name": "Resident Evil 3 (2020)",
+    "exe": [
+      "re3.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "952060"
+  },
+  {
+    "name": "Resident Evil 4 (2005)",
+    "exe": [
+      "bio4.exe"
+    ],
+    "files": [],
+    "modFolder": "BIO4",
+    "rules": [],
+    "steamAppId": "254700"
+  },
+  {
+    "name": "Resident Evil 4 (2023)",
+    "exe": [
+      "re4.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "2050650"
+  },
+  {
+    "name": "Resident Evil 5",
+    "exe": [
+      "re5dx9.exe"
+    ],
+    "files": [],
+    "modFolder": "nativePC",
+    "rules": [],
+    "steamAppId": "21690"
+  },
+  {
+    "name": "Resident Evil 6",
+    "exe": [
+      "BH6.exe"
+    ],
+    "files": [],
+    "modFolder": "nativePC",
+    "rules": [],
+    "steamAppId": "221040"
+  },
+  {
+    "name": "Resident Evil 7 Biohazard",
+    "exe": [
+      "re7.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "418370"
+  },
+  {
+    "name": "Resident Evil HD REMASTER",
+    "exe": [
+      "bhd.exe"
+    ],
+    "files": [],
+    "modFolder": "nativePC",
+    "rules": [],
+    "steamAppId": "304240"
+  },
+  {
+    "name": "Resident Evil Village",
+    "exe": [
+      "re8.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "1196590"
+  },
+  {
+    "name": "Returnal",
+    "exe": [
+      "Returnal-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1649240"
+  },
+  {
+    "name": "RimWorld",
+    "exe": [
+      "RimWorldWin64.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "294100"
+  },
+  {
+    "name": "Risk of Rain 2",
+    "exe": [
+      "Risk of Rain 2.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "632360"
+  },
+  {
+    "name": "Risk of Rain Returns",
+    "exe": [
+      "Risk of Rain Returns.exe"
+    ],
+    "files": [],
+    "modFolder": "ReturnOfModding/plugins",
+    "rules": [],
+    "steamAppId": "1337520"
+  },
+  {
+    "name": "Road 96",
+    "exe": [
+      "Road 96.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1466640"
+  },
+  {
+    "name": "RoboCop: Rogue City",
+    "exe": [
+      "RoboCop-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1681430"
+  },
+  {
+    "name": "Roboquest",
+    "exe": [
+      "Roboquest-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "692890"
+  },
+  {
+    "name": "Rogue Legacy 2",
+    "exe": [
+      "Rogue Legacy 2.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1253920"
+  },
+  {
+    "name": "Rogue Trader (Warhammer 40,000)",
+    "exe": [
+      "WH40KRT.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "2186680"
+  },
+  {
+    "name": "ROUNDS",
+    "exe": [
+      "Rounds.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1557740"
+  },
+  {
+    "name": "Rune Factory 4 Special",
+    "exe": [
+      "RF4S.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1580240"
+  },
+  {
+    "name": "Rune Factory 5",
+    "exe": [
+      "Rune Factory 5.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1702330"
+  },
+  {
+    "name": "Rust",
+    "exe": [
+      "RustClient.exe"
+    ],
+    "files": [],
+    "modFolder": "Oxide/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "plugins"
+      }
+    ],
+    "steamAppId": "252490"
+  },
+  {
+    "name": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+    "exe": [
+      "Stalker2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Stalker2/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1643320"
+  },
+  {
+    "name": "S.T.A.L.K.E.R.: Call of Pripyat",
+    "exe": [
+      "xrEngine.exe"
+    ],
+    "files": [],
+    "modFolder": "gamedata",
+    "rules": [],
+    "steamAppId": "41700"
+  },
+  {
+    "name": "S.T.A.L.K.E.R.: Clear Sky",
+    "exe": [
+      "xrEngine.exe"
+    ],
+    "files": [],
+    "modFolder": "gamedata",
+    "rules": [],
+    "steamAppId": "20510"
+  },
+  {
+    "name": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+    "exe": [
+      "XR_3DA.exe"
+    ],
+    "files": [],
+    "modFolder": "gamedata",
+    "rules": [],
+    "steamAppId": "4500"
+  },
+  {
+    "name": "Satisfactory",
+    "exe": [
+      "FactoryGame-Win64-Shipping.exe",
+      "FactoryGameSteam-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "FactoryGame/Mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "526870"
+  },
+  {
+    "name": "Schedule I",
+    "exe": [
+      "Schedule I.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "3164500"
+  },
+  {
+    "name": "SCUM",
+    "exe": [
+      "SCUM.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "513710"
+  },
+  {
+    "name": "Sea of Stars",
+    "exe": [
+      "SeaOfStars.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1244090"
+  },
+  {
+    "name": "Sekiro: Shadows Die Twice",
+    "exe": [
+      "sekiro.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "814380"
+  },
+  {
+    "name": "Sengoku Dynasty",
+    "exe": [
+      "SengokuDynasty-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1702010"
+  },
+  {
+    "name": "Serious Sam 4",
+    "exe": [
+      "Sam4.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/SeriousSam4",
+    "rules": [],
+    "steamAppId": "257420"
+  },
+  {
+    "name": "Shadowrun: Dragonfall",
+    "exe": [
+      "Dragonfall.exe"
+    ],
+    "files": [],
+    "modFolder": "Dragonfall_Data/StreamingAssets/ContentPacks",
+    "rules": [],
+    "steamAppId": "300550"
+  },
+  {
+    "name": "Shadowrun: Hong Kong",
+    "exe": [
+      "SRHK.exe"
+    ],
+    "files": [],
+    "modFolder": "SRHK_Data/StreamingAssets/ContentPacks",
+    "rules": [],
+    "steamAppId": "346940"
+  },
+  {
+    "name": "Shapez",
+    "exe": [
+      "shapez.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1318690"
+  },
+  {
+    "name": "Shapez 2",
+    "exe": [
+      "shapez 2.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2162800"
+  },
+  {
+    "name": "Shenmue I & II",
+    "exe": [
+      "Shenmue.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "758330"
+  },
+  {
+    "name": "Shin Megami Tensei V: Vengeance",
+    "exe": [
+      "SMTV-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1875830"
+  },
+  {
+    "name": "Sid Meier's Civilization V",
+    "exe": [
+      "CivilizationV.exe"
+    ],
+    "files": [],
+    "modFolder": "MODS",
+    "rules": [],
+    "steamAppId": "8930"
+  },
+  {
+    "name": "Sid Meier's Civilization VI",
+    "exe": [
+      "CivilizationVI.exe"
+    ],
+    "files": [],
+    "modFolder": "DLC",
+    "rules": [],
+    "steamAppId": "289070"
+  },
+  {
+    "name": "Sid Meier's Civilization VII",
+    "exe": [
+      "Civ7.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1295660"
+  },
+  {
+    "name": "Sifu",
+    "exe": [
+      "Sifu-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2138710"
+  },
+  {
+    "name": "Silent Hill 2 (2024)",
+    "exe": [
+      "SHProto-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2124490"
+  },
+  {
+    "name": "Sins of a Solar Empire II",
+    "exe": [
+      "Sins2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1575940"
+  },
+  {
+    "name": "Six Days in Fallujah",
+    "exe": [
+      "SixDays-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1548850"
+  },
+  {
+    "name": "Skater XL",
+    "exe": [
+      "SkaterXL.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "962730"
+  },
+  {
+    "name": "Skul: The Hero Slayer",
+    "exe": [
+      "Skul.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1147560"
+  },
+  {
+    "name": "Skyrim (2011)",
+    "exe": [
+      "TESV.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "72850"
+  },
+  {
+    "name": "Skyrim VR",
+    "exe": [
+      "SkyrimVR.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "611670"
+  },
+  {
+    "name": "Slay the Spire",
+    "exe": [
+      "SlayTheSpire.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "646570"
+  },
+  {
+    "name": "Slime Rancher",
+    "exe": [
+      "SlimeRancher.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "433340"
+  },
+  {
+    "name": "Slime Rancher 2",
+    "exe": [
+      "SlimeRancher2.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "1657630"
+  },
+  {
+    "name": "Smalland: Survive the Wilds",
+    "exe": [
+      "SMALLAND-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "768200"
+  },
+  {
+    "name": "Smite 2",
+    "exe": [
+      "Hemingway-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2437170"
+  },
+  {
+    "name": "SnowRunner",
+    "exe": [
+      "SnowRunner.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1465360"
+  },
+  {
+    "name": "SOMA",
+    "exe": [
+      "Soma.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "282140"
+  },
+  {
+    "name": "Sonic Frontiers",
+    "exe": [
+      "SonicFrontiers.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1237320"
+  },
+  {
+    "name": "Sonic Generations",
+    "exe": [
+      "SonicGenerations.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "71340"
+  },
+  {
+    "name": "Sonic Mania",
+    "exe": [
+      "SonicMania.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "584400"
+  },
+  {
+    "name": "Sonic Origins",
+    "exe": [
+      "SonicOrigins.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1794960"
+  },
+  {
+    "name": "Sonic X Shadow Generations",
+    "exe": [
+      "SONIC_X_SHADOW_GENERATIONS.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "2513280"
+  },
+  {
+    "name": "Sons Of The Forest",
+    "exe": [
+      "SonsOfTheForest.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1326470"
+  },
+  {
+    "name": "Soulmask",
+    "exe": [
+      "WS-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2646460"
+  },
+  {
+    "name": "Space Engineers",
+    "exe": [
+      "SpaceEngineers.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "244850"
+  },
+  {
+    "name": "Space Haven",
+    "exe": [
+      "spacehaven.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "979110"
+  },
+  {
+    "name": "Space Marine 2 (Warhammer 40,000)",
+    "exe": [
+      "Warhammer 40000 Space Marine 2.exe"
+    ],
+    "files": [],
+    "modFolder": "client_pc/root/paks",
+    "rules": [],
+    "steamAppId": "2183900"
+  },
+  {
+    "name": "Spelunky 2",
+    "exe": [
+      "Spel2.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "418530"
+  },
+  {
+    "name": "Spiritfarer: Farewell Edition",
+    "exe": [
+      "Spiritfarer.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "972660"
+  },
+  {
+    "name": "SPORE",
+    "exe": [
+      "SporeApp.exe"
+    ],
+    "files": [],
+    "modFolder": "DataEP1",
+    "rules": [],
+    "steamAppId": "17390"
+  },
+  {
+    "name": "Squad",
+    "exe": [
+      "SquadGame.exe"
+    ],
+    "files": [],
+    "modFolder": "SquadGame/Plugins/Mods",
+    "rules": [],
+    "steamAppId": "393380"
+  },
+  {
+    "name": "Star Wars Battlefront II (2005)",
+    "exe": [
+      "BattlefrontII.exe"
+    ],
+    "files": [],
+    "modFolder": "GameData/addon",
+    "rules": [],
+    "steamAppId": "6060"
+  },
+  {
+    "name": "Star Wars Battlefront II (2017)",
+    "exe": [
+      "starwarsbattlefrontii.exe"
+    ],
+    "files": [],
+    "modFolder": "ModData",
+    "rules": [],
+    "steamAppId": "1237950"
+  },
+  {
+    "name": "Star Wars Jedi: Fallen Order",
+    "exe": [
+      "starwarsjedifallenorder.exe"
+    ],
+    "files": [],
+    "modFolder": "SwGame/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1172380"
+  },
+  {
+    "name": "Star Wars Jedi: Survivor",
+    "exe": [
+      "JediSurvivor.exe"
+    ],
+    "files": [],
+    "modFolder": "SwGame/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1774580"
+  },
+  {
+    "name": "Star Wars: Empire at War",
+    "exe": [
+      "sweaw.exe",
+      "swfoc.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "32470"
+  },
+  {
+    "name": "Star Wars: Knights of the Old Republic",
+    "exe": [
+      "swkotor.exe"
+    ],
+    "files": [],
+    "modFolder": "Override",
+    "rules": [],
+    "steamAppId": "32370"
+  },
+  {
+    "name": "Star Wars: Knights of the Old Republic II",
+    "exe": [
+      "swkotor2.exe"
+    ],
+    "files": [],
+    "modFolder": "Override",
+    "rules": [],
+    "steamAppId": "208580"
+  },
+  {
+    "name": "Starbound",
+    "exe": [
+      "starbound.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "211820"
+  },
+  {
+    "name": "StarCraft II",
+    "exe": [
+      "SC2_x64.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": []
+  },
+  {
+    "name": "Starfield",
+    "exe": [
+      "Starfield.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "1716740"
+  },
+  {
+    "name": "Starsector",
+    "exe": [
+      "starsector.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": []
+  },
+  {
+    "name": "State of Decay 2: Juggernaut Edition",
+    "exe": [
+      "StateOfDecay2-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "495420"
+  },
+  {
+    "name": "Steel Division 2",
+    "exe": [
+      "SteelDivision2.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "919640"
+  },
+  {
+    "name": "Stellar Blade",
+    "exe": [
+      "SB-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "3489700"
+  },
+  {
+    "name": "Stellaris",
+    "exe": [
+      "stellaris.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "281990"
+  },
+  {
+    "name": "Stranded: Alien Dawn",
+    "exe": [
+      "Stranded.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1324130"
+  },
+  {
+    "name": "Stray",
+    "exe": [
+      "Stray-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1332010"
+  },
+  {
+    "name": "Street Fighter 6",
+    "exe": [
+      "StreetFighter6.exe"
+    ],
+    "files": [],
+    "modFolder": "reframework/autorun",
+    "rules": [
+      {
+        "ext": [
+          ".lua"
+        ],
+        "target": "reframework/autorun"
+      },
+      {
+        "ext": [
+          ".pak"
+        ],
+        "target": ""
+      }
+    ],
+    "steamAppId": "1364780"
+  },
+  {
+    "name": "Streets of Rogue",
+    "exe": [
+      "StreetsOfRogue.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "512900"
+  },
+  {
+    "name": "Subnautica",
+    "exe": [
+      "Subnautica.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "264710"
+  },
+  {
+    "name": "Subnautica: Below Zero",
+    "exe": [
+      "SubnauticaZero.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "848450"
+  },
+  {
+    "name": "Sun Haven",
+    "exe": [
+      "Sun Haven.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1432860"
+  },
+  {
+    "name": "Sunkenland",
+    "exe": [
+      "Sunkenland.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2080690"
+  },
+  {
+    "name": "Superliminal",
+    "exe": [
+      "SuperliminalSteam.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1049410"
+  },
+  {
+    "name": "Supermarket Simulator",
+    "exe": [
+      "Supermarket Simulator.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "2670630"
+  },
+  {
+    "name": "Surviving Mars",
+    "exe": [
+      "MarsSteam.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "464920"
+  },
+  {
+    "name": "SWAT 4",
+    "exe": [
+      "Swat4.exe"
+    ],
+    "files": [],
+    "modFolder": "Content",
+    "rules": []
+  },
+  {
+    "name": "System Shock (2023)",
+    "exe": [
+      "SystemShock-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "482400"
+  },
+  {
+    "name": "Tabletop Simulator",
+    "exe": [
+      "Tabletop Simulator.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "286160"
+  },
+  {
+    "name": "Tales of Arise",
+    "exe": [
+      "Tales of Arise.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "740130"
+  },
+  {
+    "name": "Teardown",
+    "exe": [
+      "teardown.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1167630"
+  },
+  {
+    "name": "TEKKEN 7",
+    "exe": [
+      "TekkenGame-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "389730"
+  },
+  {
+    "name": "TEKKEN 8",
+    "exe": [
+      "Polaris-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1778820"
+  },
+  {
+    "name": "Terraria",
+    "exe": [
+      "Terraria.exe"
+    ],
+    "files": [],
+    "modFolder": "tModLoader",
+    "rules": [],
+    "steamAppId": "105600"
+  },
+  {
+    "name": "tModLoader",
+    "exe": [
+      "tModLoader.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1281930"
+  },
+  {
+    "name": "The Callisto Protocol",
+    "exe": [
+      "TheCallistoProtocol-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1544020"
+  },
+  {
+    "name": "The Elder Scrolls III: Morrowind",
+    "exe": [
+      "Morrowind.exe"
+    ],
+    "files": [],
+    "modFolder": "Data Files",
+    "rules": [
+      {
+        "ext": [
+          ".esp",
+          ".esm",
+          ".esl",
+          ".bsa",
+          ".ba2"
+        ],
+        "target": "Data"
+      }
+    ],
+    "steamAppId": "22320"
+  },
+  {
+    "name": "The Elder Scrolls Online",
+    "exe": [
+      "eso64.exe"
+    ],
+    "files": [],
+    "modFolder": "AddOns",
+    "rules": [],
+    "steamAppId": "306130"
+  },
+  {
+    "name": "The First Descendant",
+    "exe": [
+      "M1-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2074920"
+  },
+  {
+    "name": "The Forest",
+    "exe": [
+      "TheForest.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "242760"
+  },
+  {
+    "name": "The Guild 3",
+    "exe": [
+      "The Guild 3.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "311260"
+  },
+  {
+    "name": "The Last of Us Part I",
+    "exe": [
+      "tlou-i.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1888930"
+  },
+  {
+    "name": "The Last of Us Part II Remastered",
+    "exe": [
+      "tlou-ii.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2531310"
+  },
+  {
+    "name": "The Outer Worlds",
+    "exe": [
+      "Indiana-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "578650"
+  },
+  {
+    "name": "The Quarry",
+    "exe": [
+      "TheQuarry-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1577120"
+  },
+  {
+    "name": "The Sims 3",
+    "exe": [
+      "TS3W.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods/Packages",
+    "rules": [],
+    "steamAppId": "47890"
+  },
+  {
+    "name": "The Sims 4",
+    "exe": [
+      "TS4_x64.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1222670"
+  },
+  {
+    "name": "The Stanley Parable: Ultra Deluxe",
+    "exe": [
+      "The Stanley Parable Ultra Deluxe.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1703340"
+  },
+  {
+    "name": "The Thaumaturge",
+    "exe": [
+      "TheThaumaturge-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1684350"
+  },
+  {
+    "name": "The Walking Dead: The Telltale Definitive Series",
+    "exe": [
+      "WDC.exe"
+    ],
+    "files": [],
+    "modFolder": "Archives",
+    "rules": [],
+    "steamAppId": "1449690"
+  },
+  {
+    "name": "The Witcher",
+    "exe": [
+      "witcher.exe"
+    ],
+    "files": [],
+    "modFolder": "Data/Override",
+    "rules": [],
+    "steamAppId": "20900"
+  },
+  {
+    "name": "The Witcher 2: Assassins of Kings",
+    "exe": [
+      "witcher2.exe"
+    ],
+    "files": [],
+    "modFolder": "CookedPC",
+    "rules": [],
+    "steamAppId": "20920"
+  },
+  {
+    "name": "TheHunter: Call of the Wild",
+    "exe": [
+      "theHunterCotW_F.exe"
+    ],
+    "files": [],
+    "modFolder": "dropzone",
+    "rules": [],
+    "steamAppId": "518790"
+  },
+  {
+    "name": "This War of Mine",
+    "exe": [
+      "This War of Mine.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "282070"
+  },
+  {
+    "name": "Timberborn",
+    "exe": [
+      "Timberborn.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1062090"
+  },
+  {
+    "name": "Tiny Tina's Wonderlands",
+    "exe": [
+      "Wonderlands.exe"
+    ],
+    "files": [],
+    "modFolder": "OakGame/Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1286680"
+  },
+  {
+    "name": "Titan Quest Anniversary Edition",
+    "exe": [
+      "TQ.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "475150"
+  },
+  {
+    "name": "Titanfall 2",
+    "exe": [
+      "Titanfall2.exe"
+    ],
+    "files": [],
+    "modFolder": "R2Northstar/mods",
+    "rules": [],
+    "steamAppId": "1237970"
+  },
+  {
+    "name": "Torchlight II",
+    "exe": [
+      "Torchlight2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "200710"
+  },
+  {
+    "name": "Total War: ATTILA",
+    "exe": [
+      "Attila.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "325610"
+  },
+  {
+    "name": "Total War: EMPIRE",
+    "exe": [
+      "Empire.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "10500"
+  },
+  {
+    "name": "Total War: MEDIEVAL II",
+    "exe": [
+      "medieval2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "4700"
+  },
+  {
+    "name": "Total War: NAPOLEON",
+    "exe": [
+      "Napoleon.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "34030"
+  },
+  {
+    "name": "Total War: PHARAOH",
+    "exe": [
+      "Pharaoh.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "1937780"
+  },
+  {
+    "name": "Total War: ROME II",
+    "exe": [
+      "Rome2.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "214950"
+  },
+  {
+    "name": "Total War: ROME REMASTERED",
+    "exe": [
+      "RomeRemastered.exe"
+    ],
+    "files": [],
+    "modFolder": "Contents",
+    "rules": [],
+    "steamAppId": "885970"
+  },
+  {
+    "name": "Total War: SHOGUN 2",
+    "exe": [
+      "Shogun2.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "201270"
+  },
+  {
+    "name": "Total War: THREE KINGDOMS",
+    "exe": [
+      "Three_Kingdoms.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "779340"
+  },
+  {
+    "name": "Total War: WARHAMMER II",
+    "exe": [
+      "Warhammer2.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "594570"
+  },
+  {
+    "name": "Total War: WARHAMMER III",
+    "exe": [
+      "Warhammer3.exe"
+    ],
+    "files": [],
+    "modFolder": "data",
+    "rules": [],
+    "steamAppId": "1142710"
+  },
+  {
+    "name": "Totally Accurate Battle Simulator",
+    "exe": [
+      "TotallyAccurateBattleSimulator.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "508440"
+  },
+  {
+    "name": "Townscaper",
+    "exe": [
+      "Townscaper.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1291340"
+  },
+  {
+    "name": "Trackmania",
+    "exe": [
+      "Trackmania.exe"
+    ],
+    "files": [],
+    "modFolder": "Openplanet",
+    "rules": [],
+    "steamAppId": "2225070"
+  },
+  {
+    "name": "Trailmakers",
+    "exe": [
+      "Trailmakers.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "585420"
+  },
+  {
+    "name": "Train Sim World 4",
+    "exe": [
+      "TrainSimWorld.exe"
+    ],
+    "files": [],
+    "modFolder": "TS2Prototype/Content/DLC",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2362300"
+  },
+  {
+    "name": "Transport Fever 2",
+    "exe": [
+      "TransportFever2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1066780"
+  },
+  {
+    "name": "Trepang2",
+    "exe": [
+      "CPPFPS-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1164940"
+  },
+  {
+    "name": "Tropico 6",
+    "exe": [
+      "Tropico6-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "492720"
+  },
+  {
+    "name": "Tunic",
+    "exe": [
+      "TUNIC.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "553420"
+  },
+  {
+    "name": "Two Point Campus",
+    "exe": [
+      "TPC.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1649080"
+  },
+  {
+    "name": "Two Point Hospital",
+    "exe": [
+      "TPH.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "535930"
+  },
+  {
+    "name": "ULTRAKILL",
+    "exe": [
+      "ULTRAKILL.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1229490"
+  },
+  {
+    "name": "Unreal Tournament",
+    "exe": [
+      "UnrealTournament.exe"
+    ],
+    "files": [],
+    "modFolder": "System",
+    "rules": []
+  },
+  {
+    "name": "Unturned",
+    "exe": [
+      "Unturned.exe"
+    ],
+    "files": [],
+    "modFolder": "Modules",
+    "rules": [],
+    "steamAppId": "304930"
+  },
+  {
+    "name": "V Rising",
+    "exe": [
+      "VRising.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1604030"
+  },
+  {
+    "name": "Valheim",
+    "exe": [
+      "valheim.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "892970"
+  },
+  {
+    "name": "Vampire Survivors",
+    "exe": [
+      "VampireSurvivors.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "Mods"
+      }
+    ],
+    "steamAppId": "1794680"
+  },
+  {
+    "name": "Vampire: The Masquerade - Bloodlines",
+    "exe": [
+      "vampire.exe"
+    ],
+    "files": [],
+    "modFolder": "Unofficial_Patch",
+    "rules": [],
+    "steamAppId": "2600"
+  },
+  {
+    "name": "Victoria 3",
+    "exe": [
+      "victoria3.exe"
+    ],
+    "files": [],
+    "modFolder": "mod",
+    "rules": [],
+    "steamAppId": "529340"
+  },
+  {
+    "name": "Viscera Cleanup Detail",
+    "exe": [
+      "UDK.exe"
+    ],
+    "files": [],
+    "modFolder": "UDKGame",
+    "rules": [],
+    "steamAppId": "246900"
+  },
+  {
+    "name": "Voidtrain",
+    "exe": [
+      "Voidtrain-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1159690"
+  },
+  {
+    "name": "Warcraft III: Reforged",
+    "exe": [
+      "Warcraft III.exe"
+    ],
+    "files": [],
+    "modFolder": "Maps",
+    "rules": []
+  },
+  {
+    "name": "Warhammer 40,000: Boltgun",
+    "exe": [
+      "Boltgun-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "2005010"
+  },
+  {
+    "name": "Warhammer 40,000: Darktide",
+    "exe": [
+      "Darktide.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1361210"
+  },
+  {
+    "name": "Warhammer 40,000: Dawn of War II",
+    "exe": [
+      "DOW2.exe"
+    ],
+    "files": [],
+    "modFolder": "GameAssets/Mods",
+    "rules": [],
+    "steamAppId": "15620"
+  },
+  {
+    "name": "Warhammer 40,000: Dawn of War Soulstorm",
+    "exe": [
+      "Soulstorm.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "9450"
+  },
+  {
+    "name": "Warhammer 40,000: Gladius - Relics of War",
+    "exe": [
+      "Gladius.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "489630"
+  },
+  {
+    "name": "Warhammer 40,000: Mechanicus",
+    "exe": [
+      "Mechanicus.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "673880"
+  },
+  {
+    "name": "Warhammer: Vermintide 2",
+    "exe": [
+      "vermintide2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "552500"
+  },
+  {
+    "name": "Wasteland 3",
+    "exe": [
+      "WL3.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "719040"
+  },
+  {
+    "name": "Watch Dogs",
+    "exe": [
+      "watch_dogs.exe"
+    ],
+    "files": [],
+    "modFolder": "data_win64",
+    "rules": [],
+    "steamAppId": "243470"
+  },
+  {
+    "name": "Watch Dogs 2",
+    "exe": [
+      "WatchDogs2.exe"
+    ],
+    "files": [],
+    "modFolder": "data_win64",
+    "rules": [],
+    "steamAppId": "447040"
+  },
+  {
+    "name": "Watch Dogs: Legion",
+    "exe": [
+      "WatchDogsLegion.exe"
+    ],
+    "files": [],
+    "modFolder": "data_win64",
+    "rules": [],
+    "steamAppId": "2239550"
+  },
+  {
+    "name": "Weird West",
+    "exe": [
+      "WeirdWest-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "1097350"
+  },
+  {
+    "name": "Wildfrost",
+    "exe": [
+      "Wildfrost.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1811990"
+  },
+  {
+    "name": "Wizard of Legend",
+    "exe": [
+      "WizardOfLegend.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "445980"
+  },
+  {
+    "name": "WorldBox - God Simulator",
+    "exe": [
+      "worldbox.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "1206560"
+  },
+  {
+    "name": "World War Z",
+    "exe": [
+      "wwzRetailEgs.exe",
+      "wwzSteam.exe"
+    ],
+    "files": [],
+    "modFolder": "client/preload/paks",
+    "rules": [],
+    "steamAppId": "699130"
+  },
+  {
+    "name": "Wreckfest",
+    "exe": [
+      "Wreckfest_x64.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "228380"
+  },
+  {
+    "name": "X4: Foundations",
+    "exe": [
+      "X4.exe"
+    ],
+    "files": [],
+    "modFolder": "extensions",
+    "rules": [],
+    "steamAppId": "392160"
+  },
+  {
+    "name": "XCOM 2",
+    "exe": [
+      "XCom2.exe"
+    ],
+    "files": [],
+    "modFolder": "XCom2-WarOfTheChosen/XComGame/Mods",
+    "rules": [],
+    "steamAppId": "268500"
+  },
+  {
+    "name": "XCOM: Chimera Squad",
+    "exe": [
+      "XCom.exe"
+    ],
+    "files": [],
+    "modFolder": "XComGame/Mods",
+    "rules": [],
+    "steamAppId": "882100"
+  },
+  {
+    "name": "XCOM: Enemy Unknown",
+    "exe": [
+      "XComGame.exe"
+    ],
+    "files": [],
+    "modFolder": "XComGame",
+    "rules": [],
+    "steamAppId": "200510"
+  },
+  {
+    "name": "Yakuza 0",
+    "exe": [
+      "Yakuza0.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "638970"
+  },
+  {
+    "name": "Yakuza Kiwami",
+    "exe": [
+      "YakuzaKiwami.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "834530"
+  },
+  {
+    "name": "Yakuza Kiwami 2",
+    "exe": [
+      "YakuzaKiwami2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "927380"
+  },
+  {
+    "name": "Yakuza: Like a Dragon",
+    "exe": [
+      "YakuzaLikeADragon.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "1235140"
+  },
+  {
+    "name": "Yes, Your Grace",
+    "exe": [
+      "YesYourGrace.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1115690"
+  },
+  {
+    "name": "Yooka-Laylee",
+    "exe": [
+      "YookaLaylee64.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "360830"
+  },
+  {
+    "name": "Your Only Move Is HUSTLE",
+    "exe": [
+      "YourOnlyMoveIsHUSTLE.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": [],
+    "steamAppId": "2212330"
+  },
+  {
+    "name": "Yu-Gi-Oh! Master Duel",
+    "exe": [
+      "masterduel.exe"
+    ],
+    "files": [],
+    "modFolder": "LocalData",
+    "rules": [],
+    "steamAppId": "1449850"
+  },
+  {
+    "name": "Zero Sievert",
+    "exe": [
+      "ZERO Sievert.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1782120"
+  },
+  {
+    "name": "American McGee's Alice",
+    "exe": [
+      "alice.exe"
+    ],
+    "files": [],
+    "modFolder": "base",
+    "rules": []
+  },
+  {
+    "name": "Alice: Madness Returns",
+    "exe": [
+      "AliceMadnessReturns.exe"
+    ],
+    "files": [],
+    "modFolder": "AliceGame",
+    "rules": [],
+    "steamAppId": "19680"
+  },
+  {
+    "name": "Black & White 2",
+    "exe": [
+      "white.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": []
+  },
+  {
+    "name": "Cities XXL",
+    "exe": [
+      "CitiesXXL.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [],
+    "steamAppId": "313010"
+  },
+  {
+    "name": "Command & Conquer: Tiberium Wars",
+    "exe": [
+      "CNC3.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": [],
+    "steamAppId": "24790"
+  },
+  {
+    "name": "Counter-Strike 2",
+    "exe": [
+      "cs2.exe"
+    ],
+    "files": [],
+    "modFolder": "game/csgo/addons",
+    "rules": [],
+    "steamAppId": "730"
+  },
+  {
+    "name": "Counter-Strike: Source",
+    "exe": [
+      "hl2.exe"
+    ],
+    "files": [],
+    "modFolder": "cstrike/custom",
+    "rules": [],
+    "steamAppId": "240"
+  },
+  {
+    "name": "Dota 2",
+    "exe": [
+      "dota2.exe"
+    ],
+    "files": [],
+    "modFolder": "game/dota_addons",
+    "rules": [],
+    "steamAppId": "570"
+  },
+  {
+    "name": "Escape Simulator",
+    "exe": [
+      "Escape Simulator.exe"
+    ],
+    "files": [],
+    "modFolder": "BepInEx/plugins",
+    "rules": [
+      {
+        "ext": [
+          ".dll"
+        ],
+        "target": "BepInEx/plugins"
+      }
+    ],
+    "steamAppId": "1435790"
+  },
+  {
+    "name": "Gothic",
+    "exe": [
+      "Gothic.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [],
+    "steamAppId": "65540"
+  },
+  {
+    "name": "Gothic II: Gold Edition",
+    "exe": [
+      "Gothic2.exe"
+    ],
+    "files": [],
+    "modFolder": "Data/modvdf",
+    "rules": [],
+    "steamAppId": "39510"
+  },
+  {
+    "name": "Gothic 3",
+    "exe": [
+      "Gothic3.exe"
+    ],
+    "files": [],
+    "modFolder": "Data",
+    "rules": [],
+    "steamAppId": "39500"
+  },
+  {
+    "name": "Heroes of Might and Magic III",
+    "exe": [
+      "Heroes3.exe"
+    ],
+    "files": [],
+    "modFolder": "Mods",
+    "rules": []
+  },
+  {
+    "name": "Kenshi 2",
+    "exe": [
+      "Kenshi2.exe"
+    ],
+    "files": [],
+    "modFolder": "mods",
+    "rules": []
+  }
+]

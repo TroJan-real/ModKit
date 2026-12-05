@@ -1,0 +1,90 @@
+<Window x:Class="ModKit.InstallPlanWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mod Kurulum Planı"
+        Icon="pack://application:,,,/Assets/modkit.ico"
+        Width="660" Height="540"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#1F1F23">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Mod Kurulum Planı" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock x:Name="TxtZipName" Foreground="#949BA4" FontSize="12" Margin="0,3,0,0" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#26272D" BorderBrush="#32343C" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+            <StackPanel>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtSummary" FontWeight="SemiBold" FontSize="13" />
+                    <TextBlock x:Name="TxtConfidence" Grid.Column="1" FontWeight="SemiBold" FontSize="13" Foreground="#4CAF50" />
+                </Grid>
+                <ProgressBar x:Name="ConfidenceBar" Height="6" Minimum="0" Maximum="100" Background="#16171B" Foreground="#2E7D32" BorderThickness="0" Margin="0,0,0,8" />
+                <ItemsControl x:Name="NotesList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Foreground="#D2D6DC" FontSize="12" Margin="0,2" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="WarningBanner" Grid.Row="2" Background="#3B2B15" BorderBrush="#D29922" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Otomatik karar verilemedi (FOMOD veya seçenekli mod klasörleri)." FontWeight="SemiBold" Foreground="#F0C674" FontSize="12" />
+                <CheckBox x:Name="ChkForce" Content="Yine de bu planla kur (--force)" Foreground="#F0F2F5" Margin="0,6,0,0" FontSize="12" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="3" Background="#16171B" BorderBrush="#32343C" BorderThickness="1" CornerRadius="6" Padding="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="FilesList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="2,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="26" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Entry}" Foreground="#949BA4" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="1" Text="→" Foreground="#D97724" HorizontalAlignment="Center" FontSize="12" />
+                                <TextBlock Grid.Column="2" Text="{Binding Dest}" Foreground="#E6EDF3" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Row="4" Margin="0,12,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Mod Adı:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold" />
+            <TextBox x:Name="TxtModName" Grid.Column="1" Style="{StaticResource DarkTextBox}" />
+            <CheckBox x:Name="ChkAutoDeploy" Grid.Column="2" Content="Kurduktan sonra dağıt" Foreground="#E6EDF3" VerticalAlignment="Center" Margin="14,0,0,0" IsChecked="True" />
+        </Grid>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="İptal" Style="{StaticResource SecondaryButton}" Width="90" Margin="0,0,8,0" Click="Cancel_Click" />
+            <Button x:Name="BtnInstall" Content="Modu Kur" Style="{StaticResource OrangeButton}" Width="120" Click="Install_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,28 @@
+{
+  "name": "Skyrim Special Edition",
+  "exe": [
+    "SkyrimSE.exe"
+  ],
+  "files": [
+    "Data/Skyrim.esm"
+  ],
+  "modFolder": "Data",
+  "rules": [
+    {
+      "ext": [
+        ".esp",
+        ".esm",
+        ".esl",
+        ".bsa"
+      ],
+      "target": "Data"
+    },
+    {
+      "ext": [
+        ".dll"
+      ],
+      "target": "Data/SKSE/Plugins"
+    }
+  ],
+  "steamAppId": "489830"
+}

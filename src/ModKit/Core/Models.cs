@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace ModKit.Core;
+
+public class GameProfile
+{
+    public string Name { get; set; } = "";
+    public string[] Exe { get; set; } = [];
+    public string[] Files { get; set; } = [];
+    public string ModFolder { get; set; } = "";
+    public string RootOffset { get; set; } = ".";
+    public string? Note { get; set; }
+    public string? SteamAppId { get; set; }
+    public string? GogAppId { get; set; }
+    public List<ExtRule> Rules { get; set; } = [];
+    public string? SourceFile { get; set; }
+    [JsonIgnore]
+    public bool IsCatalog { get; set; }
+}
+
+public class ExtRule
+{
+    public string[] Ext { get; set; } = [];
+    public string Target { get; set; } = "";
+}
+
+public class ModEntry
+{
+    public string Name { get; set; } = "";
+    public bool Enabled { get; set; } = true;
+    public DateTime AddedAt { get; set; } = DateTime.Now;
+    public List<string> Files { get; set; } = [];
+}
+
+public class DeployedFile
+{
+    public string Mod { get; set; } = "";
+    public string Method { get; set; } = "copy"; // hardlink | copy
+}
+
+public class GameState
+{
+    public List<ModEntry> Mods { get; set; } = [];
+    public Dictionary<string, DeployedFile> Deployed { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    public List<string> Originals { get; set; } = [];
+    public List<string> CreatedDirs { get; set; } = [];
+}
+
+public class DeployResult
+{
+    public int Linked { get; set; }
+    public int Copied { get; set; }
+    public int Removed { get; set; }
+    public List<string> Conflicts { get; set; } = [];
+    public List<string> Warnings { get; set; } = [];
+}
+
+public class ConflictItem
+{
+    public string Dest { get; set; } = "";
+    public List<string> Mods { get; set; } = [];
+    public string Winner => Mods.Count > 0 ? Mods[^1] : "";
+    public string ChainText => string.Join("  <  ", Mods);
+}
+
+public class AppSettings
+{
+    public List<string> Recent { get; set; } = [];
+    public List<string> ScanPaths { get; set; } = [];
+    public bool ForceCopy { get; set; } = true;
+    public bool AutoDeploy { get; set; } = true;
+    public bool ConfirmDestructive { get; set; } = true;
+    public bool RelativeTimes { get; set; } = true;
+    public string Language { get; set; } = "Türkçe";
+}

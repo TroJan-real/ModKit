@@ -1,0 +1,12 @@
+{
+  "name": "Stardew Valley",
+  "exe": [
+    "Stardew Valley.exe"
+  ],
+  "files": [
+    "Content"
+  ],
+  "modFolder": "Mods",
+  "note": "Modların çoğu SMAPI ister, önce SMAPI'yi kur.",
+  "steamAppId": "413150"
+}
