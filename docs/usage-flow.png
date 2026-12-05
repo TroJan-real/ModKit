@@ -1,0 +1,65 @@
+╔══════════════════════════════════════════════════════╗
+║        K U L L A N I M   A K I Š I                   ║
+║          ────────────────────────────────────────    ║
+╠══════════════════════════════════════════════════════╣
+║                                                     ║
+║  [1] modkit.exe                                     ║
+║       └──→ Numaralı Menü açılır                    ║
+║              (oyun seç, kur, sırala, çakışma, vb.)   ║
+║                                                     ║
+║  [2] detect "D:\Oyunlar\Skyrim"                     ║
+║       └──→ Oyun tanıma:                            ║
+║           ├─ .exe dosyası aranır (Data/...)        ║
+║           ├─ Profil kontrolü (skyrim-se.json)      ║
+║           └─ Otomatik tespit (GuessEngine)         ║
+║                                                     ║
+║  [3] plan "D:\Oyunlar\Skyrim" mod.zip               ║
+║       └──→ Kurma ÖNCESİ önizleme:                  ║
+║           ├─ LayoutAnalyzer çalışır                 ║
+║           ├─ Hedef klasör belirlenir                ║
+║           ├─ Güven yüzdesi gösterilir              ║
+║           ├─ Çakışmalar listelenir                  ║
+║           └─ Dosya yolları doğrulanır               ║
+║                                                     ║
+║  [4] install "D:\Oyunlar\Skyrim" mod.zip            ║
+║       └──→ Kurma AŞAMALARI:                        ║
+║           ├─ [STAGING] → .modkit/staging/<ad>/      ║
+║           │              (zip açılır, oyun dokunmaz) ║
+║           │                                         ║
+║           ├─ [DEPLOY]  → Etkin modlar               ║
+║           │              hardlink/kopya ile          ║
+║           │              oyuna yansıtılır            ║
+║           │              (çakışma kontrolü)          ║
+║           │                                         ║
+║           └─ [ORİJİNAL]→ Ezilen dosyalar             ║
+║                      .modkit/originals/              ║
+║                      klasörüne yedeklenir            ║
+║                                                     ║
+║  [5] list "D:\Oyunlar\Skyrim"                       ║
+║       └──→ Aktif/pasif modları gösterir             ║
+║                                                     ║
+║  [6] conflicts "D:\Oyunlar\Skyrim"                   ║
+║       └──→ Çakışan dosyaları listeler              ║
+║                                                     ║
+║  [7] priority "D:\Oyunlar\Skyrim" ad 3               ║
+║       └──→ Öncelik sırasını değiştirir             ║
+║                                                     ║
+║  [8] disable/enable                                 ║
+║       └──→ Modu pasif/aktif eder                   ║
+║                                                     ║
+║  [9] deploy "D:\Oyunlar\Skyrim"                      ║
+║       └──→ Staging'deki modları oyuna yansıtır     ║
+║                                                     ║
+║  [10] purge "D:\Oyunlar\Skyrim"                      ║
+║        └──→ Oyundaki tüm mod dosyalarını geri       ║
+║             alır, oyunu orijinal haline döndürür    ║
+║                                                     ║
+╚══════════════════════════════════════════════════════╝
+
+BAYRAKLAR:
+  --force   → FOMOD/opsiyonlu modlarda otomatik onayla (sormaz)
+  --copy    → Hardlink yerine kopya ile dağıt (farklı sürücü için)
+  --no-deploy → Sadece staging'e aç, oyuna yansıtma
+
+Sürükle-Bırak:
+  modkit.exe penceresine .zip dosyasını sürükleyip bırakabilirsin.

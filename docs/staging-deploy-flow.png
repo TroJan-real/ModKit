@@ -1,0 +1,93 @@
+╔══════════════════════════════════════════════════════╗
+║      S T A G I N G   +   D E P L O Y                ║
+║       ────────────────────────────────────────────  ║
+╠══════════════════════════════════════════════════════╣
+║                                                     ║
+║    [ZIP MOD DOSYASI]                                ║
+║    ┌──────────────────────┐                         ║
+║    │ MyMod-1.2.zip        │                         ║
+║    ├──────────────────────┤                         ║
+║    │  MyMod-1.2/         │                         ║
+║    │    Data/            │                         ║
+║    │    Meshes/          │                         ║
+║    │       MyMod/        │                         ║
+║    │           texture   │                         ║
+║    │           .dds      │                         ║
+║    │    Readme.txt       │ ← ATLANIR                ║
+║    │    Screenshots/     │ ← ATLANIR               ║
+║    │    mymod.7z        │ ← ATLANIR (içte mod)     ║
+║    └──────────────────────┘                         ║
+║           ▲                                        ║
+║           │                                        ║
+║           ▼                                        ║
+║   ┌─────────────────────────┐                      ║
+║   │ LAYOUT ANALYZER         │ ← "Akıllı Yerleşim"  ║
+║   ├─────────────────────────┤                      ║
+║   │ • Wrapper atla:        │                      ║
+║   │   MyMod-1.2/Data/... → Data/...            │
+║   │ • Eksik klasör bulur:  │                      ║
+║   │   Meshes/MyMod →       │                      ║
+║   │   Data/Meshes/MyMod/     (varsa)              │
+║   │ • Uzantı kuralı:       │                      ║
+║   │   .esp/.esm → Data      │                      ║
+║   │   .dll → SKSE/Plugins   │                      ║
+║   │ • Dokümantasyon atlar  │                      ║
+║   └─────────────────────────┘                      ║
+║           ▲                                        ║
+║           │                                        ║
+║    ┌──────┴──────┐                                ║
+║    │             ▼                                │
+║    │   PLAN      │                               ║
+║    │ ─────────── │                               ║
+║    │ Hedef:      │                               ║
+║    │ Data/       │                               ║
+║    │ Meshes/     │                               ║
+║    │ MyMod/      │                               ║
+║    │ texture.dds │    Güven: %92                ║
+║    └─────────────┘                               ║
+║           ▲                                      ║
+║           │                                      ║
+║   ┌───────┴───────┐                             ║
+║   │               ▼                             │
+║   │    OYUN      │                             ║
+║   │   Klasör     │                             ║
+║   ├──────────────┤                             ║
+║   │ Data/        │                             ║
+║   │ Meshes/MyMod/│ ← texture.dds (hardlink)    ║
+║   │               │                             ║
+║   │ .modkit/      │                             ║
+║   │  originals/   │ ← ezilen dosyalar yedeklenir  ║
+║   │     Data/     │                             ║
+║   │     texture   │ ← (orijinal, mod öncesi)    ║
+║   └───────────────┘                             ║
+║           ▲                                      ║
+║           │                                      ║
+║           ▼                                      ║
+║   ┌─────────────────────────┐                    ║
+║   │  ÇAKIŞMA YÖNETİMİ       │                    ║
+║   ├─────────────────────────┤                    ║
+║   │ • Sonraki mod kazanır   │                    ║
+║   │ • Kaybeden staging'de   │ ← bozulmaz!        ║
+║   │   (bozulmadan durur)    │                    ║
+║   │ • priority ile sıra     │                    ║
+║   │  değiştirilebilir      │                    ║
+║   └─────────────────────────┘                    ║
+║           ▲                                      ║
+║           │                                      ║
+║   ┌───────┴───────┐                             ║
+║   │               ▼                             │
+║   │     PURGE                                    │
+║   ├───────────────┤                             ║
+║   │ • Oyundaki tüm  │ ← mod dosyaları geri       │
+║   │   mod dosyaları│    alınır                  ║
+║   │ • Orijinal      │ ← .modkit/originals/       │
+║   │   haline        │    klasörinden geri konur  │
+║   │   döner         │                             ║
+║   │ • Staging'deki  │ ← modlar orada kalır,      │
+║   │   modlar silinmez│   sadece deploy edilmez    │
+║   └─────────────────┘                            ║
+║                                                   ║
+╚══════════════════════════════════════════════════════╝
+
+NOT: Hardlink kullanır → disk alanı harcamaz. Aynı sürücü gerekir.
+     Farklıysa --copy kullan (kopyalama ile dağıtım).
