@@ -1,0 +1,738 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "frameworks": [
+    {
+      "id": "bepinex-auto",
+      "name": "BepInEx (Unity)",
+      "description": "Unity oyunlari icin eklenti yukleyici. Mono veya IL2CPP otomatik secilir.",
+      "verified": true,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "BepInEx/BepInEx",
+          "asset": "^BepInEx_(win_)?{arch}_5\\..*\\.zip$",
+          "tagRegex": "^v5\\.",
+          "when": [
+            "*_Data/Managed/Assembly-CSharp.dll",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_{arch}_5.4.23.2.zip",
+          "when": [
+            "*_Data/Managed/Assembly-CSharp.dll",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "github",
+          "repo": "BepInEx/BepInEx",
+          "asset": "^BepInEx_(win_)?{arch}_5\\..*\\.zip$",
+          "tagRegex": "^v5\\.",
+          "when": [
+            "UnityPlayer.dll",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_{arch}_5.4.23.2.zip",
+          "when": [
+            "UnityPlayer.dll",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "github",
+          "repo": "BepInEx/BepInEx",
+          "asset": "^BepInEx_(win_)?{arch}_5\\..*\\.zip$",
+          "tagRegex": "^v5\\.",
+          "when": [
+            "MonoBleedingEdge",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_{arch}_5.4.23.2.zip",
+          "when": [
+            "MonoBleedingEdge",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "github",
+          "repo": "BepInEx/BepInEx",
+          "asset": "^BepInEx_(win_)?{arch}_5\\..*\\.zip$",
+          "tagRegex": "^v5\\.",
+          "when": [
+            "*_Data/Managed",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_{arch}_5.4.23.2.zip",
+          "when": [
+            "*_Data/Managed",
+            "!GameAssembly.dll"
+          ]
+        },
+        {
+          "type": "github",
+          "repo": "BepInEx/BepInEx",
+          "asset": "^BepInEx-Unity\\.IL2CPP-win-{arch}-6\\..*\\.zip$",
+          "tagRegex": "^v6\\.",
+          "prerelease": true,
+          "when": [
+            "GameAssembly.dll"
+          ]
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "BepInEx/core/BepInEx.dll"
+      ],
+      "notes": "Mono: BepInEx 5 (LTS). IL2CPP: BepInEx 6 on-surum; yeni IL2CPP oyunlari icin kutuphane deposuna Bleeding Edge build koy."
+    },
+    {
+      "id": "reframework",
+      "name": "REFramework (RE Engine)",
+      "description": "Resident Evil, Monster Hunter Rise/Wilds, DMC5, SF6, Dragon's Dogma 2 icin Lua mod altyapisi.",
+      "verified": true,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "praydog/REFramework-nightly",
+          "asset": "^REFramework\\.zip$"
+        },
+        {
+          "type": "github",
+          "repo": "praydog/REFramework",
+          "asset": "^REFramework\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root",
+        "only": [
+          "dinput8.dll"
+        ]
+      },
+      "detect": [
+        "dinput8.dll"
+      ],
+      "notes": "VR kullanmayan icin sadece dinput8.dll kopyalanir. Mods icin reframework/autorun klasoru oyunda otomatik olusur."
+    },
+    {
+      "id": "ue4ss",
+      "name": "UE4SS (Unreal Engine)",
+      "description": "Unreal Engine 4/5 oyunlari icin Lua/BP mod altyapisi. Sadece script modlari icin gerekir; .pak modlari icin gerekmez.",
+      "verified": true,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "UE4SS-RE/RE-UE4SS",
+          "asset": "^UE4SS_v[0-9][^/]*\\.zip$",
+          "tagRegex": "^v[0-9]"
+        },
+        {
+          "type": "github",
+          "repo": "UE4SS-RE/RE-UE4SS",
+          "asset": "^UE4SS_.*\\.zip$",
+          "prerelease": true
+        }
+      ],
+      "install": {
+        "to": "shippingDir"
+      },
+      "detect": [
+        "dwmapi.dll",
+        "ue4ss"
+      ],
+      "notes": "Dosyalar *-Shipping.exe'nin oldugu Binaries/Win64 klasorune cikar. Bazi oyunlar icin ozel ayar (zCustomGameConfigs) gerekir."
+    },
+    {
+      "id": "bepinexpack-valheim",
+      "name": "BepInExPack Valheim",
+      "description": "Valheim icin hazir ayarli BepInEx paketi (Thunderstore, denikson). Valheim modlarinin cogu bunu ister.",
+      "verified": true,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/",
+          "note": "Zip'i ac, BepInExPack_Valheim klasorunun ICERIGINI oyun kokune tasi (klasorun kendisini degil)."
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "BepInEx",
+        "winhttp.dll",
+        "doorstop_config.ini"
+      ]
+    },
+    {
+      "id": "melonloader",
+      "name": "MelonLoader",
+      "description": "Unity (Mono/IL2CPP) oyunlari icin alternatif mod yukleyici.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "LavaGang/MelonLoader",
+          "asset": "^MelonLoader\\.{arch}\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "MelonLoader/net6/MelonLoader.dll",
+        "version.dll"
+      ]
+    },
+    {
+      "id": "smapi",
+      "name": "SMAPI (Stardew Valley)",
+      "description": "Stardew Valley modlari icin zorunlu mod API'si.",
+      "verified": true,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://smapi.io/",
+          "note": "SMAPI zip'ini oyun klasoru DISINDA bir yere ac ve 'install on Windows.bat' dosyasini calistir (Stardew Valley Wiki)."
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "StardewModdingAPI.exe"
+      ]
+    },
+    {
+      "id": "lovely",
+      "name": "Lovely Injector (Balatro)",
+      "description": "Balatro icin Lua enjektoru; Steamodded vb. modlar bunu ister.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "ethangreen-dev/lovely-injector",
+          "asset": "^lovely-x86_64-pc-windows-msvc\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "version.dll"
+      ]
+    },
+    {
+      "id": "asi-loader-x64",
+      "name": "Ultimate ASI Loader (x64)",
+      "description": ".asi eklentilerini yukler (GTA V, Cyberpunk vb.).",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "ThirteenAG/Ultimate-ASI-Loader",
+          "asset": "^Ultimate-ASI-Loader_x64\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "dinput8.dll"
+      ]
+    },
+    {
+      "id": "asi-loader-x86",
+      "name": "Ultimate ASI Loader (x86)",
+      "description": "32-bit GTA III/VC/SA ve benzeri eski oyunlar icin .asi yukleyici.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "ThirteenAG/Ultimate-ASI-Loader",
+          "asset": "^Ultimate-ASI-Loader\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "dinput8.dll"
+      ]
+    },
+    {
+      "id": "gta-modloader",
+      "name": "Mod Loader (GTA III/VC/SA)",
+      "description": "modloader klasorundeki modlari oyun dosyasini bozmadan yukler.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://gtaforums.com/topic/669520-mod-loader/",
+          "note": "Dogrudan indirme yok; dosyayi kutuphane deposunun frameworks release'ine gta-modloader.zip olarak yukle."
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "modloader"
+      ]
+    },
+    {
+      "id": "scripthookv",
+      "name": "Script Hook V (GTA V)",
+      "description": "GTA V .asi script modlari icin gerekli. Resmi dagitim sadece dev-c.com uzerinden.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "http://www.dev-c.com/gtav/scripthookv/",
+          "note": "Resmi site dogrudan indirme baglantisi vermez; kutuphane deposuna koy."
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "ScriptHookV.dll"
+      ]
+    },
+    {
+      "id": "me2",
+      "name": "Mod Engine 2 (FromSoftware)",
+      "description": "Elden Ring, Nightreign, Dark Souls III, Sekiro, Armored Core VI dosya degistirme modlari icin.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "soulsmods/ModEngine2",
+          "asset": "^ModEngine-.*-win64\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "ModEngine2",
+        "stripRoot": true
+      },
+      "detect": [
+        "ModEngine2/modengine2_launcher.exe"
+      ],
+      "notes": "Mod Engine 2 kendi baslaticisiyla (modengine2_launcher.exe) oyunu acar."
+    },
+    {
+      "id": "hk-modding-api",
+      "name": "Hollow Knight Modding API",
+      "description": "Hollow Knight modlari icin resmi mod API'si.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "hk-modding/api",
+          "asset": "^ModdingApiWin\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "hollow_knight_Data/Managed"
+      },
+      "detect": [
+        "hollow_knight_Data/Managed/Mods"
+      ]
+    },
+    {
+      "id": "bannerlord-blse",
+      "name": "Bannerlord Software Extender (BLSE)",
+      "description": "Mount & Blade II: Bannerlord modlari icin guvenli baslatici.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "BUTR/Bannerlord.BLSE",
+          "asset": ".*BLSE.*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "bin/Win64_Shipping_Client/Bannerlord.BLSE.Standalone.exe"
+      ]
+    },
+    {
+      "id": "bg3se",
+      "name": "BG3 Script Extender",
+      "description": "Baldur's Gate 3 script modlari icin (Norbyte).",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "Norbyte/bg3se",
+          "asset": ".*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "shippingDir"
+      },
+      "detect": [
+        "bin/DWrite.dll"
+      ]
+    },
+    {
+      "id": "reloaded-ii",
+      "name": "Reloaded-II",
+      "description": "Persona 4 Golden / 5 Royal / 3 Reload gibi oyunlar icin mod yukleyici ve yoneticisi.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "Reloaded-Project/Reloaded-II",
+          "asset": "^Release\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "Reloaded-II"
+      },
+      "detect": [
+        "Reloaded-II/Reloaded-II.exe"
+      ]
+    },
+    {
+      "id": "hedge-mod-manager",
+      "name": "HedgeModManager (Sonic)",
+      "description": "Sonic Generations/Frontiers/Shadow Generations icin mod yoneticisi.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "thesupersonic16/HedgeModManager",
+          "asset": ".*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "HedgeModManager"
+      },
+      "detect": [
+        "HedgeModManager/HedgeModManager.exe"
+      ]
+    },
+    {
+      "id": "red4ext",
+      "name": "RED4ext",
+      "description": "Cyberpunk 2077 icin DLL eklenti yukleyici.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "WopsS/RED4ext",
+          "asset": "^red4ext_.*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "red4ext/RED4ext.dll"
+      ]
+    },
+    {
+      "id": "redscript",
+      "name": "redscript",
+      "description": "Cyberpunk 2077 .reds script derleyicisi.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "jac3km4/redscript",
+          "asset": "^redscript-.*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "engine/tools/scc.exe"
+      ]
+    },
+    {
+      "id": "codeware",
+      "name": "Codeware",
+      "description": "Cyberpunk 2077 modlarinin ortak kutuphanesi.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "psiberx/cp2077-codeware",
+          "asset": "^Codeware-.*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "red4ext/plugins/Codeware"
+      ]
+    },
+    {
+      "id": "archivexl",
+      "name": "ArchiveXL",
+      "description": "Cyberpunk 2077 ozel arsiv/kiyafet modlari icin.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "psiberx/cp2077-archive-xl",
+          "asset": "^ArchiveXL-.*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "red4ext/plugins/ArchiveXL"
+      ]
+    },
+    {
+      "id": "tweakxl",
+      "name": "TweakXL",
+      "description": "Cyberpunk 2077 tweak (yaml) modlari icin.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "psiberx/cp2077-tweak-xl",
+          "asset": "^TweakXL-.*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "red4ext/plugins/TweakXL"
+      ]
+    },
+    {
+      "id": "cet",
+      "name": "Cyber Engine Tweaks",
+      "description": "Cyberpunk 2077 Lua modlari ve konsol.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "maximegmd/CyberEngineTweaks",
+          "asset": "^cet_.*\\.zip$"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "bin/x64/plugins/cyber_engine_tweaks.asi"
+      ]
+    },
+    {
+      "id": "skse-le",
+      "name": "SKSE (Skyrim 2011)",
+      "description": "Skyrim LE script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://skse.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: skse-le.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "skse_loader.exe"
+      ]
+    },
+    {
+      "id": "skse64",
+      "name": "SKSE64 (Skyrim SE/AE)",
+      "description": "Skyrim Special Edition script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://skse.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: skse64.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "skse64_loader.exe"
+      ]
+    },
+    {
+      "id": "skse-vr",
+      "name": "SKSEVR (Skyrim VR)",
+      "description": "Skyrim VR script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://skse.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: skse-vr.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "sksevr_loader.exe"
+      ]
+    },
+    {
+      "id": "f4se",
+      "name": "F4SE (Fallout 4)",
+      "description": "Fallout 4 script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://f4se.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: f4se.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "f4se_loader.exe"
+      ]
+    },
+    {
+      "id": "f4se-vr",
+      "name": "F4SEVR (Fallout 4 VR)",
+      "description": "Fallout 4 VR script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://f4se.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: f4se-vr.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "f4sevr_loader.exe"
+      ]
+    },
+    {
+      "id": "sfse",
+      "name": "SFSE (Starfield)",
+      "description": "Starfield script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://sfse.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: sfse.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "sfse_loader.exe"
+      ]
+    },
+    {
+      "id": "obse",
+      "name": "OBSE (Oblivion)",
+      "description": "Oblivion script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://obse.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: obse.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "obse_loader.exe"
+      ]
+    },
+    {
+      "id": "fose",
+      "name": "FOSE (Fallout 3)",
+      "description": "Fallout 3 script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://fose.silverlock.org/",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: fose.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "fose_loader.exe"
+      ]
+    },
+    {
+      "id": "nvse",
+      "name": "xNVSE (Fallout New Vegas)",
+      "description": "Fallout New Vegas script extender.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "github",
+          "repo": "xNVSE/NVSE",
+          "asset": "^nvse_.*\\.(zip|7z)$"
+        },
+        {
+          "type": "manual",
+          "url": "https://github.com/xNVSE/NVSE/releases"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "nvse_loader.exe"
+      ]
+    },
+    {
+      "id": "stracker",
+      "name": "Stracker's Loader (MH World)",
+      "description": "Monster Hunter World nativePC mod yukleyicisi.",
+      "verified": false,
+      "sources": [
+        {
+          "type": "manual",
+          "url": "https://www.nexusmods.com/monsterhunterworld/mods/1982",
+          "note": "Resmi dagitim GitHub'da degil. Dosyayi kutuphane deposunun 'frameworks' release'ine yukle: stracker.zip"
+        }
+      ],
+      "install": {
+        "to": "root"
+      },
+      "detect": [
+        "dinput8.dll"
+      ]
+    }
+  ]
+}

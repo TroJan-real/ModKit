@@ -24,5 +24,118 @@
       "target": "Data/SKSE/Plugins"
     }
   ],
-  "steamAppId": "489830"
+  "steamAppId": "489830",
+  "modding": {
+    "schema": 2,
+    "verifiedOn": "2026-12-06",
+    "sources": {
+      "skse-readme": "https://www.nexusmods.com/skyrimspecialedition/mods/30379?tab=docs",
+      "step": "https://stepmodifications.org/wiki/SKSE64",
+      "nexus-guide": "https://www.nexusmods.com/skyrimspecialedition/articles/1038",
+      "nexus-glossary": "https://www.nexusmods.com/skyrimspecialedition/articles/11685"
+    },
+    "loaders": [
+      {
+        "id": "skse64",
+        "name": "SKSE64",
+        "required": false,
+        "requiredFor": "SKSE eklentisi (.dll) ve script uzantısı isteyen modlar",
+        "src": [
+          "skse-readme",
+          "step"
+        ],
+        "download": {
+          "type": "manual",
+          "url": "https://skse.silverlock.org/",
+          "autoInstallable": false,
+          "note": "GitHub'da sürüm yok; kendi kütüphane deposuna yüklenebilir."
+        },
+        "install": {
+          "method": "extract",
+          "files": [
+            {
+              "from": "skse64_X_X_X.dll",
+              "dest": "gameRoot"
+            },
+            {
+              "from": "skse64_loader.exe",
+              "dest": "gameRoot"
+            },
+            {
+              "from": "skse64_steam_loader.dll",
+              "dest": "gameRoot",
+              "note": "Sadece Steam sürümlerinde bulunur"
+            },
+            {
+              "from": "Data/Scripts/*.pex",
+              "dest": "Data/Scripts"
+            }
+          ]
+        },
+        "detect": [
+          "skse64_loader.exe"
+        ],
+        "launch": {
+          "exe": "skse64_loader.exe",
+          "note": "SKSE64 çalışsın diye oyun/mod yöneticisi her zaman bu yükleyiciyle başlatmalı."
+        },
+        "uninstall": "Oyun klasöründeki skse64_ ile başlayan .dll ve .exe dosyalarını sil.",
+        "warning": "Her oyun güncellemesi SKSE'yi bozar; oyun sürümüne uygun SKSE64 gerekir."
+      }
+    ],
+    "paths": {
+      "modsFolder": "Data",
+      "skseSettings": "Data/SKSE/SKSE.ini",
+      "skseSettingsNote": "Dosya yoksa elle oluşturulur (STEP kılavuzu)."
+    },
+    "modTypes": [
+      {
+        "id": "plugin",
+        "name": "Eklenti (.esp/.esm/.esl)",
+        "src": [
+          "nexus-glossary"
+        ],
+        "install": {
+          "method": "extract",
+          "dest": "Data",
+          "layout": "Zip içeriği Data köküne gelir."
+        },
+        "loadOrder": {
+          "required": true,
+          "rule": "Bir eklenti her zaman kendi master'larının altında olmalı; ESM'ler en üstte.",
+          "note": "Sıralama dosyası ve araçları sonraki fazda doğrulanacak."
+        }
+      },
+      {
+        "id": "archive",
+        "name": "Arşiv (.bsa)",
+        "src": [
+          "nexus-guide"
+        ],
+        "install": {
+          "method": "extract",
+          "dest": "Data"
+        },
+        "requires": "Yüklenmesi için aynı adlı (veya boş/dummy) bir eklenti (.esp) gerekir."
+      },
+      {
+        "id": "skse-plugin",
+        "name": "SKSE eklentisi (.dll)",
+        "src": [
+          "nexus-glossary"
+        ],
+        "install": {
+          "method": "extract",
+          "dest": "Data/SKSE/Plugins"
+        },
+        "requiresLoader": "skse64"
+      }
+    ],
+    "modManagerNote": "MO2 gibi araçlar modları sanal klasörde tutar; ModKit kendi staging/deploy modeliyle çalışır. SKSE kök dosyaları (exe/dll) Data dışında olduğu için kök dosya desteği gerekir.",
+    "unverified": [
+      "Plugins.txt'in Windows'taki tam yolu ve ModKit'in yazması gereken biçim",
+      "Eklenti sayısı sınırları (255 / ESL) ayrıntıları",
+      "Anniversary Edition için SKSE sürüm eşlemesi"
+    ]
+  }
 }

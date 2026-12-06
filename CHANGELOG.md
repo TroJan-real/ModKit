@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.6.3 - NieR:Automata düz dosya modları, BepInEx yedek indirme
+- Kütüphane indirme: GitHub API cevap vermezse BepInEx 5.4.23.2 doğrudan adresten indirilir (yedek kaynak). `url` kaynaklarında `{arch}` desteği.
+- BepInEx Mono tespiti genişletildi: `Assembly-CSharp.dll` bulunamasa da `UnityPlayer.dll`, `MonoBleedingEdge` veya `*_Data/Managed` varsa (ve `GameAssembly.dll` yoksa) Mono sayılır (Content Warning).
+- Karışık BepInEx zip'leri: bir klasör BepInEx/winhttp.dll/doorstop_config.ini içeriyorsa (ör. "THE NEEDED VERSION BEPINEX" klasörü) onun içeriği oyun köküne, kalan dosyalar `BepInEx/plugins`'e kurulur.
+- Kütüphane hatası artık gerçek sebebi gösterir (bağlantı hatası, motor dosyası bulunamadı vb.).
+- `profiles/games/nier-automata.json`: `.dat`/`.dtt` dosyaları artık `data/pl` klasörüne planlanır (önceden düz arşivlerde hedef oyun kökü çıkıyordu).
+- Kurulum sihirbazı sürümü 0.6.0 yerine 0.6.3 oldu (dosya adı ve bat mesajı düzeltildi).
+
+## v0.6.2 - parti 1: ilk 100 oyunun profili
+- `profiles/games/` altında 100 oyun dosyası (26 Unreal pak + 14 BepInEx aile seviyesinde kaynaklı, 60 katalog iskeleti). `INDEX.md` listeyi gösterir.
+
+## v0.6.1 - oyun başına kaynaklı "modding" profili
+- `valheim.json`, `stardew-valley.json`, `skyrim-se.json` artık ayrıntılı `modding` bloğu taşır (loader, kurulum, kaldırma, doğrulanmamışlar). Şema: `profiles/SCHEMA.md`, denetim: `tools/validate_profiles.py`.
+- Düzeltme: SMAPI otomatik kurulum parametreleri doğrulanamadığı için kaldırıldı (elle kurulum). Valheim için düz BepInEx yerine BepInExPack Valheim.
+
+## v0.6.0 - gerekli kütüphaneler (BepInEx, REFramework, SKSE, UE4SS...)
+- **Oyuna göre kütüphane:** Bir oyun açılınca ModKit, o oyunu modlamak için gereken mod altyapısı eksikse "şu kütüphaneler indirilecek" penceresi gösterir. **Tamam** denince indirilir, oyun klasörüne kurulur, ilerleme çubuğu ve durum görünür. İsteğe bağlılar (ör. UE4SS) işaretsiz gelir; oyun ayarlarındaki **Kütüphaneleri Kontrol Et / Kur** düğmesiyle her zaman açılır.
+- **Veri:** `profiles/frameworks/frameworks.json` (32 kütüphane: nereden iner, nereye kurulur, kurulu mu nasıl anlaşılır) ve `game-frameworks.json` (288 oyun eşlemesi). Katalogda eşlemesi olmayan oyunlarda motor otomatik tespit edilip isteğe bağlı öneri çıkar (RE Engine, Unity, Unreal).
+- **Kendi kütüphanemiz:** Ayarlar > Kütüphane Deposu'na `kullanici/depo` yaz. ModKit önce o depoda `frameworks` etiketli release'teki `<id>.zip` dosyasını arar, yoksa resmi GitHub sürümüne düşer. Depodaki `frameworks/*.json` dosyaları listeyi uygulamayı güncellemeden yeniler.
+- **Akıllı seçim:** BepInEx için Mono/IL2CPP ve x64/x86 oyun klasöründen otomatik seçilir; UE4SS `*-Shipping.exe` klasörüne kurulur.
+- **Güvenlik/geri alma:** Zip-slip koruması, ezilen dosyalar `.modkit/fw-backup` altına yedeklenir, kurulan dosyalar `.modkit/frameworks.json` içinde tutulur (kaldırma için hazır).
+
 ## v0.5.4 - poster kartlı oyun listesi
 - **Oyunlar sayfası yenilendi:** Eklenen, algılanan ve desteklenen tüm oyunlar artık Steam kapak görseli (dikey poster) dolu kartlar olarak gösterilir; oyun adı altta, koyu geçişin üstünde. Pencere genişliğine göre sütun sayısı ve kart boyu otomatik ayarlanır.
 - **Başlıklar:** "Desteklenen tüm oyunlar 633" gibi sayaçlı başlık, "Oyun algılanmadı mı?" açıklaması ve sağda **Ad A–Z / Z–A** sıralama düğmesi. Açılır-kapanır liste kaldırıldı, hepsi tek sayfada akıcı kayar.

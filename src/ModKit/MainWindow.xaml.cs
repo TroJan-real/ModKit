@@ -25,6 +25,8 @@ public partial class MainWindow : Window
     private List<DetectedExternalMod> _externalMods = [];
     private DetectionResult? _activeGame;
     private string? _writeWarning;
+    private FrameworkManager? _frameworks;
+    private readonly HashSet<string> _frameworkAsked = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> _activityLog = [];
 
     private static readonly string[] Palette =
@@ -69,6 +71,7 @@ public partial class MainWindow : Window
         _profiles = profiles;
 
         ChkSettingForceCopy.IsChecked = _settings.ForceCopy;
+        TxtLibraryRepo.Text = _settings.LibraryRepo;
         ChkSettingAutoDeploy.IsChecked = _settings.AutoDeploy;
         ChkSettingConfirm.IsChecked = _settings.ConfirmDestructive;
         ChkSettingRelativeTimes.IsChecked = _settings.RelativeTimes;
@@ -267,6 +270,7 @@ public partial class MainWindow : Window
         RefreshActiveGameWorkspace();
         ScanExternalModsAsync();
         RefreshWorkshopAsync();
+        _ = CheckFrameworksAsync(force: false);
 
         switch (tab)
         {
@@ -1224,6 +1228,60 @@ public partial class MainWindow : Window
         }
         RefreshProfilesUi();
         ScanLibrariesAsync();
+    }
+
+
+    // ---------- Gerekli kütüphaneler (BepInEx, REFramework, SKSE, UE4SS ...) ----------
+    private FrameworkManager Frameworks => _frameworks ??= new FrameworkManager(_profilesDir, _settings.LibraryRepo);
+
+    private async Task CheckFrameworksAsync(bool force)
+    {
+        var game = _activeGame;
+        if (game == null) return;
+        if (!force)
+        {
+            if (_settings.FrameworkSkipped.Contains(game.GameRoot, StringComparer.OrdinalIgnoreCase)) return;
+            if (!_frameworkAsked.Add(game.GameRoot)) return;   // oturum basina bir kez sor
+        }
+
+        // Kütüphane deposundaki güncel listeyi arka planda yenile (bir sonraki açılışta kullanılır)
+        _ = Frameworks.RefreshFromLibraryAsync();
+
+        var needs = await Task.Run(() => Frameworks.NeedsFor(game.Profile.Name, game.Profile.SteamAppId, game.GameRoot));
+        if (_activeGame == null || !_activeGame.GameRoot.Equals(game.GameRoot, StringComparison.OrdinalIgnoreCase)) return;
+
+        if (needs.Count == 0)
+        {
+            if (force)
+                MessageBox.Show(this, "Bu oyun için ek bir kütüphane gerekmiyor. Modları doğrudan kurabilirsin.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        // Kendiliğinden sadece ZORUNLU ve eksik bir kütüphane varsa sor; isteğe bağlılar butonla açılır.
+        if (!force && !needs.Any(n => !n.Optional && !n.Installed)) return;
+
+        var dlg = new FrameworkWindow(Frameworks, game.Profile.Name, game.GameRoot, game.ExePath, needs) { Owner = this };
+        var ok = dlg.ShowDialog();
+        if (dlg.NeverAskAgain && !_settings.FrameworkSkipped.Contains(game.GameRoot, StringComparer.OrdinalIgnoreCase))
+        {
+            _settings.FrameworkSkipped.Add(game.GameRoot);
+            SettingsStore.Save(_settings);
+        }
+        if (dlg.AnyInstalled)
+        {
+            Log($"Kütüphane kuruldu: {game.Profile.Name}");
+            ScanExternalModsAsync();
+        }
+    }
+
+    private void GameLibraries_Click(object sender, RoutedEventArgs e) => _ = CheckFrameworksAsync(force: true);
+
+    private void LibraryRepo_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded) return;
+        _settings.LibraryRepo = TxtLibraryRepo.Text.Trim();
+        SettingsStore.Save(_settings);
+        _frameworks = null;
+        Log("Kütüphane deposu kaydedildi.");
     }
 
     // ---------- Settings ----------

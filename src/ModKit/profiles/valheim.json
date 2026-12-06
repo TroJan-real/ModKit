@@ -1,0 +1,91 @@
+{
+  "name": "Valheim",
+  "exe": [
+    "valheim.exe"
+  ],
+  "files": [],
+  "modFolder": "BepInEx/plugins",
+  "rules": [
+    {
+      "ext": [
+        ".dll"
+      ],
+      "target": "BepInEx/plugins"
+    }
+  ],
+  "steamAppId": "892970",
+  "modding": {
+    "schema": 2,
+    "verifiedOn": "2026-12-06",
+    "sources": {
+      "ts-pack": "https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/",
+      "lithex": "https://www.patreon.com/Lithex/posts/beta-mod-guide-164923031",
+      "vmm": "https://docs.rs/crate/valheim-mod-manager/0.3.0",
+      "guide": "https://elementor.com/blog/?p=143481"
+    },
+    "loaders": [
+      {
+        "id": "bepinexpack-valheim",
+        "name": "BepInExPack Valheim (BepInEx 5.4.23.6 tabanlı)",
+        "required": true,
+        "src": [
+          "ts-pack"
+        ],
+        "download": {
+          "type": "manual",
+          "url": "https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/",
+          "autoInstallable": false,
+          "note": "Düz GitHub BepInEx'i değil, bu Valheim paketi kullanılmalı."
+        },
+        "install": {
+          "method": "extract",
+          "dest": "gameRoot",
+          "detail": "Zip bir klasöre açılır (oyun klasörüne değil), BepInExPack_Valheim klasörünün İÇERİĞİ oyun köküne taşınır. Önce temiz/modsuz kurulum önerilir."
+        },
+        "detect": [
+          "BepInEx",
+          "winhttp.dll",
+          "doorstop_config.ini"
+        ],
+        "afterInstall": "Oyunu bir kez çalıştırıp kapat; BepInEx klasör ve config dosyalarını oluşturur.",
+        "launch": {
+          "via": "steam"
+        }
+      }
+    ],
+    "paths": {
+      "modsFolder": "BepInEx/plugins",
+      "configFolder": "BepInEx/config",
+      "saves": "%USERPROFILE%\\AppData\\LocalLow\\IronGate\\Valheim"
+    },
+    "modTypes": [
+      {
+        "id": "bepinex-plugin",
+        "name": "BepInEx eklentisi (.dll)",
+        "src": [
+          "lithex",
+          "vmm"
+        ],
+        "install": {
+          "method": "extract",
+          "dest": "BepInEx/plugins",
+          "layout": "Mod zip'inin içeriği BepInEx/plugins içine çıkarılır; klasör birleştirme/üzerine yazma sorusuna güncellemede 'evet'.",
+          "namespacedFolder": "Mod yöneticileri BepInEx/plugins/<Sahip-ModAdı>/ biçimini kullanır."
+        },
+        "remove": {
+          "method": "deleteModFiles",
+          "target": "BepInEx/plugins/<mod>",
+          "keep": [
+            "BepInEx/config"
+          ],
+          "note": "Config dosyaları silinmez (vmm davranışı)."
+        }
+      }
+    ],
+    "unverified": [
+      "Mod başına bağımlılık listesi (Thunderstore manifest'inde)",
+      "Oyun güncellemesi sonrası uyumluluk",
+      "BepInEx/patchers, BepInEx/monomod gibi diğer klasörlerin kuralları"
+    ]
+  }
+}

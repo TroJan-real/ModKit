@@ -634,6 +634,14 @@
 
                         <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,16">
                             <StackPanel>
+                                <TextBlock Text="Kütüphane Deposu" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <TextBlock Text="Oyunlar için gereken kütüphaneler (BepInEx, REFramework, SKSE...) önce buradan çekilir. GitHub'da 'kullanici/depo' biçiminde yaz; boşsa resmi kaynaklar kullanılır." Foreground="{StaticResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                <TextBox x:Name="TxtLibraryRepo" Style="{StaticResource DarkTextBox}" LostFocus="LibraryRepo_LostFocus" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,16">
+                            <StackPanel>
                                 <TextBlock Text="Dağıtım ve Güvenlik" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,14" />
 
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
@@ -1098,6 +1106,14 @@
                                 <TextBlock x:Name="TxtInfoGameRoot" Foreground="{StaticResource TextMutedBrush}" FontFamily="Consolas" FontSize="12" Margin="0,0,0,4" />
                                 <TextBlock x:Name="TxtInfoModFolder" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,4" />
                                 <TextBlock x:Name="TxtInfoExe" Foreground="{StaticResource TextMutedBrush}" FontFamily="Consolas" FontSize="12" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="Gerekli Kütüphaneler" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <TextBlock Text="Bu oyunu modlamak için gereken mod altyapılarını (ör. BepInEx, REFramework, SKSE) kontrol et, eksikse indirip kur." Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                <Button Content="Kütüphaneleri Kontrol Et / Kur" Style="{StaticResource OrangeButton}" HorizontalAlignment="Left" Padding="16,8" Click="GameLibraries_Click" />
                             </StackPanel>
                         </Border>
 

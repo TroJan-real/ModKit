@@ -56,7 +56,8 @@ public partial class ProfileEditorWindow : Window
             RootOffset = string.IsNullOrWhiteSpace(TxtRootOffset.Text) ? "." : TxtRootOffset.Text.Trim(),
             SteamAppId = string.IsNullOrWhiteSpace(TxtSteamId.Text) ? null : TxtSteamId.Text.Trim(),
             Note = string.IsNullOrWhiteSpace(TxtNote.Text) ? null : TxtNote.Text.Trim(),
-            Rules = _existing?.Rules ?? []
+            Rules = _existing?.Rules ?? [],
+            Modding = _existing?.Modding
         };
 
         Directory.CreateDirectory(_profilesDir);

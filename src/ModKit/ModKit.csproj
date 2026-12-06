@@ -8,7 +8,7 @@
     <RootNamespace>ModKit</RootNamespace>
     <AssemblyName>modkit</AssemblyName>
     <ApplicationIcon>Assets\modkit.ico</ApplicationIcon>
-    <Version>0.5.4</Version>
+    <Version>0.6.3</Version>
     <Product>ModKit</Product>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
@@ -18,6 +18,8 @@
   <ItemGroup>
     <Resource Include="Assets\modkit.ico" />
     <Resource Include="Assets\startup.wav" />
+    <None Update="profiles\games\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="profiles\frameworks\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="profiles\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

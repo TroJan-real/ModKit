@@ -8,5 +8,89 @@
   ],
   "modFolder": "Mods",
   "note": "Modların çoğu SMAPI ister, önce SMAPI'yi kur.",
-  "steamAppId": "413150"
+  "steamAppId": "413150",
+  "modding": {
+    "schema": 2,
+    "verifiedOn": "2026-12-06",
+    "sources": {
+      "wiki-guide": "https://stardewvalleywiki.com/Modding:Player_Guide/Getting_Started",
+      "wiki-win": "https://stardewvalleywiki.com/Modding:Installing_SMAPI_on_Windows",
+      "smapi-readme": "https://stardewvalleywiki.com/Modding:Installing_SMAPI_on_Windows"
+    },
+    "loaders": [
+      {
+        "id": "smapi",
+        "name": "SMAPI",
+        "required": true,
+        "src": [
+          "wiki-guide",
+          "wiki-win"
+        ],
+        "download": {
+          "type": "manual",
+          "url": "https://smapi.io/",
+          "autoInstallable": false,
+          "note": "Zip oyun klasörü DIŞINA açılır, 'install on Windows.bat' çalıştırılıp konsoldaki adımlar izlenir. Kurulumdan önce oyun en az bir kez modsuz açılmalı."
+        },
+        "detect": [
+          "StardewModdingAPI.exe"
+        ],
+        "launch": {
+          "exe": "StardewModdingAPI.exe",
+          "note": "Oyun SMAPI ile başlatılır; Steam'de installer başlatma ayarını yapar."
+        },
+        "update": "Yeni sürümü aynı şekilde yeniden kur; kurulum eskisini temizler.",
+        "uninstall": "install.exe/installer yeniden çalıştırılır ve uninstall seçilir (Wiki)."
+      }
+    ],
+    "paths": {
+      "modsFolder": "Mods",
+      "modsFolderCreatedBy": "smapi"
+    },
+    "modTypes": [
+      {
+        "id": "smapi-mod",
+        "name": "SMAPI modu",
+        "src": [
+          "wiki-guide"
+        ],
+        "detect": {
+          "anyFile": [
+            "manifest.json"
+          ]
+        },
+        "install": {
+          "method": "extract",
+          "dest": "Mods",
+          "layout": "Her modun kendi klasörü olmalı (Mods/<ModAdı>/manifest.json + dll).",
+          "subfolders": "İç içe alt klasörle düzenlenebilir; SMAPI içinde dosya bulunan klasöre kadar kendisi arar."
+        },
+        "remove": {
+          "method": "deleteFolder",
+          "target": "Mods/<ModAdı>",
+          "note": "Mod sayfasında özel kaldırma notu olabilir (Wiki)."
+        },
+        "dependencies": "Mod sayfasındaki bağımlılıklar ayrıca indirilmeli.",
+        "metadata": {
+          "file": "manifest.json",
+          "location": "Mods/<ModAdı>/manifest.json"
+        }
+      },
+      {
+        "id": "xnb",
+        "name": "XNB modu (eski tip)",
+        "src": [
+          "wiki-guide"
+        ],
+        "install": {
+          "method": "manual",
+          "note": "Oyunun Content klasöründeki dosyaları değiştirir; ModKit'in yedekleme akışıyla kurulmalı."
+        }
+      }
+    ],
+    "unverified": [
+      "Modu silmeden devre dışı bırakma yöntemi",
+      "Xbox/GOG/Mac için ayrı yollar (sadece Windows Steam hedeflendi)"
+    ]
+  }
 }

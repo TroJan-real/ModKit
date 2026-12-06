@@ -1,0 +1,30 @@
+{
+  "name": "Bloons TD 6",
+  "exe": [
+    "BloonsTD6.exe"
+  ],
+  "files": [],
+  "modFolder": "Mods",
+  "rules": [
+    {
+      "ext": [
+        ".dll"
+      ],
+      "target": "Mods"
+    }
+  ],
+  "steamAppId": "960090",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

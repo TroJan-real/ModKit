@@ -24,6 +24,8 @@ public static class GameDetector
         if (!Directory.Exists(dir)) return [];
 
         var files = Directory.EnumerateFiles(dir, "*.json").OrderBy(x => x).ToList();
+        var gamesDir = Path.Combine(dir, "games");   // oyun basina ayrintili profiller (modding blogu)
+        if (Directory.Exists(gamesDir)) files.AddRange(Directory.EnumerateFiles(gamesDir, "*.json").OrderBy(x => x));
 
         // Load catalog array files first so individual user .json profiles can override them
         foreach (var f in files.Where(x => Path.GetFileName(x).StartsWith("catalog-", StringComparison.OrdinalIgnoreCase)))

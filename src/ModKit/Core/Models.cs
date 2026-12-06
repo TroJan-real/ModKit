@@ -16,6 +16,8 @@ public class GameProfile
     public string? GogAppId { get; set; }
     public List<ExtRule> Rules { get; set; } = [];
     public string? SourceFile { get; set; }
+    /// <summary>Oyuna ozel ayrintili mod bilgisi (profiles/*.json icindeki "modding" blogu). Kaynakli ve dogrulanmis veri.</summary>
+    public System.Text.Json.JsonElement? Modding { get; set; }
     [JsonIgnore]
     public bool IsCatalog { get; set; }
 }
@@ -74,4 +76,8 @@ public class AppSettings
     public bool ConfirmDestructive { get; set; } = true;
     public bool RelativeTimes { get; set; } = true;
     public string Language { get; set; } = "Türkçe";
+    /// <summary>Kendi kütüphane deposu ("kullanici/depo"). Bos ise sadece resmi kaynaklar kullanilir.</summary>
+    public string LibraryRepo { get; set; } = "";
+    /// <summary>"Bir daha sorma" denen oyunlar (oyun klasoru yolu).</summary>
+    public List<string> FrameworkSkipped { get; set; } = [];
 }

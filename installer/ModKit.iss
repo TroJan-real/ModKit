@@ -3,7 +3,7 @@
 ; Not: once publish.bat ile ..\publish klasoru olusturulmus olmali.
 
 #define MyAppName "ModKit"
-#define MyAppVersion "0.5.4"
+#define MyAppVersion "0.6.3"
 #define MyAppExe "modkit.exe"
 
 [Setup]

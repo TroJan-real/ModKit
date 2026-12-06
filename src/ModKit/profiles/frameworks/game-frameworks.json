@@ -1,0 +1,2878 @@
+{
+ "version": 1,
+ "updated": "2026-12-06",
+ "games": [
+  {
+   "name": "Skyrim Special Edition",
+   "frameworks": [
+    {
+     "id": "skse64"
+    }
+   ],
+   "steamAppId": "489830"
+  },
+  {
+   "name": "A Quiet Place: The Road Ahead",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2233120"
+  },
+  {
+   "name": "Abiotic Factor",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "427410"
+  },
+  {
+   "name": "Ace Combat 7: Skies Unknown",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "502500"
+  },
+  {
+   "name": "AEW: Fight Forever",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1913210"
+  },
+  {
+   "name": "Against the Storm",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1336490"
+  },
+  {
+   "name": "AI Limit",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2407270"
+  },
+  {
+   "name": "Aliens: Dark Descent",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1150440"
+  },
+  {
+   "name": "Aliens: Fireteam Elite",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1549970"
+  },
+  {
+   "name": "Among Us",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "945360"
+  },
+  {
+   "name": "Ancestors: The Humankind Odyssey",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "536270"
+  },
+  {
+   "name": "Another Crab's Treasure",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1887840"
+  },
+  {
+   "name": "Ape Out",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "447150"
+  },
+  {
+   "name": "ARK: Survival Ascended",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2399830"
+  },
+  {
+   "name": "Armored Core VI: Fires of Rubicon",
+   "frameworks": [
+    {
+     "id": "me2"
+    }
+   ],
+   "steamAppId": "1888160"
+  },
+  {
+   "name": "Ashen",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "649950"
+  },
+  {
+   "name": "Assetto Corsa Competizione",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "805550"
+  },
+  {
+   "name": "Astroneer",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "361420"
+  },
+  {
+   "name": "Atomic Heart",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "668580"
+  },
+  {
+   "name": "Atomicrops",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "757320"
+  },
+  {
+   "name": "Avowed",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2457220"
+  },
+  {
+   "name": "Back 4 Blood",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "924970"
+  },
+  {
+   "name": "Balatro",
+   "frameworks": [
+    {
+     "id": "lovely"
+    }
+   ],
+   "steamAppId": "2379780"
+  },
+  {
+   "name": "Baldur's Gate 3",
+   "frameworks": [
+    {
+     "id": "bg3se",
+     "optional": true,
+     "note": "Sadece script extender isteyen modlar icin."
+    }
+   ],
+   "steamAppId": "1086940"
+  },
+  {
+   "name": "Banishers: Ghosts of New Eden",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1493640"
+  },
+  {
+   "name": "Besiege",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "346010"
+  },
+  {
+   "name": "Black Myth: Wukong",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2358720"
+  },
+  {
+   "name": "Blasphemous",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "774361"
+  },
+  {
+   "name": "Bleak Faith: Forsaken",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1173220"
+  },
+  {
+   "name": "Bloodstained: Ritual of the Night",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "692850"
+  },
+  {
+   "name": "Bloons TD 6",
+   "frameworks": [
+    {
+     "id": "melonloader"
+    }
+   ],
+   "steamAppId": "960090"
+  },
+  {
+   "name": "Bodycam",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2406770"
+  },
+  {
+   "name": "Bomba Rush Cyberfunk",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1353230"
+  },
+  {
+   "name": "BONELAB",
+   "frameworks": [
+    {
+     "id": "melonloader"
+    }
+   ],
+   "steamAppId": "1592190"
+  },
+  {
+   "name": "Borderlands 3",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "397540"
+  },
+  {
+   "name": "Bramble: The Mountain King",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1623940"
+  },
+  {
+   "name": "Calico",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1112890"
+  },
+  {
+   "name": "Chained Together",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2567870"
+  },
+  {
+   "name": "Chernobylite",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1016800"
+  },
+  {
+   "name": "Chivalry 2",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1824220"
+  },
+  {
+   "name": "Cities: Skylines II",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "949230"
+  },
+  {
+   "name": "Clair Obscur: Expedition 33",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1903340"
+  },
+  {
+   "name": "Cloudpunk",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "746850"
+  },
+  {
+   "name": "Clustertruck",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "397950"
+  },
+  {
+   "name": "Code Vein",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "678960"
+  },
+  {
+   "name": "Content Warning",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2881650"
+  },
+  {
+   "name": "Core Keeper",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1621690"
+  },
+  {
+   "name": "Coromon",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1218210"
+  },
+  {
+   "name": "Craftopia",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1307550"
+  },
+  {
+   "name": "Crash Bandicoot 4",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1378990"
+  },
+  {
+   "name": "Crisis Core: Final Fantasy VII Reunion",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1608070"
+  },
+  {
+   "name": "Cult of the Lamb",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1313140"
+  },
+  {
+   "name": "Cuphead",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "268910"
+  },
+  {
+   "name": "Cyberpunk 2077",
+   "frameworks": [
+    {
+     "id": "red4ext"
+    },
+    {
+     "id": "redscript"
+    },
+    {
+     "id": "codeware"
+    },
+    {
+     "id": "archivexl"
+    },
+    {
+     "id": "tweakxl"
+    },
+    {
+     "id": "cet",
+     "optional": true,
+     "note": "Konsol/Lua modlari icin."
+    }
+   ],
+   "steamAppId": "1091500"
+  },
+  {
+   "name": "Dark and Darker",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2016590"
+  },
+  {
+   "name": "Dark Souls III",
+   "frameworks": [
+    {
+     "id": "me2"
+    }
+   ],
+   "steamAppId": "374320"
+  },
+  {
+   "name": "Darkest Dungeon II",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1940340"
+  },
+  {
+   "name": "Darksiders III",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "606280"
+  },
+  {
+   "name": "Darkwood",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "274520"
+  },
+  {
+   "name": "Dave the Diver",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1868140"
+  },
+  {
+   "name": "Days Gone",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1259420"
+  },
+  {
+   "name": "Dead by Daylight",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "381210"
+  },
+  {
+   "name": "Dead Island 2",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "934700"
+  },
+  {
+   "name": "Death's Door",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "894020"
+  },
+  {
+   "name": "Deep Rock Galactic: Survivor",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2321470"
+  },
+  {
+   "name": "Demon's Tilt",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "422510"
+  },
+  {
+   "name": "Demonologist",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1929610"
+  },
+  {
+   "name": "Descenders",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "681280"
+  },
+  {
+   "name": "Destroy All Humans!",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "803330"
+  },
+  {
+   "name": "Devil May Cry 5",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "601150"
+  },
+  {
+   "name": "Die in the Dungeon",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2026820"
+  },
+  {
+   "name": "Disco Elysium",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "632470"
+  },
+  {
+   "name": "Dorf Romantik",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1455840"
+  },
+  {
+   "name": "Dragon Ball Z: Kakarot",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "851850"
+  },
+  {
+   "name": "Dragon's Dogma 2",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "2054970"
+  },
+  {
+   "name": "Dread Hunger",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1418630"
+  },
+  {
+   "name": "DREDGE",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1562430"
+  },
+  {
+   "name": "Dune: Spice Wars",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1605220"
+  },
+  {
+   "name": "Dungeons & Dragons: Dark Alliance",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "623280"
+  },
+  {
+   "name": "Dyson Sphere Program",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1366540"
+  },
+  {
+   "name": "Elden Ring",
+   "frameworks": [
+    {
+     "id": "me2"
+    }
+   ],
+   "steamAppId": "1245620"
+  },
+  {
+   "name": "Elden Ring Nightreign",
+   "frameworks": [
+    {
+     "id": "me2"
+    }
+   ],
+   "steamAppId": "2622380"
+  },
+  {
+   "name": "Enter the Gungeon",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "311690"
+  },
+  {
+   "name": "Escape the Backrooms",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1943950"
+  },
+  {
+   "name": "Evil West",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1065310"
+  },
+  {
+   "name": "Fallout 3",
+   "frameworks": [
+    {
+     "id": "fose"
+    }
+   ],
+   "steamAppId": "22300"
+  },
+  {
+   "name": "Fallout 3: Game of the Year Edition",
+   "frameworks": [
+    {
+     "id": "fose"
+    }
+   ],
+   "steamAppId": "22370"
+  },
+  {
+   "name": "Fallout 4",
+   "frameworks": [
+    {
+     "id": "f4se"
+    }
+   ],
+   "steamAppId": "377160"
+  },
+  {
+   "name": "Fallout 4 VR",
+   "frameworks": [
+    {
+     "id": "f4se-vr"
+    }
+   ],
+   "steamAppId": "611660"
+  },
+  {
+   "name": "Fallout: New Vegas",
+   "frameworks": [
+    {
+     "id": "nvse"
+    }
+   ],
+   "steamAppId": "22380"
+  },
+  {
+   "name": "Final Fantasy VII Remake Intergrade",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1462040"
+  },
+  {
+   "name": "Final Fantasy VII Rebirth",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2909400"
+  },
+  {
+   "name": "For The King",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "527230"
+  },
+  {
+   "name": "For The King II",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1676840"
+  },
+  {
+   "name": "FOREWARNED",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1562420"
+  },
+  {
+   "name": "Foundry",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "983870"
+  },
+  {
+   "name": "Frostpunk 2",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1601580"
+  },
+  {
+   "name": "Gang Beasts",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "285900"
+  },
+  {
+   "name": "Ghostrunner",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1139900"
+  },
+  {
+   "name": "Ghostrunner 2",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2144740"
+  },
+  {
+   "name": "Ghostwire: Tokyo",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1475810"
+  },
+  {
+   "name": "Gloomhaven",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "780290"
+  },
+  {
+   "name": "Going Medieval",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1029780"
+  },
+  {
+   "name": "Gorilla Tag",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1533390"
+  },
+  {
+   "name": "Gotham Knights",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1496790"
+  },
+  {
+   "name": "Grand Theft Auto V",
+   "frameworks": [
+    {
+     "id": "asi-loader-x64"
+    },
+    {
+     "id": "scripthookv"
+    }
+   ],
+   "steamAppId": "271590"
+  },
+  {
+   "name": "Grand Theft Auto: San Andreas",
+   "frameworks": [
+    {
+     "id": "asi-loader-x86"
+    },
+    {
+     "id": "gta-modloader"
+    }
+   ],
+   "steamAppId": "12120"
+  },
+  {
+   "name": "Grand Theft Auto: Vice City",
+   "frameworks": [
+    {
+     "id": "asi-loader-x86"
+    },
+    {
+     "id": "gta-modloader"
+    }
+   ],
+   "steamAppId": "12110"
+  },
+  {
+   "name": "Grand Theft Auto III",
+   "frameworks": [
+    {
+     "id": "asi-loader-x86"
+    },
+    {
+     "id": "gta-modloader"
+    }
+   ],
+   "steamAppId": "12100"
+  },
+  {
+   "name": "Graveyard Keeper",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "599140"
+  },
+  {
+   "name": "Gray Zone Warfare",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2479810"
+  },
+  {
+   "name": "Green Hell",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "815370"
+  },
+  {
+   "name": "Grounded",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "962130"
+  },
+  {
+   "name": "GTFO",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "493520"
+  },
+  {
+   "name": "Guilty Gear -Strive-",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1384160"
+  },
+  {
+   "name": "Gunfire Reborn",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1217060"
+  },
+  {
+   "name": "Hell Let Loose",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "686810"
+  },
+  {
+   "name": "Hello Neighbor",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "521890"
+  },
+  {
+   "name": "Hellblade: Senua's Sacrifice",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "414340"
+  },
+  {
+   "name": "High On Life",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1583230"
+  },
+  {
+   "name": "Hogwarts Legacy",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "990080"
+  },
+  {
+   "name": "Hollow Knight",
+   "frameworks": [
+    {
+     "id": "hk-modding-api"
+    }
+   ],
+   "steamAppId": "367520"
+  },
+  {
+   "name": "Homeworld 3",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1840080"
+  },
+  {
+   "name": "House Flipper",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "613100"
+  },
+  {
+   "name": "House Flipper 2",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1190970"
+  },
+  {
+   "name": "Human Fall Flat",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "477160"
+  },
+  {
+   "name": "HUMANKIND",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1124300"
+  },
+  {
+   "name": "Hydroneer",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1106840"
+  },
+  {
+   "name": "Insurgency: Sandstorm",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "581320"
+  },
+  {
+   "name": "Into the Radius VR",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1012790"
+  },
+  {
+   "name": "Iron Harvest",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "826630"
+  },
+  {
+   "name": "ISLANDERS",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1046030"
+  },
+  {
+   "name": "It Takes Two",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1426210"
+  },
+  {
+   "name": "Ixion",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1113120"
+  },
+  {
+   "name": "Journey to the Savage Planet",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "979810"
+  },
+  {
+   "name": "Kena: Bridge of Spirits",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1954200"
+  },
+  {
+   "name": "Kerbal Space Program 2",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "954850"
+  },
+  {
+   "name": "Kingdom Two Crowns",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "701160"
+  },
+  {
+   "name": "Lethal Company",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1966720"
+  },
+  {
+   "name": "Lies of P",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1627720"
+  },
+  {
+   "name": "Life is Strange: True Colors",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "936790"
+  },
+  {
+   "name": "Lightyear Frontier",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1677110"
+  },
+  {
+   "name": "Like a Dragon: Ishin!",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1805480"
+  },
+  {
+   "name": "Little Nightmares",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "424840"
+  },
+  {
+   "name": "Little Nightmares II",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "860510"
+  },
+  {
+   "name": "Lords of the Fallen (2023)",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1501750"
+  },
+  {
+   "name": "Lonely Mountains: Downhill",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "711540"
+  },
+  {
+   "name": "Luma Island",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2408820"
+  },
+  {
+   "name": "Manor Lords",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1363080"
+  },
+  {
+   "name": "Marvel's Midnight Suns",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "368260"
+  },
+  {
+   "name": "Marvel Rivals",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2767030"
+  },
+  {
+   "name": "MechWarrior 5: Clans",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2000890"
+  },
+  {
+   "name": "Medieval Dynasty",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1129580"
+  },
+  {
+   "name": "Metal: Hellsinger",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1061910"
+  },
+  {
+   "name": "Minecraft",
+   "frameworks": [],
+   "note": "Mod yukleyici (Fabric/NeoForge/Forge) Minecraft Launcher uzerinden kurulur; ModKit mods klasorunu yonetir."
+  },
+  {
+   "name": "Minecraft Dungeons",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1672970"
+  },
+  {
+   "name": "Monster Hunter Stories 2: Wings of Ruin",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "1277400"
+  },
+  {
+   "name": "Monster Hunter Wilds",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "2246340"
+  },
+  {
+   "name": "Monster Hunter: World",
+   "frameworks": [
+    {
+     "id": "stracker"
+    }
+   ],
+   "steamAppId": "582010"
+  },
+  {
+   "name": "Monster Hunter Rise",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "1446780"
+  },
+  {
+   "name": "Monster Sanctuary",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "814370"
+  },
+  {
+   "name": "Monster Train",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1102190"
+  },
+  {
+   "name": "Moonlighter",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "606150"
+  },
+  {
+   "name": "MORDHAU",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "629760"
+  },
+  {
+   "name": "Mortal Kombat 1",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1971870"
+  },
+  {
+   "name": "Mortal Shell",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1110910"
+  },
+  {
+   "name": "Mount & Blade II: Bannerlord",
+   "frameworks": [
+    {
+     "id": "bannerlord-blse"
+    }
+   ],
+   "steamAppId": "261550"
+  },
+  {
+   "name": "Moving Out",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "996770"
+  },
+  {
+   "name": "My Time at Portia",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "666140"
+  },
+  {
+   "name": "My Time at Sandrock",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1084600"
+  },
+  {
+   "name": "MYHERO ULTRA RUMBLE",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1607250"
+  },
+  {
+   "name": "Myth of Empires",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1371580"
+  },
+  {
+   "name": "Nightingale",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1928980"
+  },
+  {
+   "name": "Nine Sols",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1809540"
+  },
+  {
+   "name": "OBLIVION (The Elder Scrolls IV)",
+   "frameworks": [
+    {
+     "id": "obse"
+    }
+   ],
+   "steamAppId": "22330"
+  },
+  {
+   "name": "Oblivion Remastered",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Lua/BP script modlari icin; .pak modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2623190"
+  },
+  {
+   "name": "Octopath Traveler",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "921570"
+  },
+  {
+   "name": "Octopath Traveler II",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1971650"
+  },
+  {
+   "name": "One Piece Odyssey",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "814000"
+  },
+  {
+   "name": "Ori and the Will of the Wisps",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1057090"
+  },
+  {
+   "name": "Outlast Trials (The Outlast Trials)",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1304930"
+  },
+  {
+   "name": "Outward Definitive Edition",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "794260"
+  },
+  {
+   "name": "Overcooked! 2",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "728880"
+  },
+  {
+   "name": "Overcooked! All You Can Eat",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1243830"
+  },
+  {
+   "name": "Pacific Drive",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1458140"
+  },
+  {
+   "name": "Palworld",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1623730"
+  },
+  {
+   "name": "PAYDAY 3",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1272080"
+  },
+  {
+   "name": "Persona 3 Reload",
+   "frameworks": [
+    {
+     "id": "reloaded-ii"
+    }
+   ],
+   "steamAppId": "2161700"
+  },
+  {
+   "name": "Persona 4 Golden",
+   "frameworks": [
+    {
+     "id": "reloaded-ii"
+    }
+   ],
+   "steamAppId": "1113000"
+  },
+  {
+   "name": "Persona 5 Royal",
+   "frameworks": [
+    {
+     "id": "reloaded-ii"
+    }
+   ],
+   "steamAppId": "1687950"
+  },
+  {
+   "name": "Phasmophobia",
+   "frameworks": [
+    {
+     "id": "melonloader"
+    }
+   ],
+   "steamAppId": "739630"
+  },
+  {
+   "name": "PlateUp!",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1599600"
+  },
+  {
+   "name": "Planet Crafter (The Planet Crafter)",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1284190"
+  },
+  {
+   "name": "Potion Craft: Alchemist Simulator",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1210320"
+  },
+  {
+   "name": "PowerWash Simulator",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1290000"
+  },
+  {
+   "name": "Project Wingman",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "895870"
+  },
+  {
+   "name": "Psychonauts 2",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "607080"
+  },
+  {
+   "name": "R.E.P.O.",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "3241660"
+  },
+  {
+   "name": "Ranch Simulator",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1119730"
+  },
+  {
+   "name": "Ready or Not",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1144200"
+  },
+  {
+   "name": "Redfall",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1294810"
+  },
+  {
+   "name": "Remnant: From the Ashes",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "617290"
+  },
+  {
+   "name": "Remnant II",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1282100"
+  },
+  {
+   "name": "Resident Evil 2 (2019)",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "883710"
+  },
+  {
+   "name": "Resident Evil 3 (2020)",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "952060"
+  },
+  {
+   "name": "Resident Evil 4 (2023)",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "2050650"
+  },
+  {
+   "name": "Resident Evil 7 Biohazard",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "418370"
+  },
+  {
+   "name": "Resident Evil Village",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "1196590"
+  },
+  {
+   "name": "Returnal",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1649240"
+  },
+  {
+   "name": "Risk of Rain 2",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "632360"
+  },
+  {
+   "name": "Road 96",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1466640"
+  },
+  {
+   "name": "RoboCop: Rogue City",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1681430"
+  },
+  {
+   "name": "Roboquest",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "692890"
+  },
+  {
+   "name": "Rogue Legacy 2",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1253920"
+  },
+  {
+   "name": "ROUNDS",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1557740"
+  },
+  {
+   "name": "Rune Factory 4 Special",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1580240"
+  },
+  {
+   "name": "Rune Factory 5",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1702330"
+  },
+  {
+   "name": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1643320"
+  },
+  {
+   "name": "Schedule I",
+   "frameworks": [
+    {
+     "id": "melonloader"
+    }
+   ],
+   "steamAppId": "3164500"
+  },
+  {
+   "name": "SCUM",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "513710"
+  },
+  {
+   "name": "Sea of Stars",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1244090"
+  },
+  {
+   "name": "Sekiro: Shadows Die Twice",
+   "frameworks": [
+    {
+     "id": "me2"
+    }
+   ],
+   "steamAppId": "814380"
+  },
+  {
+   "name": "Sengoku Dynasty",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1702010"
+  },
+  {
+   "name": "Shapez 2",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2162800"
+  },
+  {
+   "name": "Shin Megami Tensei V: Vengeance",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1875830"
+  },
+  {
+   "name": "Sifu",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2138710"
+  },
+  {
+   "name": "Silent Hill 2 (2024)",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2124490"
+  },
+  {
+   "name": "Six Days in Fallujah",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1548850"
+  },
+  {
+   "name": "Skul: The Hero Slayer",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1147560"
+  },
+  {
+   "name": "Skyrim (2011)",
+   "frameworks": [
+    {
+     "id": "skse-le"
+    }
+   ],
+   "steamAppId": "72850"
+  },
+  {
+   "name": "Skyrim VR",
+   "frameworks": [
+    {
+     "id": "skse-vr"
+    }
+   ],
+   "steamAppId": "611670"
+  },
+  {
+   "name": "Slime Rancher",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "433340"
+  },
+  {
+   "name": "Slime Rancher 2",
+   "frameworks": [
+    {
+     "id": "melonloader"
+    }
+   ],
+   "steamAppId": "1657630"
+  },
+  {
+   "name": "Smalland: Survive the Wilds",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "768200"
+  },
+  {
+   "name": "Smite 2",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2437170"
+  },
+  {
+   "name": "Sonic Frontiers",
+   "frameworks": [
+    {
+     "id": "hedge-mod-manager"
+    }
+   ],
+   "steamAppId": "1237320"
+  },
+  {
+   "name": "Sonic Generations",
+   "frameworks": [
+    {
+     "id": "hedge-mod-manager"
+    }
+   ],
+   "steamAppId": "71340"
+  },
+  {
+   "name": "Sonic X Shadow Generations",
+   "frameworks": [
+    {
+     "id": "hedge-mod-manager"
+    }
+   ],
+   "steamAppId": "2513280"
+  },
+  {
+   "name": "Soulmask",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2646460"
+  },
+  {
+   "name": "Spiritfarer: Farewell Edition",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "972660"
+  },
+  {
+   "name": "Star Wars Jedi: Fallen Order",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1172380"
+  },
+  {
+   "name": "Star Wars Jedi: Survivor",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1774580"
+  },
+  {
+   "name": "Starfield",
+   "frameworks": [
+    {
+     "id": "sfse"
+    }
+   ],
+   "steamAppId": "1716740"
+  },
+  {
+   "name": "State of Decay 2: Juggernaut Edition",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "495420"
+  },
+  {
+   "name": "Stellar Blade",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "3489700"
+  },
+  {
+   "name": "Stray",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1332010"
+  },
+  {
+   "name": "Street Fighter 6",
+   "frameworks": [
+    {
+     "id": "reframework"
+    }
+   ],
+   "steamAppId": "1364780"
+  },
+  {
+   "name": "Streets of Rogue",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "512900"
+  },
+  {
+   "name": "Subnautica",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "264710"
+  },
+  {
+   "name": "Subnautica: Below Zero",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "848450"
+  },
+  {
+   "name": "Sun Haven",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1432860"
+  },
+  {
+   "name": "Sunkenland",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2080690"
+  },
+  {
+   "name": "Superliminal",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1049410"
+  },
+  {
+   "name": "Supermarket Simulator",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "2670630"
+  },
+  {
+   "name": "System Shock (2023)",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "482400"
+  },
+  {
+   "name": "Tales of Arise",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "740130"
+  },
+  {
+   "name": "TEKKEN 7",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "389730"
+  },
+  {
+   "name": "TEKKEN 8",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1778820"
+  },
+  {
+   "name": "Terraria",
+   "frameworks": [],
+   "steamAppId": "105600",
+   "note": "Terraria modlari icin tModLoader oyununu (Steam'de ayri) kur; ModKit'te tModLoader'i ekle."
+  },
+  {
+   "name": "The Callisto Protocol",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1544020"
+  },
+  {
+   "name": "The First Descendant",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2074920"
+  },
+  {
+   "name": "The Outer Worlds",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "578650"
+  },
+  {
+   "name": "The Quarry",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1577120"
+  },
+  {
+   "name": "The Stanley Parable: Ultra Deluxe",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1703340"
+  },
+  {
+   "name": "The Thaumaturge",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1684350"
+  },
+  {
+   "name": "Timberborn",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1062090"
+  },
+  {
+   "name": "Tiny Tina's Wonderlands",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1286680"
+  },
+  {
+   "name": "Totally Accurate Battle Simulator",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "508440"
+  },
+  {
+   "name": "Townscaper",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1291340"
+  },
+  {
+   "name": "Trailmakers",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "585420"
+  },
+  {
+   "name": "Trepang2",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1164940"
+  },
+  {
+   "name": "Tropico 6",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "492720"
+  },
+  {
+   "name": "Tunic",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "553420"
+  },
+  {
+   "name": "Two Point Campus",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1649080"
+  },
+  {
+   "name": "ULTRAKILL",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1229490"
+  },
+  {
+   "name": "V Rising",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1604030"
+  },
+  {
+   "name": "Valheim",
+   "frameworks": [
+    {
+     "id": "bepinexpack-valheim"
+    }
+   ],
+   "steamAppId": "892970"
+  },
+  {
+   "name": "Voidtrain",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1159690"
+  },
+  {
+   "name": "Warhammer 40,000: Boltgun",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "2005010"
+  },
+  {
+   "name": "Warhammer 40,000: Mechanicus",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "673880"
+  },
+  {
+   "name": "Wasteland 3",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "719040"
+  },
+  {
+   "name": "Weird West",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Sadece Lua/BP script modlari icin. .pak/.utoc modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "1097350"
+  },
+  {
+   "name": "Wildfrost",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1811990"
+  },
+  {
+   "name": "Wizard of Legend",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "445980"
+  },
+  {
+   "name": "Yes, Your Grace",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1115690"
+  },
+  {
+   "name": "Yooka-Laylee",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "360830"
+  },
+  {
+   "name": "Zero Sievert",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1782120"
+  },
+  {
+   "name": "Escape Simulator",
+   "frameworks": [
+    {
+     "id": "bepinex-auto"
+    }
+   ],
+   "steamAppId": "1435790"
+  }
+ ]
+}

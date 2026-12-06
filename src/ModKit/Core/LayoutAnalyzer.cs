@@ -67,6 +67,31 @@ public static class LayoutAnalyzer
                 return false;
             });
 
+        // Karisik zip: bir ust klasor mod altyapisi (BepInEx klasoru, winhttp.dll, doorstop_config.ini) iceriyorsa
+        // o klasorun icerigi oyun kokune kurulur, kalan dosyalar normal planlanir.
+        var overlay = new List<PlannedFile>();
+        {
+            static bool IsRootMarker(string[] rel) => rel.Length > 0 &&
+                (rel[0].Equals("BepInEx", StringComparison.OrdinalIgnoreCase) ||
+                 rel[0].Equals("winhttp.dll", StringComparison.OrdinalIgnoreCase) ||
+                 rel[0].Equals("doorstop_config.ini", StringComparison.OrdinalIgnoreCase));
+            var overlayDirs = files.Where(x => x.Segs.Length > 1)
+                                   .GroupBy(x => x.Segs[0], StringComparer.OrdinalIgnoreCase)
+                                   .Where(grp => grp.Any(x => IsRootMarker(x.Segs.Skip(1).ToArray())))
+                                   .Select(grp => grp.Key).ToList();
+            if (overlayDirs.Count > 0 &&
+                files.Any(x => !overlayDirs.Contains(x.Segs[0], StringComparer.OrdinalIgnoreCase)))
+            {
+                foreach (var dir in overlayDirs)
+                {
+                    foreach (var item in files.Where(y => y.Segs.Length > 1 && y.Segs[0].Equals(dir, StringComparison.OrdinalIgnoreCase)))
+                        overlay.Add(new PlannedFile(item.Entry, string.Join('/', item.Segs.Skip(1))));
+                    plan.Notes.Add($"\"{dir}\" klasörü mod altyapısı (BepInEx) içeriyor, oyun köküne kurulacak.");
+                }
+                files.RemoveAll(x => x.Segs.Length > 1 && overlayDirs.Contains(x.Segs[0], StringComparer.OrdinalIgnoreCase));
+            }
+        }
+
         int maxStrip = 0;
         while (maxStrip < 3 && files.All(f => f.Segs.Length > maxStrip + 1)
                && files.Select(f => f.Segs[maxStrip]).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1)
@@ -122,6 +147,8 @@ public static class LayoutAnalyzer
             }
             plan.Files.Add(new(f.Entry, Join(best.Base, string.Join('/', segs))));
         }
+
+        plan.Files.AddRange(overlay);
 
         if (plan.Files.Count == 0)
         {

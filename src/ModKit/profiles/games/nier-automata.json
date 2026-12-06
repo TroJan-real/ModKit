@@ -1,0 +1,30 @@
+{
+  "name": "NieR:Automata",
+  "exe": [
+    "NieRAutomata.exe"
+  ],
+  "files": [],
+  "modFolder": "data",
+  "rules": [
+    {
+      "ext": [
+        ".dat",
+        ".dtt"
+      ],
+      "target": "data/pl"
+    }
+  ],
+  "steamAppId": "524220",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Düz .dat/.dtt dosyaları data/pl klasörüne gider; kaynak: NieR:Automata model modlarının Nexus sayfaları (kurulum: data/pl). DLC yoksa pl000d -> pl0000 yeniden adlandırması elle gerekir, ModKit yapmaz.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}
