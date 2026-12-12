@@ -1,5 +1,8 @@
 # Changelog
 
+## Sonraki sürüm
+- **RimWorld mod kurulumu düzeltildi:** Zip'ten kurulan RimWorld modları `Mods/<mod>/` yerine oyunun `Data/Core` klasörüne kuruluyordu (oradaki `About`, `Defs`, `Textures` klasörleriyle eşleşiyordu). Kendi başına paket olan modlar (RimWorld `About/About.xml`, SMAPI `manifest.json`) artık doğrudan mod klasörüne kendi adıyla kurulur; tek zip'te birden fazla paket de desteklenir.
+
 ## v0.7.6 - güncelleme bildirimi
 - **Güncelleme bildirimi:** ModKit açılışta ve açık kaldığı sürece 6 saatte bir GitHub'daki son sürüme bakar. Yeni sürüm varsa sağ altta "Yeni sürüm · Güncelle" düğmesi çıkar, zil simgesinde kırmızı nokta belirir. Düğme sürüm notlarını gösterir, onaylanınca kurulum dosyasını indirip kurar (modlar ve ayarlar korunur). Ön sürümler (prerelease) bildirilmez; internet yoksa hiçbir şey gösterilmez.
 

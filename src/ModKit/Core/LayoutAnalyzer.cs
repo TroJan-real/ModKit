@@ -92,12 +92,14 @@ public static class LayoutAnalyzer
             }
         }
 
+        var mf = ResolveRel(root, profile.ModFolder);
+        if (TryPlanPackages(plan, files, overlay, mf)) return plan;
+
         int maxStrip = 0;
         while (maxStrip < 3 && files.All(f => f.Segs.Length > maxStrip + 1)
                && files.Select(f => f.Segs[maxStrip]).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1)
             maxStrip++;
 
-        var mf = ResolveRel(root, profile.ModFolder);
         var bases = new List<string> { "" };
         if (mf != "") bases.Add(mf);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -178,6 +180,44 @@ public static class LayoutAnalyzer
             plan.Notes.Add("Zip içinde .exe/.msi var; bu mod değil, bir installer olabilir. Kontrol et.");
 
         return plan;
+    }
+
+    /// <summary>
+    /// Zip'teki klasor kendi basina bir mod paketiyse (RimWorld About/About.xml, SMAPI manifest.json) paket klasoru
+    /// oldugu gibi mod klasorune kurulur: Paket/About/... -> Mods/Paket/About/...
+    /// Klasor eslestirmesine birakilirsa RimWorld modlari oyunun Data/Core klasorune (About, Defs, Textures orada da var) duser.
+    /// </summary>
+    static bool TryPlanPackages(InstallPlan plan, List<(string Entry, string[] Segs)> files, List<PlannedFile> overlay, string mf)
+    {
+        if (mf == "") return false;
+        var roots = new List<string[]>();
+        foreach (var (_, segs) in files)
+            for (int i = 1; i < segs.Length; i++)
+            {
+                bool about = i == segs.Length - 2 && segs[i].Equals("About", Oic) && segs[i + 1].Equals("About.xml", Oic);
+                bool manifest = i == segs.Length - 1 && segs[i].Equals("manifest.json", Oic);
+                if (about || manifest) { roots.Add(segs[..i]); break; }
+            }
+        if (roots.Count == 0) return false;
+
+        static bool Under(string[] segs, string[] r) =>
+            segs.Length > r.Length && r.Select((x, k) => x.Equals(segs[k], Oic)).All(b => b);
+        // ic ice paketlerde en distaki gecerli
+        roots = roots.Where(r => !roots.Any(o => o.Length < r.Length && Under(r, o)))
+                     .DistinctBy(r => string.Join('/', r), StringComparer.OrdinalIgnoreCase).ToList();
+        if (!files.All(f => roots.Any(r => Under(f.Segs, r)))) return false;
+
+        foreach (var (entry, segs) in files)
+        {
+            var r = roots.First(x => Under(segs, x));
+            plan.Files.Add(new(entry, Join(mf, string.Join('/', segs.Skip(r.Length - 1)))));
+        }
+        plan.Files.AddRange(overlay);
+        plan.Base = mf;
+        plan.Strip = roots.Min(r => r.Length) - 1;
+        plan.Confidence = 1;
+        plan.Notes.Add($"Mod paketi olarak kurulacak: {string.Join(", ", roots.Select(r => Join(mf, r[^1])).Take(6))}");
+        return true;
     }
 
     /// <summary>

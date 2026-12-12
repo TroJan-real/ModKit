@@ -37,6 +37,7 @@ global.AddRange(CoreTests(work));
 global.AddRange(DependencyTests(work));
 global.AddRange(RobustnessTests(work));
 global.AddRange(UpdateTests());
+global.AddRange(PackageTests(work));
 
 // ---------- Veri tutarliligi ----------
 global.AddRange(DataTests(profilesDir, profiles));
@@ -280,6 +281,46 @@ List<string> CoreTests(string work)
         Check(ModStore.Plan(root, prof, zf).NeedsChoice, "FOMOD modda durup soruyor");
     }
     catch (Exception ex) { r.Add($"HATA Genel test çöktü: {ex.GetType().Name} {ex.Message}"); }
+    return r;
+}
+
+// Kendi basina mod paketi olan klasorler (RimWorld About/About.xml, SMAPI manifest.json) Mods/<paket>/ altina kurulmali.
+List<string> PackageTests(string work)
+{
+    var r = new List<string>();
+    void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
+    try
+    {
+        var rim = Path.Combine(work, "pkg-rim");
+        File.WriteAllText(Touch(Path.Combine(rim, "RimWorldWin64.exe")), "x");
+        File.WriteAllText(Touch(Path.Combine(rim, "Data", "Core", "About", "About.xml")), "core");
+        File.WriteAllText(Touch(Path.Combine(rim, "Data", "Core", "Defs", "a.xml")), "core");
+        File.WriteAllText(Touch(Path.Combine(rim, "Mods", "HugsLib", "About", "About.xml")), "h");
+        var prof = new GameProfile { Name = "RimWorld", ModFolder = "Mods" };
+        var z = Path.Combine(work, "pkg-rim.zip");
+        MakeZip(z, [("Cool Mod/About/About.xml", "a"), ("Cool Mod/Defs/x.xml", "d"), ("Cool Mod/Textures/Things/t.png", "t"), ("Cool Mod/1.5/Assemblies/m.dll", "m")]);
+        var p = ModStore.Plan(rim, prof, z);
+        Check(p.Files.All(f => f.Dest.StartsWith("Mods/Cool Mod/")) && p.Files.Any(f => f.Dest == "Mods/Cool Mod/About/About.xml"),
+              "paket: RimWorld modu Data/Core'a degil Mods/Cool Mod/ altina kurulur");
+
+        var z2 = Path.Combine(work, "pkg-rim2.zip");
+        MakeZip(z2, [("Cool-1.2/Cool Mod/About/About.xml", "a"), ("Cool-1.2/Cool Mod/Defs/x.xml", "d"), ("readme.txt", "r")]);
+        var p2 = ModStore.Plan(rim, prof, z2);
+        Check(p2.Files.Count == 2 && p2.Files.All(f => f.Dest.StartsWith("Mods/Cool Mod/")), "paket: ust sarmalayici klasor atlanir, belge atlanir");
+
+        var z3 = Path.Combine(work, "pkg-multi.zip");
+        MakeZip(z3, [("[CP] Seasons/manifest.json", "{}"), ("[CP] Seasons/content.json", "{}"), ("Seasons/manifest.json", "{}"), ("Seasons/Seasons.dll", "x")]);
+        var p3 = ModStore.Plan(rim, prof, z3);
+        Check(p3.Files.Any(f => f.Dest == "Mods/[CP] Seasons/content.json") && p3.Files.Any(f => f.Dest == "Mods/Seasons/Seasons.dll"),
+              "paket: SMAPI coklu paket zip'i her paketi kendi klasorune kurar");
+
+        var bep = Path.Combine(work, "pkg-bep"); Directory.CreateDirectory(Path.Combine(bep, "BepInEx", "plugins"));
+        var z4 = Path.Combine(work, "pkg-ts.zip");
+        MakeZip(z4, [("manifest.json", "{\"name\":\"Tool\",\"version_number\":\"1.0.0\"}"), ("Tool.dll", "x")]);
+        var p4 = ModStore.Plan(bep, new GameProfile { Name = "B", ModFolder = "BepInEx/plugins", Rules = [new() { Ext = [".dll"], Target = "BepInEx/plugins" }] }, z4);
+        Check(p4.Files.Any(f => f.Dest == "BepInEx/plugins/Tool/Tool.dll"), "paket: Thunderstore paketi eskisi gibi BepInEx/plugins/<ad>/ altina");
+    }
+    catch (Exception ex) { r.Add("HATA paket testleri: " + ex.Message); }
     return r;
 }
 
