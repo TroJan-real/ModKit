@@ -58,7 +58,8 @@ public static class ExistingModScanner
 
     static readonly Regex VanillaChunk = new(@"^(pakchunk|Skyrim - |Fallout4 - |Starfield - |Oblivion - |ccBGSSSE|ccQDRSSE|basegame_)", RegexOptions.IgnoreCase);
 
-    public static List<DetectedExternalMod> Scan(string gameRoot, GameProfile profile, GameState state)
+    public static List<DetectedExternalMod> Scan(string gameRoot, GameProfile profile, GameState state,
+        IProgress<(double Fraction, string Status)>? progress = null)
     {
         var results = new List<DetectedExternalMod>();
         if (string.IsNullOrWhiteSpace(gameRoot) || !Directory.Exists(gameRoot)) return results;
@@ -66,6 +67,7 @@ public static class ExistingModScanner
         var managedSet = new HashSet<string>(state.Deployed.Keys.Select(Norm), StringComparer.OrdinalIgnoreCase);
 
         // Vortex ile kurulan modlar: manifestten okunur, listenin basina eklenir, genel taramadan cikarilir.
+        progress?.Report((0.05, "Vortex kayıtları okunuyor…"));
         var vortex = VortexScanner.Scan(gameRoot);
         results.AddRange(vortex.Mods);
         managedSet.UnionWith(vortex.OwnedFiles);
@@ -98,8 +100,10 @@ public static class ExistingModScanner
 
         var seenRelFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var relDir in scanRelFolders.OrderBy(x => x.Length))
+        var relDirs = scanRelFolders.OrderBy(x => x.Length).ToList();
+        for (int di = 0; di < relDirs.Count; di++)
         {
+            var relDir = relDirs[di];
             var absDir = Path.Combine(gameRoot, relDir);
             if (!Directory.Exists(absDir)) continue;
 
@@ -107,13 +111,15 @@ public static class ExistingModScanner
             bool isGenericDataDir = relDir.Equals("Data", StringComparison.OrdinalIgnoreCase) ||
                                     relDir.Equals("Data Files", StringComparison.OrdinalIgnoreCase);
 
-            IEnumerable<string> subDirs;
-            try { subDirs = Directory.EnumerateDirectories(absDir); }
+            List<string> subDirs;
+            try { subDirs = Directory.EnumerateDirectories(absDir).ToList(); }
             catch { continue; }
 
-            foreach (var sub in subDirs)
+            for (int si = 0; si < subDirs.Count; si++)
             {
+                var sub = subDirs[si];
                 var subName = Path.GetFileName(sub);
+                progress?.Report((0.1 + 0.9 * (di + (double)si / subDirs.Count) / relDirs.Count, $"Taranıyor: {relDir}/{subName}"));
                 if (IgnoredFolderNames.Contains(subName) || subName.StartsWith('.')) continue;
 
                 // In Bethesda Data/ folder, don't treat standard asset dirs as standalone mods unless they are SKSE/F4SE plugins

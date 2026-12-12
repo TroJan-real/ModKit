@@ -6,7 +6,7 @@
         Width="660" Height="540"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Background="#1F1F23">
+        Background="{DynamicResource BgCanvasBrush}">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -22,7 +22,7 @@
             <TextBlock x:Name="TxtZipName" Foreground="#949BA4" FontSize="12" Margin="0,3,0,0" />
         </StackPanel>
 
-        <Border Grid.Row="1" Background="#26272D" BorderBrush="#32343C" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+        <Border Grid.Row="1" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
             <StackPanel>
                 <Grid Margin="0,0,0,6">
                     <Grid.ColumnDefinitions>
@@ -32,7 +32,7 @@
                     <TextBlock x:Name="TxtSummary" FontWeight="SemiBold" FontSize="13" />
                     <TextBlock x:Name="TxtConfidence" Grid.Column="1" FontWeight="SemiBold" FontSize="13" Foreground="#4CAF50" />
                 </Grid>
-                <ProgressBar x:Name="ConfidenceBar" Height="6" Minimum="0" Maximum="100" Background="#16171B" Foreground="#2E7D32" BorderThickness="0" Margin="0,0,0,8" />
+                <ProgressBar x:Name="ConfidenceBar" Height="6" Minimum="0" Maximum="100" Background="{DynamicResource BgInputBrush}" Foreground="#2E7D32" BorderThickness="0" Margin="0,0,0,8" />
                 <ItemsControl x:Name="NotesList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -50,7 +50,7 @@
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="3" Background="#16171B" BorderBrush="#32343C" BorderThickness="1" CornerRadius="6" Padding="8">
+        <Border Grid.Row="3" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="8">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl x:Name="FilesList">
                     <ItemsControl.ItemTemplate>
@@ -62,7 +62,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Entry}" Foreground="#949BA4" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" />
-                                <TextBlock Grid.Column="1" Text="→" Foreground="#D97724" HorizontalAlignment="Center" FontSize="12" />
+                                <TextBlock Grid.Column="1" Text="→" Foreground="{DynamicResource AccentOrangeBrush}" HorizontalAlignment="Center" FontSize="12" />
                                 <TextBlock Grid.Column="2" Text="{Binding Dest}" Foreground="#E6EDF3" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" />
                             </Grid>
                         </DataTemplate>

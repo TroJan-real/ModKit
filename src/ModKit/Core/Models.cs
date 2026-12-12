@@ -81,6 +81,7 @@ public class AppSettings
     public bool AutoScanOnStart { get; set; } = true;
     /// <summary>Oyunlar sayfasindaki kart boyutu: Küçük | Orta | Büyük</summary>
     public string CardSize { get; set; } = "Orta";
+    public string Theme { get; set; } = "Turuncu";
     /// <summary>Kendi kütüphane deposu ("kullanici/depo"). Bos ise sadece resmi kaynaklar kullanilir.</summary>
     public string LibraryRepo { get; set; } = "";
     /// <summary>"Bir daha sorma" denen oyunlar (oyun klasoru yolu).</summary>

@@ -15,10 +15,18 @@ public partial class SplashWindow : Window
     {
         InitializeComponent();
         var v = typeof(SplashWindow).Assembly.GetName().Version;
-        TxtVersion.Text = v == null ? "" : $"Sürüm {v.Major}.{v.Minor}.{v.Build}";
+        TxtVersion.Text = v == null ? "" : $"v{v.Major}.{v.Minor}.{v.Build}";
         SourceInitialized += (_, _) => RoundCorners();
-        Loaded += (_, _) => Brand.BeginAnimation(OpacityProperty,
-            new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
+        Loaded += (_, _) => { FadeIn(Brand, 0); FadeIn(Headline, 90); };
+    }
+
+    static void FadeIn(FrameworkElement el, int delayMs)
+    {
+        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        var begin = TimeSpan.FromMilliseconds(delayMs);
+        el.RenderTransform = new TranslateTransform(0, 8);
+        el.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(320)) { BeginTime = begin, EasingFunction = ease });
+        el.RenderTransform.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(8, 0, TimeSpan.FromMilliseconds(320)) { BeginTime = begin, EasingFunction = ease });
     }
 
     public void SetProgress(double fraction, string status)

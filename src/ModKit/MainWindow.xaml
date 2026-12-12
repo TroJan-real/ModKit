@@ -9,7 +9,7 @@
         MinWidth="960" MinHeight="640"
         WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True"
-        Background="{StaticResource BgCanvasBrush}">
+        Background="{DynamicResource BgCanvasBrush}">
 
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="40"
@@ -26,7 +26,7 @@
         </Grid.RowDefinitions>
 
         <!-- Top Custom Title Bar -->
-        <Border Grid.Row="0" Background="#141418" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
+        <Border Grid.Row="0" Background="{DynamicResource Surface141418Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="58" />
@@ -34,15 +34,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <Border VerticalAlignment="Top" Height="2" IsHitTestVisible="False">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                            <GradientStop Color="#D9531E" Offset="0" />
-                            <GradientStop Color="#F59E3B" Offset="0.35" />
-                            <GradientStop Color="#7C5CFF" Offset="1" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                </Border>
+                <Border VerticalAlignment="Top" Height="2" IsHitTestVisible="False" Background="{DynamicResource TitleAccentBrush}" />
 
                 <!-- App Icon -->
                 <Image Grid.Column="0" Source="pack://application:,,,/Assets/modkit.ico"
@@ -77,7 +69,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Column 0: Far-left Vertical Icon Rail -->
-            <Border Grid.Column="0" Background="{StaticResource BgRailBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <Border Grid.Column="0" Background="{DynamicResource BgRailBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
                 <Grid Margin="0,8">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -92,7 +84,7 @@
                               Fill="#F0F2F5" Width="18" Height="18" Stretch="Uniform" />
                     </Button>
 
-                    <Border Grid.Row="1" Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="12,6" />
+                    <Border Grid.Row="1" Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="12,6" />
 
                     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Hidden">
                         <StackPanel>
@@ -136,7 +128,7 @@
             </Border>
 
             <!-- Column 1: Secondary Navigation Sidebar -->
-            <Border Grid.Column="1" Background="{StaticResource BgSidebarBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <Border Grid.Column="1" Background="{DynamicResource BgSidebarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
                 <Grid>
                     <!-- Home Sidebar -->
                     <StackPanel x:Name="HomeSidebar" Margin="0,8,0,0">
@@ -195,7 +187,7 @@
                                         <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE945;" FontSize="15" Width="22" Margin="0,0,10,0" VerticalAlignment="Center" />
                                         <TextBlock Text="Çakışmalar" VerticalAlignment="Center" />
                                     </StackPanel>
-                                    <Border x:Name="ConflictBadge" Background="#D97724" CornerRadius="8" Padding="6,1"
+                                    <Border x:Name="ConflictBadge" Background="{DynamicResource AccentOrangeBrush}" CornerRadius="8" Padding="6,1"
                                             HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed">
                                         <TextBlock x:Name="TxtConflictCount" Text="0" FontSize="11" Foreground="#121215" FontWeight="Bold" />
                                     </Border>
@@ -228,7 +220,7 @@
             </Border>
 
             <!-- Column 2: Main View Canvas -->
-            <Grid Grid.Column="2" Background="{StaticResource BgCanvasBrush}">
+            <Grid Grid.Column="2" Background="{DynamicResource BgCanvasBrush}">
 
                 <!-- 1) HOME -> DASHBOARD (Simplified & Clear) -->
                 <ScrollViewer x:Name="ViewDashboard" VerticalScrollBarVisibility="Auto" Padding="24">
@@ -236,15 +228,15 @@
                         <TranslateTransform />
                     </ScrollViewer.RenderTransform>
                     <StackPanel MaxWidth="1100">
-                        <Border Background="{StaticResource HeroBrush}" BorderBrush="#3A3D48" BorderThickness="1" CornerRadius="16" Padding="26,22" Margin="0,0,0,18" ClipToBounds="True">
+                        <Border Background="{DynamicResource HeroBrush}" BorderBrush="{DynamicResource Surface3A3D48Brush}" BorderThickness="1" CornerRadius="16" Padding="26,22" Margin="0,0,0,18" ClipToBounds="True">
                             <Grid>
                                 <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE7FC;" FontSize="120" Foreground="#12FFFFFF"
                                            HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-8,0" />
                                 <StackPanel>
-                                    <TextBlock Text="Hoş geldin" FontSize="12" FontWeight="SemiBold" Foreground="#F59E3B" />
+                                    <TextBlock Text="Hoş geldin" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentLightBrush}" />
                                     <TextBlock Text="ModKit" FontSize="30" FontWeight="Bold" Margin="0,2,0,0" />
                                     <TextBlock Text="Oyununu seç, mevcut modları (Vortex dahil) otomatik tara ve .zip modları güvenle yönet."
-                                               Foreground="{StaticResource TextMutedBrush}" FontSize="13" Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" />
+                                               Foreground="{DynamicResource TextMutedBrush}" FontSize="13" Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" />
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -257,7 +249,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Button Grid.Column="0" Height="106" Cursor="Hand" Click="NavHome_Click" CommandParameter="Games" Background="{StaticResource CardGreenBrush}" Padding="18">
+                            <Button Grid.Column="0" Height="106" Cursor="Hand" Click="NavHome_Click" CommandParameter="Games" Background="{DynamicResource CardGreenBrush}" Padding="18">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}" CornerRadius="14" Padding="{TemplateBinding Padding}">
@@ -271,7 +263,7 @@
                                             </StackPanel>
                             </Button>
 
-                            <Button Grid.Column="2" Height="106" Cursor="Hand" Click="AddGameManual_Click" Background="{StaticResource CardOrangeBrush}" Padding="18">
+                            <Button Grid.Column="2" Height="106" Cursor="Hand" Click="AddGameManual_Click" Background="{DynamicResource CardOrangeBrush}" Padding="18">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}" CornerRadius="14" Padding="{TemplateBinding Padding}">
@@ -295,7 +287,7 @@
                             </Grid.ColumnDefinitions>
 
                             <!-- Quick Added Games -->
-                            <Border Grid.Column="0" Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18" VerticalAlignment="Top">
+                            <Border Grid.Column="0" Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="18" VerticalAlignment="Top">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
                                         <Grid.ColumnDefinitions>
@@ -304,19 +296,19 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
                                             <TextBlock Text="Hızlı Erişim — Oyunların" FontSize="16" FontWeight="SemiBold" />
-                                            <TextBlock Text="Tıklayarak modları ve oyun içindeki mevcut mod taramasını aç" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                            <TextBlock Text="Tıklayarak modları ve oyun içindeki mevcut mod taramasını aç" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
                                         </StackPanel>
                                         <Button Grid.Column="1" Content="Tüm Oyunlar →" Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="12"
                                                 Click="NavHome_Click" CommandParameter="Games" />
                                     </Grid>
 
                                     <TextBlock x:Name="TxtDashNoAdded" Text="Henüz oyun eklemedin. 'Oyun Seç &amp; Tara' veya '+ Klasörden Oyun Ekle' ile başlayabilirsin."
-                                               Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,8" TextWrapping="Wrap" Visibility="Collapsed" />
+                                               Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,8" TextWrapping="Wrap" Visibility="Collapsed" />
 
                                     <ItemsControl x:Name="DashboardQuickGamesList">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border Background="#1B1C21" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+                                                <Border Background="{DynamicResource Surface1B1C21Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" />
@@ -336,7 +328,7 @@
                                                         </Border>
                                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" />
-                                                            <TextBlock Text="{Binding ModCountText}" Foreground="{StaticResource TextMutedBrush}" FontSize="11" />
+                                                            <TextBlock Text="{Binding ModCountText}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" />
                                                         </StackPanel>
                                                         <Button Grid.Column="2" Content="Aç →" Style="{StaticResource GreenButton}" Padding="12,5" FontSize="12"
                                                                 Click="OpenGame_Click" CommandParameter="{Binding}" />
@@ -350,11 +342,11 @@
 
                             <!-- Right Column: Quick Info + Top Profiles -->
                             <StackPanel Grid.Column="2">
-                                <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,14">
+                                <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,14">
                                     <StackPanel>
                                         <TextBlock Text="Nasıl Çalışır?" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" />
                                         <TextBlock Text="• Oyun eklediğinde klasörü otomatik taranır; önceden kurduğun modlar varsa listelenir.&#x0a;• Yeni modları .zip olarak sürükle-bırak ile kurabilirsin.&#x0a;• Steam Atölyesi destekleyen oyunlarda modlar Steam'den indirilir; ModKit bunları adı ve görseliyle listeler.&#x0a;• Orijinal oyun dosyaları yedeklenir; tek tıkla geri alınır."
-                                                   Foreground="{StaticResource TextMutedBrush}" FontSize="12" LineHeight="19" TextWrapping="Wrap" />
+                                                   Foreground="{DynamicResource TextMutedBrush}" FontSize="12" LineHeight="19" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Border>
 
@@ -383,12 +375,12 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="Oyunlar" FontSize="20" FontWeight="SemiBold" />
-                            <TextBlock Text="Otomatik algılanan veya manuel eklediğin oyunlar" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                            <TextBlock Text="Otomatik algılanan veya manuel eklediğin oyunlar" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
                         </StackPanel>
                         <Grid Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center">
                             <TextBox x:Name="TxtGameSearch" Style="{StaticResource DarkTextBox}" Height="36" Padding="32,7,10,7"
                                      TextChanged="TxtGameSearch_TextChanged" />
-                            <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE721;" FontSize="13" Foreground="{StaticResource TextMutedBrush}"
+                            <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE721;" FontSize="13" Foreground="{DynamicResource TextMutedBrush}"
                                        Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" />
                             <TextBlock x:Name="TxtGameSearchHint" Text="Oyun ara…" FontSize="13" Foreground="#6E7380"
                                        Margin="33,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" />
@@ -398,13 +390,13 @@
                     </Grid>
 
                     <!-- Tarama ilerlemesi -->
-                    <Border Grid.Row="1" x:Name="ScanProgressPanel" Visibility="Collapsed" Background="{StaticResource BgCardBrush}"
-                            BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,14,16">
+                    <Border Grid.Row="1" x:Name="ScanProgressPanel" Visibility="Collapsed" Background="{DynamicResource BgCardBrush}"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,14,16">
                         <StackPanel>
                             <Grid Margin="0,0,0,8">
-                                <TextBlock x:Name="TxtScanStatus" Text="Taranıyor…" FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                                <TextBlock x:Name="TxtScanStatus" Text="Taranıyor…" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
                                            TextTrimming="CharacterEllipsis" Margin="0,0,60,0" />
-                                <TextBlock x:Name="TxtScanPercent" Text="0%" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right" Foreground="#F59E3B" />
+                                <TextBlock x:Name="TxtScanPercent" Text="0%" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right" Foreground="{DynamicResource AccentLightBrush}" />
                             </Grid>
                             <ProgressBar x:Name="ScanProgressBar" Style="{StaticResource ModKitProgressBar}" Minimum="0" Maximum="100" Value="0" />
                         </StackPanel>
@@ -427,9 +419,9 @@
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" />
-                                            <TextBlock Text="{Binding CountText}" FontSize="17" Foreground="{StaticResource TextMutedBrush}" Margin="10,0,0,0" />
+                                            <TextBlock Text="{Binding CountText}" FontSize="17" Foreground="{DynamicResource TextMutedBrush}" Margin="10,0,0,0" />
                                         </StackPanel>
-                                        <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource TextMutedBrush}" FontSize="12.5" Margin="0,3,0,0"
+                                        <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12.5" Margin="0,3,0,0"
                                                    Visibility="{Binding SubtitleVisibility}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Content="{Binding SortText}" Style="{StaticResource SecondaryButton}" Padding="12,6" FontSize="12"
@@ -438,7 +430,7 @@
                             </DataTemplate>
 
                             <DataTemplate DataType="{x:Type local:NoteRow}">
-                                <TextBlock Text="{Binding Text}" Foreground="{StaticResource TextMutedBrush}" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,14,22" />
+                                <TextBlock Text="{Binding Text}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,14,22" />
                             </DataTemplate>
 
                             <DataTemplate DataType="{x:Type local:CardsRow}">
@@ -477,7 +469,7 @@
                                                         <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#C4C8D0" Margin="0,3,0,0"
                                                                    TextTrimming="CharacterEllipsis" Visibility="{Binding SubtitleVisibility}" />
                                                     </StackPanel>
-                                                    <Border Background="#D97724" CornerRadius="10" Padding="9,3" Margin="10"
+                                                    <Border Background="{DynamicResource AccentOrangeBrush}" CornerRadius="10" Padding="9,3" Margin="10"
                                                             HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
                                                             Visibility="{Binding AddBadgeVisibility}">
                                                         <TextBlock Text="+ Ekle" FontSize="11" FontWeight="Bold" Foreground="#121215" />
@@ -486,11 +478,11 @@
                                                             HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Listeden çıkar"
                                                             Visibility="{Binding RemoveVisibility}" Click="CardRemove_Click" />
                                                 </Grid>
-                                                <Border x:Name="Outline" BorderThickness="1" BorderBrush="#2E3038" CornerRadius="12" IsHitTestVisible="False" />
+                                                <Border x:Name="Outline" BorderThickness="1" BorderBrush="{DynamicResource BgCardHoverBrush}" CornerRadius="12" IsHitTestVisible="False" />
                                             </Grid>
                                             <DataTemplate.Triggers>
                                                 <Trigger SourceName="CardRoot" Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="Outline" Property="BorderBrush" Value="#D97724" />
+                                                    <Setter TargetName="Outline" Property="BorderBrush" Value="{DynamicResource AccentOrangeBrush}" />
                                                     <Setter TargetName="Outline" Property="BorderThickness" Value="2" />
                                                 </Trigger>
                                             </DataTemplate.Triggers>
@@ -538,7 +530,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel>
                             <TextBlock Text="Profiller" FontSize="20" FontWeight="SemiBold" />
-                            <TextBlock x:Name="TxtProfilesSubtitle" Text="Oyun tanıma ve uzantı kuralları" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
+                            <TextBlock x:Name="TxtProfilesSubtitle" Text="Oyun tanıma ve uzantı kuralları" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
                         </StackPanel>
                         <TextBox x:Name="TxtProfileSearch" Grid.Column="1" Style="{StaticResource DarkTextBox}" Margin="0,0,8,0"
                                  TextChanged="TxtProfileSearch_TextChanged" ToolTip="Profil ara..." VerticalAlignment="Center" />
@@ -547,7 +539,7 @@
                     </Grid>
 
                     <!-- Table Header -->
-                    <Border Grid.Row="1" Background="#18181C" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6,6,0,0" Padding="12,8">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSidebarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6,6,0,0" Padding="12,8">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="90" />
@@ -557,17 +549,17 @@
                                 <ColumnDefinition Width="85" />
                                 <ColumnDefinition Width="165" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="Durum" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="1" Text="Oyun Adı" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="2" Text="Mod Klasörü" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="3" Text="Steam ID" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="4" Text="Kurallar" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="5" Text="İşlem" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="0" Text="Durum" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="1" Text="Oyun Adı" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="2" Text="Mod Klasörü" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="3" Text="Steam ID" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="4" Text="Kurallar" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="5" Text="İşlem" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" />
                         </Grid>
                     </Border>
 
                     <!-- Table Rows (Virtualized) -->
-                    <Border Grid.Row="2" Background="#1B1C21" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1,0,1,1" CornerRadius="0,0,6,6">
+                    <Border Grid.Row="2" Background="{DynamicResource Surface1B1C21Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1,0,1,1" CornerRadius="0,0,6,6">
                         <ListBox x:Name="ProfilesTable"
                                  Background="Transparent" BorderThickness="0"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -591,7 +583,7 @@
                             </ListBox.ItemContainerStyle>
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="#282A32" BorderThickness="0,0,0,1" Padding="12,8">
+                                    <Border BorderBrush="{DynamicResource Surface282A32Brush}" BorderThickness="0,0,0,1" Padding="12,8">
                                         <Grid VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="90" />
@@ -606,9 +598,9 @@
                                                 <TextBlock Text="Aktif" Foreground="White" FontSize="11" FontWeight="SemiBold" />
                                             </Border>
                                             <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" FontSize="13" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Grid.Column="2" Text="{Binding ModFolderDisplay}" VerticalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Grid.Column="3" Text="{Binding SteamIdDisplay}" VerticalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
-                                            <TextBlock Grid.Column="4" Text="{Binding RulesCountDisplay}" VerticalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                            <TextBlock Grid.Column="2" Text="{Binding ModFolderDisplay}" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="3" Text="{Binding SteamIdDisplay}" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
+                                            <TextBlock Grid.Column="4" Text="{Binding RulesCountDisplay}" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
                                             <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Right">
                                                 <Button Content="Düzenle" Style="{StaticResource SecondaryButton}" Padding="8,4" FontSize="11" Margin="0,0,6,0"
                                                         Click="EditProfile_Click" CommandParameter="{Binding}" />
@@ -623,9 +615,9 @@
                     </Border>
 
                     <!-- Drop File(s) Zone -->
-                    <Border Grid.Row="3" Margin="0,12,0,0" Height="74" Background="#191A1F" BorderBrush="#383B45" BorderThickness="1.5"
+                    <Border Grid.Row="3" Margin="0,12,0,0" Height="74" Background="{DynamicResource Surface191A1FBrush}" BorderBrush="{DynamicResource Surface383B45Brush}" BorderThickness="1.5"
                             CornerRadius="6" AllowDrop="True" Drop="ProfileDrop_Drop" DragOver="File_DragOver">
-                        <TextBlock Text="Yeni .json profil dosyasını buraya sürükleyip bırakabilirsin" Foreground="{StaticResource TextMutedBrush}" FontSize="12"
+                        <TextBlock Text="Yeni .json profil dosyasını buraya sürükleyip bırakabilirsin" Foreground="{DynamicResource TextMutedBrush}" FontSize="12"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                 </Grid>
@@ -637,7 +629,7 @@
                     </ScrollViewer.RenderTransform>
                     <StackPanel MaxWidth="860">
                         <TextBlock Text="Ayarlar" FontSize="20" FontWeight="SemiBold" />
-                        <TextBlock Text="Değişiklikler anında kaydedilir." Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
+                        <TextBlock Text="Değişiklikler anında kaydedilir." Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
 
                         <!-- GENEL -->
                         <TextBlock Text="GENEL" Style="{StaticResource SettingsHeader}" />
@@ -679,10 +671,19 @@
                                 <Grid Style="{StaticResource SettingsRow}">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Tema" Style="{StaticResource SettingsTitle}" />
+                                        <TextBlock Text="Tüm menülerin renkleri. Seçtiğin tema hemen uygulanır." Style="{StaticResource SettingsHint}" />
+                                    </StackPanel>
+                                    <StackPanel x:Name="ThemePicker" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10" />
+                                </Grid>
+                                <Border Style="{StaticResource SettingsDivider}" />
+                                <Grid Style="{StaticResource SettingsRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Oyun kartı boyutu" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Oyunlar sayfasındaki kapak kartlarının büyüklüğü." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <Border Grid.Column="1" Background="{StaticResource BgInputBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" VerticalAlignment="Center">
+                                    <Border Grid.Column="1" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" VerticalAlignment="Center">
                                         <StackPanel Orientation="Horizontal">
                                             <RadioButton x:Name="RbCardSmall" Content="Küçük" GroupName="CardSize" Style="{StaticResource SegmentButton}" Checked="CardSize_Checked" Tag="Küçük" />
                                             <RadioButton x:Name="RbCardMedium" Content="Orta" GroupName="CardSize" Style="{StaticResource SegmentButton}" Checked="CardSize_Checked" Tag="Orta" />
@@ -764,7 +765,7 @@
                                 <ItemsControl x:Name="ScanPathsList">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="{StaticResource BgInputBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,0,6">
+                                            <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,0,6">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                                     <TextBlock Text="{Binding}" VerticalAlignment="Center" FontFamily="Cascadia Mono, Consolas" FontSize="12" TextTrimming="CharacterEllipsis" />
@@ -834,7 +835,7 @@
                         <Border Style="{StaticResource SettingsCard}">
                             <Grid Style="{StaticResource SettingsRow}" Margin="0,6">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                <Border Width="40" Height="40" CornerRadius="10" Background="#D97724" VerticalAlignment="Center" Margin="0,0,14,0">
+                                <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource AccentOrangeBrush}" VerticalAlignment="Center" Margin="0,0,14,0">
                                     <Path Width="22" Height="22" Stretch="Uniform" Stroke="White" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                           Data="M12,3 L21,8 L12,13 L3,8 Z M3,12.5 L12,17.5 L21,12.5 M3,16.8 L12,21.8 L21,16.8" />
                                 </Border>
@@ -870,7 +871,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel>
                             <TextBlock Text="Modlar" FontSize="20" FontWeight="SemiBold" />
-                            <TextBlock x:Name="TxtGameSubtitle" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
+                            <TextBlock x:Name="TxtGameSubtitle" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -892,7 +893,19 @@
                     <!-- Discovered Pre-Existing Mods Panel -->
                     <!-- Row 2: existing mods found in game folder + Steam Workshop mods -->
                     <StackPanel Grid.Row="2">
-                    <Border x:Name="WorkshopPanel" Background="#171F1B" BorderBrush="#2E7D32" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12" Visibility="Collapsed">
+                    <!-- Oyun klasoru taramasi: ilerleme ve sonuc -->
+                    <Border x:Name="GameScanPanel" Visibility="Collapsed" Background="{DynamicResource BgCardBrush}"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock x:Name="TxtGameScanStatus" Text="Oyun klasörü taranıyor…" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                                           TextTrimming="CharacterEllipsis" Margin="0,0,60,0" />
+                                <TextBlock x:Name="TxtGameScanPercent" Text="0%" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right" Foreground="{DynamicResource AccentLightBrush}" />
+                            </Grid>
+                            <ProgressBar x:Name="GameScanBar" Style="{StaticResource ModKitProgressBar}" Minimum="0" Maximum="100" Value="0" />
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="WorkshopPanel" Background="{DynamicResource Surface171F1BBrush}" BorderBrush="#2E7D32" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12" Visibility="Collapsed">
                         <StackPanel>
                             <TextBlock x:Name="TxtWorkshopTitle" Text="Steam Atölyesi Modları" FontWeight="SemiBold" FontSize="13" Foreground="#86EFAC" />
                             <TextBlock Text="Bu modları Steam indirir ve günceller. ModKit sadece listeler; kaldırmak için Steam'de abonelikten çık." Foreground="#949BA4" FontSize="11" Margin="0,0,0,8" />
@@ -900,7 +913,7 @@
                                 <ItemsControl x:Name="WorkshopList">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="#131A16" BorderBrush="#25402D" BorderThickness="1" CornerRadius="5" Padding="8" Margin="0,0,0,5">
+                                            <Border Background="{DynamicResource Surface131A16Brush}" BorderBrush="#25402D" BorderThickness="1" CornerRadius="5" Padding="8" Margin="0,0,0,5">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto" />
@@ -908,7 +921,7 @@
                                                         <ColumnDefinition Width="80" />
                                                         <ColumnDefinition Width="Auto" />
                                                     </Grid.ColumnDefinitions>
-                                                    <Border Width="64" Height="36" CornerRadius="4" Background="#26272D" Margin="0,0,10,0" ClipToBounds="True">
+                                                    <Border Width="64" Height="36" CornerRadius="4" Background="{DynamicResource BgCardBrush}" Margin="0,0,10,0" ClipToBounds="True">
                                                         <Grid>
                                                             <TextBlock Text="◈" Foreground="#6E7681" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding PlaceholderVisible}" />
                                                             <Image Source="{Binding Logo}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Visibility="{Binding LogoVisible}" />
@@ -945,7 +958,7 @@
                                 <ItemsControl x:Name="ExternalModsList">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="#161A24" BorderBrush="#28354E" BorderThickness="1" CornerRadius="5" Padding="9,6" Margin="0,0,0,5">
+                                            <Border Background="{DynamicResource Surface161A24Brush}" BorderBrush="#28354E" BorderThickness="1" CornerRadius="5" Padding="9,6" Margin="0,0,0,5">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="1.5*" />
@@ -982,7 +995,7 @@
                     </StackPanel>
 
                     <!-- Table Header + Search -->
-                    <Border Grid.Row="3" Background="#18181C" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6,6,0,0" Padding="12,8">
+                    <Border Grid.Row="3" Background="{DynamicResource BgSidebarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6,6,0,0" Padding="12,8">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="105" />
@@ -992,33 +1005,33 @@
                                 <ColumnDefinition Width="100" />
                                 <ColumnDefinition Width="110" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="Durum" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="0" Text="Durum" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
                             <Grid Grid.Column="1" Margin="0,0,10,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="Mod Adı  " Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="Mod Adı  " Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
                                 <TextBox x:Name="TxtModFilter" Grid.Column="1" Style="{StaticResource DarkTextBox}" Padding="6,3" FontSize="12" TextChanged="TxtModFilter_TextChanged" />
                             </Grid>
-                            <TextBlock Grid.Column="2" Text="Öncelik" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="3" Text="Dosya" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="4" Text="Çakışma" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="5" Text="İşlem" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="Öncelik" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="3" Text="Dosya" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="4" Text="Çakışma" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="5" Text="İşlem" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
 
                     <!-- Mods List -->
-                    <Border Grid.Row="4" Background="#1B1C21" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1,0,1,1" CornerRadius="0,0,6,6">
+                    <Border Grid.Row="4" Background="{DynamicResource Surface1B1C21Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1,0,1,1" CornerRadius="0,0,6,6">
                         <Grid>
                             <TextBlock x:Name="TxtNoMods" Text="Henüz yönetilen mod yok. Aşağıya .zip sürükleyip bırakabilir veya yukarıdan '↻ Oyunu Tara' ile mevcut modları aktarabilirsin."
-                                       Foreground="{StaticResource TextMutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="24"
+                                       Foreground="{DynamicResource TextMutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="24"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <ItemsControl x:Name="GameModsTable">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border BorderBrush="#282A32" BorderThickness="0,0,0,1" Padding="12,8">
+                                            <Border BorderBrush="{DynamicResource Surface282A32Brush}" BorderThickness="0,0,0,1" Padding="12,8">
                                                 <Grid VerticalAlignment="Center">
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="105" />
@@ -1036,7 +1049,7 @@
 
                                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
                                                         <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
-                                                        <TextBlock Text="{Binding AddedDisplay}" Foreground="{StaticResource TextMutedBrush}" FontSize="11" />
+                                                        <TextBlock Text="{Binding AddedDisplay}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" />
                                                     </StackPanel>
 
                                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -1049,7 +1062,7 @@
                                                                 Click="PriorityUp_Click" CommandParameter="{Binding}" />
                                                     </StackPanel>
 
-                                                    <TextBlock Grid.Column="3" Text="{Binding FileCountLabel}" VerticalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding FileCountLabel}" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
 
                                                     <TextBlock Grid.Column="4" Text="{Binding ConflictLabel}" VerticalAlignment="Center" Foreground="{Binding ConflictBrush}" FontSize="12" FontWeight="SemiBold" />
 
@@ -1065,11 +1078,11 @@
                     </Border>
 
                     <!-- Drag & Drop Zone -->
-                    <Border Grid.Row="5" Margin="0,12,0,0" Height="74" Background="#191A1F" BorderBrush="#383B45" BorderThickness="1.5"
+                    <Border Grid.Row="5" Margin="0,12,0,0" Height="74" Background="{DynamicResource Surface191A1FBrush}" BorderBrush="{DynamicResource Surface383B45Brush}" BorderThickness="1.5"
                             CornerRadius="6" AllowDrop="True" Drop="ModZip_Drop" DragOver="File_DragOver">
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                             <TextBlock Text="Mod .zip dosyasını buraya sürükleyip bırak" Foreground="#D0D4DC" FontSize="13" FontWeight="Medium" HorizontalAlignment="Center" />
-                            <TextBlock Text="Hedef klasör otomatik analiz edilir ve kurmadan önce plan gösterilir" Foreground="{StaticResource TextMutedBrush}" FontSize="11" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                            <TextBlock Text="Hedef klasör otomatik analiz edilir ve kurmadan önce plan gösterilir" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" HorizontalAlignment="Center" Margin="0,2,0,0" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1087,31 +1100,31 @@
 
                     <StackPanel Grid.Row="0" Margin="0,0,0,14">
                         <TextBlock Text="Çakışmalar" FontSize="20" FontWeight="SemiBold" />
-                        <TextBlock Text="Birden fazla etkin modun aynı dosya yolunu değiştirdiği çakışmalar. Sıra numarası büyük olan mod kazanır." Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
+                        <TextBlock Text="Birden fazla etkin modun aynı dosya yolunu değiştirdiği çakışmalar. Sıra numarası büyük olan mod kazanır." Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
                     </StackPanel>
 
-                    <Border Grid.Row="1" Background="#18181C" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6,6,0,0" Padding="12,8">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSidebarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6,6,0,0" Padding="12,8">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="2*" />
                                 <ColumnDefinition Width="2*" />
                                 <ColumnDefinition Width="1*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="Dosya Yolu" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="1" Text="Çakışan Modlar (sıra)" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="2" Text="Kazanan" Foreground="{StaticResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="0" Text="Dosya Yolu" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="1" Text="Çakışan Modlar (sıra)" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="2" Text="Kazanan" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" FontWeight="SemiBold" />
                         </Grid>
                     </Border>
 
-                    <Border Grid.Row="2" Background="#1B1C21" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1,0,1,1" CornerRadius="0,0,6,6">
+                    <Border Grid.Row="2" Background="{DynamicResource Surface1B1C21Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1,0,1,1" CornerRadius="0,0,6,6">
                         <Grid>
-                            <TextBlock x:Name="TxtNoConflicts" Text="Etkin modlar arasında çakışma yok." Foreground="{StaticResource TextMutedBrush}"
+                            <TextBlock x:Name="TxtNoConflicts" Text="Etkin modlar arasında çakışma yok." Foreground="{DynamicResource TextMutedBrush}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <ItemsControl x:Name="ConflictsTable">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border BorderBrush="#282A32" BorderThickness="0,0,0,1" Padding="12,10">
+                                            <Border BorderBrush="{DynamicResource Surface282A32Brush}" BorderThickness="0,0,0,1" Padding="12,10">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="2*" />
@@ -1119,7 +1132,7 @@
                                                         <ColumnDefinition Width="1*" />
                                                     </Grid.ColumnDefinitions>
                                                     <TextBlock Grid.Column="0" Text="{Binding Dest}" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding ChainText}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding ChainText}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" TextTrimming="CharacterEllipsis" />
                                                     <TextBlock Grid.Column="2" Text="{Binding Winner}" Foreground="#4CAF50" FontWeight="SemiBold" FontSize="12" />
                                                 </Grid>
                                             </Border>
@@ -1149,7 +1162,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel>
                             <TextBlock Text="Dosyalar &amp; Yedek" FontSize="20" FontWeight="SemiBold" />
-                            <TextBlock Text="Oyun klasörüne yansıtılan mod dosyaları ve .modkit/originals yedekleri" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
+                            <TextBlock Text="Oyun klasörüne yansıtılan mod dosyaları ve .modkit/originals yedekleri" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <Button Content="✓ Dağıt" Style="{StaticResource GreenButton}" Margin="0,0,8,0" Click="DeployMods_Click" />
@@ -1166,32 +1179,32 @@
                             <ColumnDefinition Width="12" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Border Grid.Column="0" Background="{StaticResource BgCardBrush}" CornerRadius="6" Padding="14">
+                        <Border Grid.Column="0" Background="{DynamicResource BgCardBrush}" CornerRadius="6" Padding="14">
                             <StackPanel>
-                                <TextBlock Text="Dağıtılan Dosya" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                <TextBlock Text="Dağıtılan Dosya" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
                                 <TextBlock x:Name="TxtStatDeployed" Text="0" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" />
                             </StackPanel>
                         </Border>
-                        <Border Grid.Column="2" Background="{StaticResource BgCardBrush}" CornerRadius="6" Padding="14">
+                        <Border Grid.Column="2" Background="{DynamicResource BgCardBrush}" CornerRadius="6" Padding="14">
                             <StackPanel>
-                                <TextBlock Text="Yedeklenen Orijinal" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                <TextBlock Text="Yedeklenen Orijinal" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
                                 <TextBlock x:Name="TxtStatOriginals" Text="0" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" />
                             </StackPanel>
                         </Border>
-                        <Border Grid.Column="4" Background="{StaticResource BgCardBrush}" CornerRadius="6" Padding="14">
+                        <Border Grid.Column="4" Background="{DynamicResource BgCardBrush}" CornerRadius="6" Padding="14">
                             <StackPanel>
-                                <TextBlock Text="Oluşturulan Klasör" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                                <TextBlock Text="Oluşturulan Klasör" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
                                 <TextBlock x:Name="TxtStatDirs" Text="0" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" />
                             </StackPanel>
                         </Border>
                     </Grid>
 
-                    <Border Grid.Row="2" Background="#1B1C21" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10">
+                    <Border Grid.Row="2" Background="{DynamicResource Surface1B1C21Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10">
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <ItemsControl x:Name="DeployedFilesList">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border BorderBrush="#282A32" BorderThickness="0,0,0,1" Padding="8,6">
+                                        <Border BorderBrush="{DynamicResource Surface282A32Brush}" BorderThickness="0,0,0,1" Padding="8,6">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="2*" />
@@ -1199,8 +1212,8 @@
                                                     <ColumnDefinition Width="90" />
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Grid.Column="0" Text="{Binding Dest}" FontFamily="Consolas" FontSize="12" />
-                                                <TextBlock Grid.Column="1" Text="{Binding Mod}" Foreground="#D97724" FontSize="12" />
-                                                <TextBlock Grid.Column="2" Text="{Binding Method}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" HorizontalAlignment="Right" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Mod}" Foreground="{DynamicResource AccentOrangeBrush}" FontSize="12" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Method}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" HorizontalAlignment="Right" />
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -1218,25 +1231,25 @@
                     <StackPanel MaxWidth="820">
                         <TextBlock Text="Oyun Bilgisi" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,14" />
 
-                        <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,14">
+                        <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,14">
                             <StackPanel>
                                 <TextBlock Text="Algılanan Klasör ve Profil" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10" />
                                 <TextBlock x:Name="TxtInfoProfileName" FontSize="13" Margin="0,0,0,4" />
-                                <TextBlock x:Name="TxtInfoGameRoot" Foreground="{StaticResource TextMutedBrush}" FontFamily="Consolas" FontSize="12" Margin="0,0,0,4" />
-                                <TextBlock x:Name="TxtInfoModFolder" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,4" />
-                                <TextBlock x:Name="TxtInfoExe" Foreground="{StaticResource TextMutedBrush}" FontFamily="Consolas" FontSize="12" />
+                                <TextBlock x:Name="TxtInfoGameRoot" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Consolas" FontSize="12" Margin="0,0,0,4" />
+                                <TextBlock x:Name="TxtInfoModFolder" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,0,0,4" />
+                                <TextBlock x:Name="TxtInfoExe" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Consolas" FontSize="12" />
                             </StackPanel>
                         </Border>
 
-                        <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,14">
+                        <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="18" Margin="0,0,0,14">
                             <StackPanel>
                                 <TextBlock Text="Gerekli Kütüphaneler" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6" />
-                                <TextBlock Text="Bu oyunu modlamak için gereken mod altyapılarını (ör. BepInEx, REFramework, SKSE) kontrol et, eksikse indirip kur." Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                <TextBlock Text="Bu oyunu modlamak için gereken mod altyapılarını (ör. BepInEx, REFramework, SKSE) kontrol et, eksikse indirip kur." Foreground="{DynamicResource TextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10" />
                                 <Button Content="Kütüphaneleri Kontrol Et / Kur" Style="{StaticResource OrangeButton}" HorizontalAlignment="Left" Padding="16,8" Click="GameLibraries_Click" />
                             </StackPanel>
                         </Border>
 
-                        <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="18">
+                        <Border Background="{DynamicResource BgCardBrush}" CornerRadius="8" Padding="18">
                             <StackPanel>
                                 <TextBlock Text="Uzantı Kuralları" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10" />
                                 <ItemsControl x:Name="GameRulesList">
@@ -1254,7 +1267,7 @@
                 <!-- Activity Log Overlay Drawer -->
                 <Border x:Name="ActivityDrawer" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                         Width="440" MaxHeight="280" Margin="0,0,16,16"
-                        Background="#18181C" BorderBrush="#3B3E48" BorderThickness="1" CornerRadius="8" Padding="14">
+                        Background="{DynamicResource BgSidebarBrush}" BorderBrush="{DynamicResource Surface3B3E48Brush}" BorderThickness="1" CornerRadius="8" Padding="14">
                     <Border.RenderTransform>
                         <TranslateTransform />
                     </Border.RenderTransform>
@@ -1283,10 +1296,10 @@
         </Grid>
 
         <!-- Bottom Status Bar -->
-        <Border Grid.Row="2" Height="28" Background="#141418" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="14,0">
+        <Border Grid.Row="2" Height="28" Background="{DynamicResource Surface141418Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="14,0">
             <Grid>
-                <TextBlock x:Name="TxtStatusMessage" Text="Hazır" Foreground="{StaticResource TextMutedBrush}" FontSize="11" VerticalAlignment="Center" />
-                <TextBlock x:Name="TxtDeployMethodBadge" Text="Dağıtım: Otomatik (Hardlink)" Foreground="{StaticResource TextMutedBrush}" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                <TextBlock x:Name="TxtStatusMessage" Text="Hazır" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" VerticalAlignment="Center" />
+                <TextBlock x:Name="TxtDeployMethodBadge" Text="Dağıtım: Otomatik (Hardlink)" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center" />
             </Grid>
         </Border>
     </Grid>

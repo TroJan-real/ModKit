@@ -3,44 +3,68 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ModKit"
         Icon="pack://application:,,,/Assets/modkit.ico"
-        Width="460" Height="300"
+        Width="640" Height="360"
         WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
-        Background="#17171B">
+        Background="{DynamicResource BgRailBrush}">
 
-    <Border BorderBrush="#2E3038" BorderThickness="1">
-        <Grid Margin="36,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+    <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" ClipToBounds="True">
+        <Grid>
+            <!-- zemin: sol ustten hafif vurgu tonu -->
+            <Border Background="{DynamicResource HeroBrush}" Opacity="0.85" />
 
-            <StackPanel x:Name="Brand" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,20,0,0" Opacity="0">
-                <!-- isaret: ust uste katmanlar (staging'deki modlar) -->
-                <Border Width="64" Height="64" CornerRadius="16" Background="#D97724" HorizontalAlignment="Center">
-                    <Viewbox Width="36" Height="36">
-                        <Canvas Width="24" Height="24">
-                            <Path Fill="White" Data="M12,3 L21,8 L12,13 L3,8 Z" />
-                            <Path Stroke="White" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M3,12.5 L12,17.5 L21,12.5" />
-                            <Path Stroke="White" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M3,16.8 L12,21.8 L21,16.8" Opacity="0.6" />
-                        </Canvas>
-                    </Viewbox>
-                </Border>
-                <TextBlock Margin="0,18,0,0" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"><Run Text="Mod" Foreground="#F0F2F5" /><Run Text="Kit" Foreground="#D97724" /></TextBlock>
-                <TextBlock x:Name="TxtVersion" FontSize="12" Foreground="#6E7380" HorizontalAlignment="Center" Margin="0,2,0,0" />
-            </StackPanel>
+            <!-- sag tarafta buyuk, soluk katman isareti (logo motifi) -->
+            <Viewbox Width="400" Height="400" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-120,-30" Opacity="0.07">
+                <Canvas Width="24" Height="24">
+                    <Path Fill="{DynamicResource TextPrimaryBrush}" Data="M12,3 L21,8 L12,13 L3,8 Z" />
+                    <Path Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M3,12.5 L12,17.5 L21,12.5" />
+                    <Path Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M3,16.8 L12,21.8 L21,16.8" />
+                </Canvas>
+            </Viewbox>
 
-            <StackPanel Grid.Row="1" Margin="0,0,0,30">
-                <TextBlock x:Name="TxtStatus" Text="Başlatılıyor…" FontSize="12" Foreground="#949BA4" Margin="0,0,0,10" />
-                <Grid Height="3">
-                    <Border Background="#2A2B31" CornerRadius="1.5" />
-                    <Border Background="#D97724" CornerRadius="1.5" RenderTransformOrigin="0,0.5">
-                        <Border.RenderTransform>
-                            <ScaleTransform x:Name="BarScale" ScaleX="0" />
-                        </Border.RenderTransform>
+            <Grid Margin="48,44,48,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- marka -->
+                <StackPanel x:Name="Brand" Orientation="Horizontal" Opacity="0">
+                    <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource AccentOrangeBrush}">
+                        <Viewbox Width="22" Height="22">
+                            <Canvas Width="24" Height="24">
+                                <Path Fill="White" Data="M12,3 L21,8 L12,13 L3,8 Z" />
+                                <Path Stroke="White" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M3,12.5 L12,17.5 L21,12.5" />
+                                <Path Stroke="White" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M3,16.8 L12,21.8 L21,16.8" Opacity="0.6" />
+                            </Canvas>
+                        </Viewbox>
                     </Border>
+                    <TextBlock VerticalAlignment="Center" Margin="12,0,0,1" FontSize="22" FontWeight="Bold"><Run Text="Mod" Foreground="{DynamicResource TextPrimaryBrush}" /><Run Text="Kit" Foreground="{DynamicResource AccentOrangeBrush}" /></TextBlock>
+                </StackPanel>
+
+                <!-- baslik -->
+                <StackPanel x:Name="Headline" Grid.Row="1" VerticalAlignment="Center" Opacity="0" Margin="0,0,0,8">
+                    <TextBlock Text="Oyun mod yöneticisi" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="Modları kur, düzenle ve tek tıkla geri al." FontSize="14" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+
+                <!-- durum satiri -->
+                <Grid Grid.Row="2" Margin="0,0,0,20">
+                    <TextBlock x:Name="TxtStatus" Text="Başlatılıyor…" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,90,0" />
+                    <TextBlock x:Name="TxtVersion" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" />
                 </Grid>
-            </StackPanel>
+            </Grid>
+
+            <!-- alt kenarda ince ilerleme cizgisi -->
+            <Grid VerticalAlignment="Bottom" Height="3">
+                <Border Background="{DynamicResource BgCardBrush}" />
+                <Border Background="{DynamicResource AccentOrangeBrush}" RenderTransformOrigin="0,0.5">
+                    <Border.RenderTransform>
+                        <ScaleTransform x:Name="BarScale" ScaleX="0" />
+                    </Border.RenderTransform>
+                </Border>
+            </Grid>
         </Grid>
     </Border>
 </Window>

@@ -95,6 +95,7 @@ public partial class MainWindow : Window
         ChkSettingStartupSound.IsChecked = _settings.PlayStartupSound;
         ChkSettingAutoScan.IsChecked = _settings.AutoScanOnStart;
         (_settings.CardSize switch { "Küçük" => RbCardSmall, "Büyük" => RbCardLarge, _ => RbCardMedium }).IsChecked = true;
+        BuildThemePicker();
         _applyingSettings = false;
         UpdateStatusBarMethod();
     }
@@ -647,17 +648,42 @@ public partial class MainWindow : Window
     }
 
     // ---------- Pre-Existing External Mod Scan ----------
+    private int _gameScanId;
+
     private void ScanExternalModsAsync()
     {
         var game = _activeGame;
         if (game == null) return;
+        int id = ++_gameScanId;
+        bool done = false; // bitince gec gelen ilerleme mesajlari sonucu ezmesin
+        bool Current() => id == _gameScanId && IsStillActive(game);
+
+        GameScanBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, null);
+        GameScanBar.Value = 0;
+        ShowGameScan(0, "Oyun klasörü taranıyor…");
+        var progress = new Progress<(double F, string S)>(p => { if (Current() && !done) ShowGameScan(p.F, p.S); });
 
         Task.Run(() =>
         {
             var store = new ModStore(game.GameRoot);
             var state = store.GetState();
-            var found = ExistingModScanner.Scan(game.GameRoot, game.Profile, state);
+            var found = ExistingModScanner.Scan(game.GameRoot, game.Profile, state, progress);
             bool writable = ModStore.CanWrite(game.GameRoot);
+
+            Dispatcher.Invoke(async () =>
+            {
+                done = true;
+                if (!Current()) return;
+                int managed = state.Mods.Count;
+                var parts = new List<string>();
+                if (managed > 0) parts.Add($"{managed} mod zaten ModKit'te");
+                parts.Add(found.Count > 0 ? $"{found.Count} yeni mod bulundu" : "ModKit dışından kurulmuş mod yok");
+                var summary = $"{game.Profile.Name} tarandı: {string.Join(" · ", parts)}";
+                Log(summary);
+                ShowGameScan(1, summary);
+                await Task.Delay(found.Count > 0 ? 1800 : 3500);
+                if (id == _gameScanId) GameScanPanel.Visibility = Visibility.Collapsed;
+            });
 
             Dispatcher.Invoke(() =>
             {
@@ -687,12 +713,17 @@ public partial class MainWindow : Window
                     : "Bunlar ModKit dışından (önceden) kurulmuş. 'ModKit'e Aktar' ile tek tıkla yönetilebilir hale getirebilirsin.";
                 BtnImportAllExternal.Visibility = found.Any(m => !m.IsManagedElsewhere) ? Visibility.Visible : Visibility.Collapsed;
 
-                if (found.Count > 0)
-                    Log(vortexCount > 0
-                        ? $"{game.Profile.Name}: {found.Count} mevcut mod bulundu ({vortexCount} tanesi Vortex ile kurulu)."
-                        : $"{game.Profile.Name}: oyun klasöründe {found.Count} önceden kurulu mod bulundu.");
             });
         });
+    }
+
+    private void ShowGameScan(double fraction, string status)
+    {
+        GameScanPanel.Visibility = Visibility.Visible;
+        TxtGameScanStatus.Text = status;
+        TxtGameScanPercent.Text = $"{(int)Math.Round(fraction * 100)}%";
+        GameScanBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty,
+            new DoubleAnimation(fraction * 100, TimeSpan.FromMilliseconds(180)));
     }
 
     private void ScanExternalMods_Click(object sender, RoutedEventArgs e)
@@ -1367,12 +1398,53 @@ public partial class MainWindow : Window
 
     private void OpenGitHub_Click(object sender, RoutedEventArgs e) => OpenPath("https://github.com/TroJan-real/ModKit");
 
+    private void BuildThemePicker()
+    {
+        ThemePicker.Children.Clear();
+        var current = Themes.Find(_settings.Theme).Name;
+        foreach (var t in Themes.All)
+        {
+            var preview = new Border
+            {
+                Width = 52, Height = 32, CornerRadius = new CornerRadius(6), HorizontalAlignment = HorizontalAlignment.Center,
+                Background = new SolidColorBrush(Themes.CanvasOf(t)),
+                BorderBrush = new SolidColorBrush(Color.FromArgb(0x38, 255, 255, 255)), BorderThickness = new Thickness(1),
+                Child = new Border
+                {
+                    Width = 22, Height = 7, CornerRadius = new CornerRadius(3.5), Margin = new Thickness(7, 0, 0, 7),
+                    HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom,
+                    Background = new SolidColorBrush(Themes.Hex(t.Accent))
+                }
+            };
+            var rb = new RadioButton
+            {
+                GroupName = "Theme", Tag = t.Name, ToolTip = t.Name, Style = (Style)FindResource("ThemeSwatch"), IsChecked = t.Name == current,
+                Content = new StackPanel
+                {
+                    Children = { preview, new TextBlock { Text = t.Name, FontSize = 11, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 5, 0, 0) } }
+                }
+            };
+            System.Windows.Automation.AutomationProperties.SetName(rb, t.Name);
+            rb.Checked += Theme_Checked;
+            ThemePicker.Children.Add(rb);
+        }
+    }
+
+    private void Theme_Checked(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded || _applyingSettings || sender is not RadioButton { Tag: string name }) return;
+        _settings.Theme = name;
+        SettingsStore.Save(_settings);
+        Themes.Apply(name);
+    }
+
     private void ResetSettings_Click(object sender, RoutedEventArgs e)
     {
         if (MessageBox.Show(this, "Tüm ayarlar varsayılana dönsün mü? Eklediğin oyunlar ve modlar etkilenmez.", "Ayarları sıfırla",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         _settings = new AppSettings { Recent = _settings.Recent };
         SettingsStore.Save(_settings);
+        Themes.Apply(_settings.Theme);
         ApplySettingsToUi();
         ScanPathsList.ItemsSource = null;
         ScanPathsList.ItemsSource = _settings.ScanPaths;

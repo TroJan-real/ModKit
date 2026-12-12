@@ -6,7 +6,7 @@
         Width="520" Height="490"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Background="#1F1F23">
+        Background="{DynamicResource BgCanvasBrush}">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />

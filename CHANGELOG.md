@@ -1,8 +1,10 @@
 # Changelog
 
-## v0.7.2 - yeni açılış ekranı, bölümlü ayarlar, akıcı kaydırma
+## v0.7.2 - temalar, yeni açılış ekranı, bölümlü ayarlar, akıcı kaydırma
+- **6 renk teması** (Ayarlar > Görünüm): Turuncu, Gece Mavisi, Orman, Ametist, Kızıl, Gece. Tüm menülere anında uygulanır; arayüzdeki tüm renkler artık temadan geliyor (`DynamicResource`).
+- **Oyun taraması görünür oldu:** "Oyunu Tara" ve oyun açılışındaki tarama artık yüzdeli ilerleme çubuğu gösteriyor ve sonucu açıkça yazıyor ("4 mod zaten ModKit'te · ModKit dışından kurulmuş mod yok"). Önceden mod bulunamayınca hiçbir şey yazılmıyor, durum çubuğu "taranıyor…" diye kalıyordu.
 - **Kaydırma düzeltildi:** Oyunlar sayfasında kaydırırken çıkan çizgi çizgi bozulma giderildi. Kartların köşeleri artık `OpacityMask`/`VisualBrush` yerine doğrudan yuvarlak `Border` + `ImageBrush` ile çiziliyor; pencere piksele hizalı çiziliyor (`UseLayoutRounding`).
-- **Açılış ekranı yenilendi:** Büyük, hareketli renk lekeleri yerine sade bir kart: logo, sürüm, gerçek yükleme durumu ("636 oyun profili yüklendi") ve ince ilerleme çubuğu. Bekleme 2,6 sn'den ~1 sn'ye indi; Windows 11'de köşeler sistemce yuvarlatılır.
+- **Açılış ekranı yenilendi:** Büyük, hareketli renk lekeleri yerine geniş, sade bir kart: marka, başlık, gerçek yükleme durumu ("636 oyun profili yüklendi"), sürüm ve alt kenarda ince ilerleme çizgisi; renkleri seçili temadan gelir. Bekleme 2,6 sn'den ~1 sn'ye indi; Windows 11'de köşeler sistemce yuvarlatılır.
 - **Ayarlar bölümlere ayrıldı** (Genel, Görünüm, Mod Yönetimi, Mod Altyapıları, Oyun Tarama, Depolama, Gelişmiş, Hakkında). Yeni ayarlar: açılış ekranı ve açılış sesi aç/kapa, açılışta otomatik tarama, oyun kartı boyutu (Küçük/Orta/Büyük), görsel önbelleğini temizleme, veri klasörü ve hata günlüğünü açma, ayarları sıfırlama.
 - Arama kutusuna ikon ve "Oyun ara…" yazısı; ana sayfa açıklaması artık sola hizalı; açma/kapama anahtarları marka turuncusu.
 - **Kurulum sihirbazı eski sürümü kaldırır:** Yeni sürüm kurulmadan önce bilgisayardaki eski ModKit sessizce kaldırılır ve kaldırma bitene kadar beklenir; eski sürümden dosya kalmaz. Ayarlar ve oyun klasörlerindeki modlar korunur.

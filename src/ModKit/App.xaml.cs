@@ -29,6 +29,7 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         var settings = SettingsStore.Load();
+        Themes.Apply(settings.Theme);
         SplashWindow? splash = settings.ShowSplash ? new SplashWindow() : null;
         splash?.Show();
         var started = DateTime.UtcNow;
