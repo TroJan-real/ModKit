@@ -6,6 +6,11 @@
 #define MyAppVersion "0.7.5"
 #define MyAppExe "modkit.exe"
 
+; Oyun profilleri olmadan paket cikmasin (uygulama hicbir oyunu tanimaz, hepsi "Bilinmeyen" gorunur)
+#if !FileExists(AddBackslash(SourcePath) + "..\publish\profiles\catalog-games.json") || !FileExists(AddBackslash(SourcePath) + "..\publish\profiles\games\rimworld.json")
+  #error publish\profiles eksik: once publish.bat calistir. Kurulum paketi profilsiz olusturulmadi.
+#endif
+
 [Setup]
 AppId={{6997FE7A-9316-42C8-93CB-F861A4781938}
 AppName={#MyAppName}

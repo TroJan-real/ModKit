@@ -18,8 +18,8 @@
   <ItemGroup>
     <Resource Include="Assets\modkit.ico" />
     <Resource Include="Assets\startup.wav" />
-    <None Update="profiles\games\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Update="profiles\frameworks\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Update="profiles\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Always + ExcludeFromSingleFile: PreserveNewest ile ayni publish klasorune ikinci kez derleyince
+         profiller siliniyordu (kurulum paketi profilsiz cikti, tum oyunlar "Bilinmeyen" goruldu). -->
+    <None Update="profiles\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>

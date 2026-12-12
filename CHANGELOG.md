@@ -9,6 +9,7 @@
 - Erişim izni olmayan bir klasör (ör. `XboxGames`, `WindowsApps`) artık disk taramasını, oyun tanımayı ya da mod taramasını yarıda kesmiyor; o klasör atlanıyor.
 - Oyun taraması ya da Steam Atölyesi taraması hata verirse panel "taranıyor"da takılı kalmıyor.
 - Mod satırındaki Etkin/Devre Dışı düğmesi kilitliyken beyaza dönmüyor.
+- **Kurulum paketi düzeltmesi:** Aynı `publish` klasörüne ikinci kez derleyince oyun profilleri siliniyor, kurulum paketi profilsiz çıkıyordu (tüm oyunlar "Bilinmeyen Unity oyunu", desteklenen oyun sayısı 0). Profiller artık her derlemede kopyalanıyor; Inno Setup profiller eksikse paketi oluşturmayı reddediyor.
 
 ## v0.7.4 - toplu mod kurma, eksik gereksinimler
 - **Toplu kurulum:** "+ Mod Kur" ile ya da sürükle-bırak ile birden fazla arşiv seçilebilir. Modlar sırayla kurulur, ilerleme gösterilir; plan penceresi yalnızca emin olunamayan arşivlerde açılır. Bir arşiv hata verse de diğerleri kurulur, sonda kurulamayanlar listelenir. Dağıtım en sonda bir kez yapılır; aynı adda mod "Ad (2)" olarak kurulur.
