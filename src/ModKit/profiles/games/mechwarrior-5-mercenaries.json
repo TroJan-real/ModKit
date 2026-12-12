@@ -1,0 +1,23 @@
+{
+  "name": "MechWarrior 5: Mercenaries",
+  "exe": [
+    "MechWarrior-Win64-Shipping.exe"
+  ],
+  "files": [],
+  "modFolder": "MW5Mercs/Mods",
+  "rules": [],
+  "steamAppId": "784080",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

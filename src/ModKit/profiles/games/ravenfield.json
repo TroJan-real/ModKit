@@ -1,0 +1,23 @@
+{
+  "name": "Ravenfield",
+  "exe": [
+    "ravenfield.exe"
+  ],
+  "files": [],
+  "modFolder": "ravenfield_Data/Mods",
+  "rules": [],
+  "steamAppId": "636480",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

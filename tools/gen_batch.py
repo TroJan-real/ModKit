@@ -57,6 +57,11 @@ for g in cat[START:END]:
     elif '~mods' in mf: m=ue(g);t='family-unreal-pak'
     else: m=skel(g);t='catalog'
     cnt[t]=cnt.get(t,0)+1
+    fp=f"{out}/{slug(g['name'])}.json"
+    if os.path.exists(fp):   # elle duzeltilmis profili (kural/kaynak eklenmis) ezme
+        old=json.load(open(fp,encoding='utf-8'));om=old.get('modding',{})
+        if old.get('rules') or om.get('sources') or om.get('loaders'):
+            if om.get('verifiedLevel')=='catalog' and old.get('rules'): print('KORUNDU',fp); continue
     d={k:g[k] for k in ('name','exe','files','modFolder','rules','steamAppId') if k in g}
     d['modding']=m
     json.dump(d,open(f"{out}/{slug(g['name'])}.json",'w',encoding='utf-8'),ensure_ascii=False,indent=2)

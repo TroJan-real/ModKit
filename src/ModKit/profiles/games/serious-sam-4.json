@@ -1,0 +1,23 @@
+{
+  "name": "Serious Sam 4",
+  "exe": [
+    "Sam4.exe"
+  ],
+  "files": [],
+  "modFolder": "Content/SeriousSam4",
+  "rules": [],
+  "steamAppId": "257420",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

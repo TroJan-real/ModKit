@@ -1,0 +1,23 @@
+{
+  "name": "Dark Messiah of Might & Magic",
+  "exe": [
+    "mm.exe"
+  ],
+  "files": [],
+  "modFolder": "mm",
+  "rules": [],
+  "steamAppId": "2100",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.0 - tüm katalog profilli (633 oyun)
+- Parti 3-7 (katalog sırası 201-633): 433 oyunun profili `profiles/games/` altına eklendi. Her katalog oyununun artık kendi dosyası var. Aile seviyesi (Unreal pak/BepInEx) kaynaklı, kalanı katalog iskeleti.
+
+## v0.6.4 - parti 2: katalog sırası 101-200
+- `profiles/games/` altına 100 oyun daha (14 Unreal pak + 19 BepInEx aile seviyesinde kaynaklı, 67 katalog iskeleti). `INDEX.md` iki partiyi gösterir.
+- `tools/gen_batch.py` elle düzeltilmiş profilleri (kural/kaynak eklenmiş) ezmez.
+
 ## v0.6.3 - NieR:Automata düz dosya modları, BepInEx yedek indirme
 - Kütüphane indirme: GitHub API cevap vermezse BepInEx 5.4.23.2 doğrudan adresten indirilir (yedek kaynak). `url` kaynaklarında `{arch}` desteği.
 - BepInEx Mono tespiti genişletildi: `Assembly-CSharp.dll` bulunamasa da `UnityPlayer.dll`, `MonoBleedingEdge` veya `*_Data/Managed` varsa (ve `GameAssembly.dll` yoksa) Mono sayılır (Content Warning).

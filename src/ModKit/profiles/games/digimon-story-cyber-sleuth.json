@@ -1,0 +1,23 @@
+{
+  "name": "Digimon Story Cyber Sleuth",
+  "exe": [
+    "Digimon Story CS.exe"
+  ],
+  "files": [],
+  "modFolder": "app_0/DSDB",
+  "rules": [],
+  "steamAppId": "1042550",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

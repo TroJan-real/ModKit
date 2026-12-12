@@ -1,0 +1,23 @@
+{
+  "name": "Warhammer 40,000: Dawn of War II",
+  "exe": [
+    "DOW2.exe"
+  ],
+  "files": [],
+  "modFolder": "GameAssets/Mods",
+  "rules": [],
+  "steamAppId": "15620",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

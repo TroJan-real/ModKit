@@ -1,0 +1,23 @@
+{
+  "name": "Portal 2",
+  "exe": [
+    "portal2.exe"
+  ],
+  "files": [],
+  "modFolder": "portal2_dlc3",
+  "rules": [],
+  "steamAppId": "620",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

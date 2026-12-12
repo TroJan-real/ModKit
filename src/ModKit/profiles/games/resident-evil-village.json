@@ -1,0 +1,36 @@
+{
+  "name": "Resident Evil Village",
+  "exe": [
+    "re8.exe"
+  ],
+  "files": [],
+  "modFolder": "reframework/autorun",
+  "rules": [
+    {
+      "ext": [
+        ".lua"
+      ],
+      "target": "reframework/autorun"
+    },
+    {
+      "ext": [
+        ".pak"
+      ],
+      "target": ""
+    }
+  ],
+  "steamAppId": "1196590",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "Ghostrunner 2",
+  "exe": [
+    "Ghostrunner2-Win64-Shipping.exe"
+  ],
+  "files": [],
+  "modFolder": "Content/Paks/~mods",
+  "rules": [
+    {
+      "ext": [
+        ".pak",
+        ".utoc",
+        ".ucas"
+      ],
+      "target": "Content/Paks/~mods"
+    }
+  ],
+  "steamAppId": "2144740",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "family",
+    "verifiedOn": "2026-12-06",
+    "family": "unreal-pak",
+    "sources": {
+      "ue-pak-guide": "https://steamcommunity.com/sharedfiles/filedetails?id=3722800351",
+      "ue-oblivion-nexus": "https://www.nexusmods.com/oblivionremastered/mods/4639",
+      "ue-mr-manager": "https://github.com/Stwinklein/MarvelRivalsModManager",
+      "ue-codevein-tool": "https://github.com/AmionSky/cvmodtool"
+    },
+    "loaders": [
+      {
+        "id": "ue4ss",
+        "name": "UE4SS",
+        "required": false,
+        "requiredFor": "Lua/Blueprint script modları (.pak modları için gerekmez)",
+        "src": [
+          "ue-pak-guide",
+          "ue-oblivion-nexus"
+        ],
+        "download": {
+          "type": "github",
+          "repo": "UE4SS-RE/RE-UE4SS",
+          "autoInstallable": true
+        },
+        "install": {
+          "method": "extract",
+          "dest": "<ProjeKlasörü>/Binaries/Win64",
+          "note": "ue4ss klasörü ve dwmapi.dll, oyunun *-Shipping.exe dosyasının yanına gelir."
+        },
+        "detect": [
+          "dwmapi.dll",
+          "ue4ss"
+        ]
+      }
+    ],
+    "paths": {
+      "modsFolder": "<ProjeKlasörü>/Content/Paks/~mods",
+      "createIfMissing": true,
+      "projectDirNote": "<ProjeKlasörü>: içinde Content/Paks bulunan oyun klasörü (oyuna göre adı değişir)."
+    },
+    "modTypes": [
+      {
+        "id": "pak-mod",
+        "name": "Pak modu (.pak/.utoc/.ucas)",
+        "src": [
+          "ue-pak-guide",
+          "ue-mr-manager"
+        ],
+        "detect": {
+          "anyExt": [
+            ".pak",
+            ".utoc",
+            ".ucas"
+          ]
+        },
+        "install": {
+          "method": "copyFlat",
+          "dest": "<ProjeKlasörü>/Content/Paks/~mods",
+          "rules": [
+            "Dosyalar klasörsüz, doğrudan ~mods içine konur (indirilen klasörün kendisi değil).",
+            "~ işareti zorunlu; 'mods' adlı klasör oyun tarafından yok sayılır.",
+            "Aynı ada sahip .pak/.utoc/.ucas dosyaları tek mod sayılır."
+          ]
+        },
+        "remove": {
+          "method": "deleteByStem",
+          "target": "<ProjeKlasörü>/Content/Paks/~mods",
+          "note": "Aynı ada sahip .pak/.utoc/.ucas dosyalarının hepsi silinir."
+        }
+      },
+      {
+        "id": "ue4ss-script",
+        "name": "UE4SS script modu",
+        "src": [
+          "ue-pak-guide"
+        ],
+        "requiresLoader": "ue4ss",
+        "install": {
+          "method": "extract",
+          "dest": "ue4ss/Mods"
+        }
+      }
+    ],
+    "unverified": [
+      "Bu oyunun gerçekten ~mods klasörünü kullandığı (katalogdan geliyor, oyuna özel kaynakla doğrulanmadı)",
+      "<ProjeKlasörü> adı ve oyun exe'si",
+      "Dosya adı eki (_P) gerekli mi (Code Vein aracında önemli; bu oyun için bilinmiyor)",
+      "Modu silmeden devre dışı bırakma (Marvel Rivals aracı ~mods dışına taşıyor; bu oyun için doğrulanmadı)",
+      "Bu oyunda UE4SS'in çalışıp çalışmadığı"
+    ]
+  }
+}

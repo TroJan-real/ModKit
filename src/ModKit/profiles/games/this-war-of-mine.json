@@ -1,0 +1,23 @@
+{
+  "name": "This War of Mine",
+  "exe": [
+    "This War of Mine.exe"
+  ],
+  "files": [],
+  "modFolder": "Mods",
+  "rules": [],
+  "steamAppId": "282070",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

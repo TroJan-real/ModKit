@@ -1,0 +1,23 @@
+{
+  "name": "Yu-Gi-Oh! Master Duel",
+  "exe": [
+    "masterduel.exe"
+  ],
+  "files": [],
+  "modFolder": "LocalData",
+  "rules": [],
+  "steamAppId": "1449850",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

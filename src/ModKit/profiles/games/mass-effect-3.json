@@ -1,0 +1,23 @@
+{
+  "name": "Mass Effect 3",
+  "exe": [
+    "MassEffect3.exe"
+  ],
+  "files": [],
+  "modFolder": "BioGame/DLC",
+  "rules": [],
+  "steamAppId": "1238020",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

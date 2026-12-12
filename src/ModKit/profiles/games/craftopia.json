@@ -1,0 +1,90 @@
+{
+  "name": "Craftopia",
+  "exe": [
+    "Craftopia.exe"
+  ],
+  "files": [],
+  "modFolder": "BepInEx/plugins",
+  "rules": [
+    {
+      "ext": [
+        ".dll"
+      ],
+      "target": "BepInEx/plugins"
+    }
+  ],
+  "steamAppId": "1307550",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "family",
+    "verifiedOn": "2026-12-06",
+    "family": "bepinex",
+    "sources": {
+      "bep-pack": "https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/",
+      "bep-valheim": "https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/",
+      "bep-gh": "https://github.com/BepInEx/BepInEx/releases",
+      "bep-vmm": "https://docs.rs/crate/valheim-mod-manager/0.3.0"
+    },
+    "loaders": [
+      {
+        "id": "bepinex",
+        "name": "BepInEx",
+        "required": true,
+        "src": [
+          "bep-pack",
+          "bep-gh"
+        ],
+        "download": {
+          "type": "github",
+          "repo": "BepInEx/BepInEx",
+          "autoInstallable": true,
+          "note": "Unity Mono: BepInEx 5 (v5.4.x). IL2CPP: BepInEx 6 / Bleeding Edge sürümleri (GitHub sürüm notları). Oyuna özel hazır paket varsa (ör. Valheim) o kullanılmalı."
+        },
+        "install": {
+          "method": "extract",
+          "dest": "gameRoot",
+          "detail": "Zip içeriği oyun exe'sinin bulunduğu klasöre taşınır; winhttp.dll ve doorstop_config.ini de oyun klasörüne gelir."
+        },
+        "afterInstall": "Oyunu bir kez çalıştır; BepInEx konsolu açılır ve klasörleri oluşturur.",
+        "detect": [
+          "BepInEx",
+          "winhttp.dll",
+          "doorstop_config.ini"
+        ]
+      }
+    ],
+    "paths": {
+      "modsFolder": "BepInEx/plugins",
+      "configFolder": "BepInEx/config"
+    },
+    "modTypes": [
+      {
+        "id": "bepinex-plugin",
+        "name": "BepInEx eklentisi (.dll)",
+        "src": [
+          "bep-pack",
+          "bep-vmm"
+        ],
+        "install": {
+          "method": "extract",
+          "dest": "BepInEx/plugins",
+          "note": "Mod dll'leri BepInEx/plugins içine; bazı modlar kendi klasörüyle (<Sahip-ModAdı>) gelir."
+        },
+        "remove": {
+          "method": "deleteModFiles",
+          "target": "BepInEx/plugins/<mod>",
+          "keep": [
+            "BepInEx/config"
+          ]
+        }
+      }
+    ],
+    "unverified": [
+      "Bu oyunun Mono mu IL2CPP mi olduğu (BepInEx sürümü buna göre seçilir)",
+      "32-bit / 64-bit",
+      "Bu oyun için hazır özel BepInEx paketi var mı",
+      "Bu oyunda BepInEx modlarının çalıştığı (katalogdan geliyor, oyuna özel kaynakla doğrulanmadı)",
+      "Mod başına bağımlılıklar"
+    ]
+  }
+}

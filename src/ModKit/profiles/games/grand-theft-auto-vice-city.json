@@ -1,0 +1,23 @@
+{
+  "name": "Grand Theft Auto: Vice City",
+  "exe": [
+    "gta-vc.exe"
+  ],
+  "files": [],
+  "modFolder": "modloader",
+  "rules": [],
+  "steamAppId": "12110",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

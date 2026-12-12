@@ -1,0 +1,23 @@
+{
+  "name": "Mirror's Edge",
+  "exe": [
+    "MirrorsEdge.exe"
+  ],
+  "files": [],
+  "modFolder": "TdGame",
+  "rules": [],
+  "steamAppId": "17410",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

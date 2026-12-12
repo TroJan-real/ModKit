@@ -1,0 +1,30 @@
+{
+  "name": "Neon White",
+  "exe": [
+    "Neon White.exe"
+  ],
+  "files": [],
+  "modFolder": "Mods",
+  "rules": [
+    {
+      "ext": [
+        ".dll"
+      ],
+      "target": "Mods"
+    }
+  ],
+  "steamAppId": "1533420",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

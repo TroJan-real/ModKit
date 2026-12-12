@@ -1,0 +1,23 @@
+{
+  "name": "Dark Souls: Prepare To Die Edition",
+  "exe": [
+    "DATA.exe"
+  ],
+  "files": [],
+  "modFolder": "dsfix",
+  "rules": [],
+  "steamAppId": "211420",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

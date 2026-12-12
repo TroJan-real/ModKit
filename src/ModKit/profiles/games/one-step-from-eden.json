@@ -1,0 +1,23 @@
+{
+  "name": "One Step From Eden",
+  "exe": [
+    "OSFE.exe"
+  ],
+  "files": [],
+  "modFolder": "OSFE_Data/StreamingAssets/Mods",
+  "rules": [],
+  "steamAppId": "960690",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

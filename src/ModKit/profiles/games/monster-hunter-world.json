@@ -1,0 +1,23 @@
+{
+  "name": "Monster Hunter: World",
+  "exe": [
+    "MonsterHunterWorld.exe"
+  ],
+  "files": [],
+  "modFolder": "nativePC",
+  "rules": [],
+  "steamAppId": "582010",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

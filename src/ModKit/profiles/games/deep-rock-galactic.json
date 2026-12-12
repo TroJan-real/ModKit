@@ -1,0 +1,33 @@
+{
+  "name": "Deep Rock Galactic",
+  "exe": [
+    "FSD-Win64-Shipping.exe",
+    "FSD.exe"
+  ],
+  "files": [],
+  "modFolder": "FSD/Mods",
+  "rules": [
+    {
+      "ext": [
+        ".pak",
+        ".utoc",
+        ".ucas"
+      ],
+      "target": "Content/Paks/~mods"
+    }
+  ],
+  "steamAppId": "548430",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

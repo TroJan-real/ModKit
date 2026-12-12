@@ -1,0 +1,23 @@
+{
+  "name": "Far Cry 5",
+  "exe": [
+    "FarCry5.exe"
+  ],
+  "files": [],
+  "modFolder": "data_final/pc",
+  "rules": [],
+  "steamAppId": "552520",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

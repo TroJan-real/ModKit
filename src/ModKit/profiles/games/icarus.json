@@ -1,0 +1,32 @@
+{
+  "name": "Icarus",
+  "exe": [
+    "Icarus-Win64-Shipping.exe"
+  ],
+  "files": [],
+  "modFolder": "Icarus/Content/Paks/mods",
+  "rules": [
+    {
+      "ext": [
+        ".pak",
+        ".utoc",
+        ".ucas"
+      ],
+      "target": "Content/Paks/~mods"
+    }
+  ],
+  "steamAppId": "1149460",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

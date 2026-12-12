@@ -1,0 +1,33 @@
+{
+  "name": "Satisfactory",
+  "exe": [
+    "FactoryGame-Win64-Shipping.exe",
+    "FactoryGameSteam-Win64-Shipping.exe"
+  ],
+  "files": [],
+  "modFolder": "FactoryGame/Mods",
+  "rules": [
+    {
+      "ext": [
+        ".pak",
+        ".utoc",
+        ".ucas"
+      ],
+      "target": "Content/Paks/~mods"
+    }
+  ],
+  "steamAppId": "526870",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "TheHunter: Call of the Wild",
+  "exe": [
+    "theHunterCotW_F.exe"
+  ],
+  "files": [],
+  "modFolder": "dropzone",
+  "rules": [],
+  "steamAppId": "518790",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Hollow Knight",
+  "exe": [
+    "hollow_knight.exe"
+  ],
+  "files": [],
+  "modFolder": "hollow_knight_Data/Managed/Mods",
+  "rules": [],
+  "steamAppId": "367520",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

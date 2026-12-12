@@ -1,0 +1,23 @@
+{
+  "name": "Halo: The Master Chief Collection",
+  "exe": [
+    "MCC-Win64-Shipping.exe"
+  ],
+  "files": [],
+  "modFolder": "halo",
+  "rules": [],
+  "steamAppId": "976730",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "S.T.A.L.K.E.R.: Clear Sky",
+  "exe": [
+    "xrEngine.exe"
+  ],
+  "files": [],
+  "modFolder": "gamedata",
+  "rules": [],
+  "steamAppId": "20510",
+  "modding": {
+    "schema": 2,
+    "verifiedLevel": "catalog",
+    "verifiedOn": "2026-12-06",
+    "sources": {},
+    "loaders": [],
+    "modTypes": [],
+    "unverified": [
+      "Bu oyun için kaynaklı araştırma henüz yapılmadı.",
+      "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
+      "Gerekli mod altyapısı (loader) bilinmiyor."
+    ]
+  }
+}
