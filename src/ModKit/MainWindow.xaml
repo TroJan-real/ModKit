@@ -935,6 +935,33 @@
                             <ProgressBar x:Name="GameScanBar" Style="{StaticResource ModKitProgressBar}" Minimum="0" Maximum="100" Value="0" />
                         </StackPanel>
                     </Border>
+                    <!-- Eksik mod gereksinimleri -->
+                    <Border x:Name="DepsPanel" Visibility="Collapsed" Background="#2C2518" BorderBrush="#D29922" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtDepsTitle" Text="Eksik gereksinimler" FontWeight="SemiBold" FontSize="13" Foreground="#F0C674" />
+                            <TextBlock Text="Bu modlar başka modlara ihtiyaç duyuyor ama onlar kurulu ya da açık değil. Eksikleri kurmazsan mod çalışmayabilir veya oyun çökebilir."
+                                       Foreground="{DynamicResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,8" />
+                            <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="DepsList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,0,0,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12">
+                                                    <Run Text="{Binding Mod, Mode=OneWay}" Foreground="{DynamicResource TextMutedBrush}" /><Run Text="  →  " Foreground="{DynamicResource TextMutedBrush}" /><Run Text="{Binding Label, Mode=OneWay}" FontWeight="SemiBold" />
+                                                </TextBlock>
+                                                <Button Grid.Column="1" Content="Sayfasını aç" Style="{StaticResource SecondaryButton}" Padding="8,3" FontSize="11" Margin="8,0,0,0"
+                                                        Visibility="{Binding UrlVisibility}" Click="OpenDependencyUrl_Click" CommandParameter="{Binding Url}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
                     <Border x:Name="WorkshopPanel" Background="{DynamicResource Surface171F1BBrush}" BorderBrush="#2E7D32" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12" Visibility="Collapsed">
                         <StackPanel>
                             <TextBlock x:Name="TxtWorkshopTitle" Text="Steam Atölyesi Modları" FontWeight="SemiBold" FontSize="13" Foreground="#86EFAC" />

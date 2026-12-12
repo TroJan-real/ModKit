@@ -34,6 +34,7 @@ var global = new List<string>();
 
 // ---------- Genel ModStore testleri (oyundan bagimsiz) ----------
 global.AddRange(CoreTests(work));
+global.AddRange(DependencyTests(work));
 
 // ---------- Veri tutarliligi ----------
 global.AddRange(DataTests(profilesDir, profiles));
@@ -277,6 +278,70 @@ List<string> CoreTests(string work)
         Check(ModStore.Plan(root, prof, zf).NeedsChoice, "FOMOD modda durup soruyor");
     }
     catch (Exception ex) { r.Add($"HATA Genel test çöktü: {ex.GetType().Name} {ex.Message}"); }
+    return r;
+}
+
+// Toplu kurulumda Thunderstore paketleri cakismamali; eksik gereksinimler bulunmali.
+List<string> DependencyTests(string work)
+{
+    var r = new List<string>();
+    void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
+    try
+    {
+        // Thunderstore (BepInEx)
+        var root = Path.Combine(work, "deps-bep");
+        Touch(Path.Combine(root, "BepInEx", "core", "BepInEx.dll"));
+        var prof = new GameProfile { Name = "Bep", ModFolder = "BepInEx/plugins", Rules = [new() { Ext = [".dll"], Target = "BepInEx/plugins" }] };
+        var store = new ModStore(root);
+        string Manifest(string name, params string[] deps) =>
+            JsonSerializer.Serialize(new { name, version_number = "1.0.0", dependencies = deps });
+        var za = Path.Combine(work, "ts-a.zip"); MakeZip(za, [("manifest.json", Manifest("ModA", "BepInEx-BepInExPack-5.4.2100", "Someone-LibB-1.0.0")), ("ModA.dll", "a")]);
+        var zb = Path.Combine(work, "ts-b.zip"); MakeZip(zb, [("manifest.json", Manifest("LibB", "BepInEx-BepInExPack-5.4.2100")), ("LibB.dll", "b")]);
+        var pa = ModStore.Plan(root, prof, za);
+        Check(pa.Files.Any(f => f.Dest == "BepInEx/plugins/ModA/manifest.json"), "Thunderstore paketi kendi klasörüne kuruluyor");
+        store.Add(za, "ModA", pa); store.Deploy(true);
+        var miss = ModDependencies.FindMissing(store, null);
+        Check(miss.Count == 1 && miss[0].Name == "LibB" && miss[0].Url == "https://thunderstore.io/package/Someone/LibB/", "Eksik gereksinim bulunuyor (BepInExPack kurulu sayılıyor)");
+        store.Add(zb, "LibB", ModStore.Plan(root, prof, zb)); store.Deploy(true);
+        Check(store.Conflicts().Count == 0, "İki Thunderstore modu manifest.json yüzünden çakışmıyor");
+        Check(ModDependencies.FindMissing(store, null).Count == 0, "Gereksinim kurulunca uyarı kalkıyor");
+        store.SetEnabled("LibB", false, true);
+        var off = ModDependencies.FindMissing(store, null);
+        Check(off.Count == 1 && off[0].Disabled, "Gereksinim kapalıysa 'kurulu ama kapalı' deniyor");
+
+        // RimWorld About.xml
+        var rw = Path.Combine(work, "deps-rw");
+        File.WriteAllText(Touch(Path.Combine(rw, "Data", "Core", "About", "About.xml")), "<ModMetaData><packageId>Ludeon.RimWorld</packageId></ModMetaData>");
+        var rwProf = new GameProfile { Name = "RW", ModFolder = "Mods" };
+        var rwStore = new ModStore(rw);
+        var zr = Path.Combine(work, "rw.zip");
+        MakeZip(zr, [("MyMod/About/About.xml", "<ModMetaData><packageId>me.mymod</packageId><modDependencies><li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li><li><packageId>Ludeon.RimWorld.Royalty</packageId><displayName>Royalty</displayName></li></modDependencies></ModMetaData>"),
+                     ("MyMod/Assemblies/MyMod.dll", "x")]);
+        rwStore.Add(zr, "MyMod", ModStore.Plan(rw, rwProf, zr)); rwStore.Deploy(true);
+        var rwMiss = ModDependencies.FindMissing(rwStore, null);
+        Check(rwMiss.Count == 1 && rwMiss[0].Name == "Harmony", "RimWorld: eksik Harmony bulunuyor, oyun DLC'si eksik sayılmıyor");
+
+        // Bethesda plugin masters (Skyrim SE basligi: TES4 + 24 bayt, HEDR, MAST)
+        var esp = Path.Combine(work, "test.esp");
+        using (var bw = new BinaryWriter(File.Create(esp)))
+        {
+            void Sub(string type, byte[] data) { bw.Write(Encoding.ASCII.GetBytes(type)); bw.Write((ushort)data.Length); bw.Write(data); }
+            var body = new MemoryStream();
+            using (var b2 = new BinaryWriter(body, Encoding.ASCII, leaveOpen: true))
+            {
+                void S(string t, byte[] d) { b2.Write(Encoding.ASCII.GetBytes(t)); b2.Write((ushort)d.Length); b2.Write(d); }
+                S("HEDR", new byte[12]);
+                S("MAST", Encoding.ASCII.GetBytes("Skyrim.esm\0"));
+                S("DATA", new byte[8]);
+                S("MAST", Encoding.ASCII.GetBytes("SkyUI_SE.esp\0"));
+                S("DATA", new byte[8]);
+            }
+            bw.Write(Encoding.ASCII.GetBytes("TES4")); bw.Write((uint)body.Length); bw.Write(new byte[16]); bw.Write(body.ToArray());
+        }
+        var masters = ModDependencies.Masters(esp);
+        Check(masters.SequenceEqual(["Skyrim.esm", "SkyUI_SE.esp"]), "Bethesda plugin master listesi okunuyor");
+    }
+    catch (Exception ex) { r.Add("HATA gereksinim testi çöktü: " + ex.Message); }
     return r;
 }
 

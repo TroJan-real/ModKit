@@ -863,6 +863,7 @@ public partial class MainWindow : Window
         var conflicts = store.Conflicts();
         var state = store.GetState();
 
+        RefreshDependenciesAsync();
         var (activeProfile, profiles) = store.GetProfiles();
         ProfileList.ItemsSource = profiles.Select(p => new ProfileRow(p.Name, p.Enabled, p.Name == activeProfile)).ToList();
 
@@ -953,8 +954,7 @@ public partial class MainWindow : Window
             Multiselect = true
         };
         if (dlg.ShowDialog(this) != true) return;
-        foreach (var file in dlg.FileNames)
-            InstallZipWithPlan(file);
+        InstallMods(dlg.FileNames);
     }
 
     private void File_DragOver(object sender, DragEventArgs e)
@@ -966,72 +966,131 @@ public partial class MainWindow : Window
     private void ModZip_Drop(object sender, DragEventArgs e)
     {
         if (_activeGame == null || !e.Data.GetDataPresent(DataFormats.FileDrop)) return;
-        if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return;
-        foreach (var f in files)
-        {
-            if (ArchiveConverter.IsSupported(f))
-                InstallZipWithPlan(f);
-            else
-                MessageBox.Show(this, $"Desteklenmeyen dosya türü (zip, 7z, rar, tar, gz): {Path.GetFileName(f)}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
+        if (e.Data.GetData(DataFormats.FileDrop) is string[] files) InstallMods(files);
     }
 
-    private void InstallZipWithPlan(string originalPath)
+    private bool _installing;
+
+    /// <summary>
+    /// Bir ya da birden fazla mod arsivini sirayla kurar. Tek dosyada plan penceresi her zaman acilir;
+    /// topluda yalnizca emin olunamayan (secim gereken / dusuk guvenli) arsivlerde acilir.
+    /// Bir arsiv hata verirse digerleri kurulmaya devam eder; dagitim en sonda bir kez yapilir.
+    /// </summary>
+    private async void InstallMods(IReadOnlyList<string> paths)
     {
-        if (_activeGame == null) return;
-        string? tempZip = null;
+        var game = _activeGame;
+        if (game == null || paths.Count == 0) return;
+        if (_installing) { Log("Bir kurulum zaten sürüyor, bitmesini bekle."); return; }
+        _installing = true;
+        ViewGameMods.IsEnabled = false; // kurulum surerken mod listesine dokunulup durum bozulmasin
+
+        var store = new ModStore(game.GameRoot);
+        bool bulk = paths.Count > 1, deploy = _settings.AutoDeploy;
+        var installed = new List<string>();
+        var failed = new List<string>();
+        int skipped = 0;
         try
         {
-            // .7z/.rar/.tar gibi arsivler once gecici zip'e cevrilir, sonrasi ayni akis.
-            var zipPath = originalPath;
-            if (!originalPath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+            for (int i = 0; i < paths.Count; i++)
             {
-                var prev = Mouse.OverrideCursor;
-                Mouse.OverrideCursor = Cursors.Wait;
+                var file = paths[i];
+                ShowGameScan((double)i / paths.Count, $"Kuruluyor ({i + 1}/{paths.Count}): {Path.GetFileName(file)}");
+                string? tempZip = null;
                 try
                 {
-                    Log($"Arşiv açılıyor: {Path.GetFileName(originalPath)}");
-                    tempZip = ArchiveConverter.ConvertToZip(originalPath);
-                    zipPath = tempZip;
+                    if (!ArchiveConverter.IsSupported(file)) throw new InvalidOperationException("desteklenmeyen dosya türü (zip, 7z, rar, tar, gz)");
+                    var zipPath = file;
+                    if (!file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                        zipPath = tempZip = await Task.Run(() => ArchiveConverter.ConvertToZip(file));
+
+                    var plan = await Task.Run(() => ModStore.Plan(game.GameRoot, game.Profile, zipPath));
+                    if (plan.Unsafe.Count > 0) throw new InvalidOperationException($"güvensiz zip yolu engellendi: {plan.Unsafe[0]}");
+
+                    var name = UniqueModName(store, Path.GetFileNameWithoutExtension(file));
+                    if (!bulk || plan.NeedsChoice || plan.Confidence < 0.7 || plan.Files.Count == 0)
+                    {
+                        var dialog = new InstallPlanWindow(file, plan, deploy) { Owner = this };
+                        if (bulk) dialog.Title += $"  ({i + 1}/{paths.Count})";
+                        if (dialog.ShowDialog() != true) { skipped++; continue; }
+                        name = dialog.ModName;
+                        if (!bulk) deploy = dialog.DeployAfter;
+                    }
+
+                    await Task.Run(() => store.Add(zipPath, name, plan));
+                    installed.Add(name);
+                    Log($"Mod eklendi: {name} ({plan.Files.Count} dosya)");
                 }
-                finally { Mouse.OverrideCursor = prev; }
+                catch (Exception ex)
+                {
+                    failed.Add($"{Path.GetFileName(file)}: {ex.Message}");
+                    Log($"Kurulamadı: {Path.GetFileName(file)} ({ex.Message})");
+                }
+                finally
+                {
+                    if (tempZip != null) try { File.Delete(tempZip); } catch (IOException) { }
+                }
             }
 
-            var plan = ModStore.Plan(_activeGame.GameRoot, _activeGame.Profile, zipPath);
-            if (plan.Unsafe.Count > 0)
+            if (installed.Count > 0 && deploy)
             {
-                MessageBox.Show(this, $"Güvensiz zip yolu engellendi: {plan.Unsafe[0]}", "ModKit Güvenlik", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            var dialog = new InstallPlanWindow(originalPath, plan, _settings.AutoDeploy) { Owner = this };
-            if (dialog.ShowDialog() != true) return;
-
-            var store = new ModStore(_activeGame.GameRoot);
-            store.Add(zipPath, dialog.ModName, plan);
-            Log($"Mod eklendi: {dialog.ModName} ({plan.Files.Count} dosya)");
-
-            if (dialog.DeployAfter)
-            {
-                var res = store.Deploy(_settings.ForceCopy);
+                ShowGameScan(0.98, "Oyun klasörüne dağıtılıyor…");
+                var res = await Task.Run(() => store.Deploy(_settings.ForceCopy));
                 Log($"Dağıtım: {res.Linked} hardlink, {res.Copied} kopya, {res.Removed} kaldırıldı");
             }
-
-            RefreshActiveGameWorkspace();
-            RefreshAddedGamesUi();
-            ScanExternalModsAsync();
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Kurulum hatası: {ex.Message}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
+            failed.Add($"Dağıtım: {ex.Message}");
         }
         finally
         {
-            if (tempZip != null)
-            {
-                try { File.Delete(tempZip); } catch (IOException) { }
-            }
+            _installing = false;
+            ViewGameMods.IsEnabled = true;
         }
+
+        var summary = $"{installed.Count} mod kuruldu" + (skipped > 0 ? $", {skipped} atlandı" : "") + (failed.Count > 0 ? $", {failed.Count} hata" : "");
+        Log(summary);
+        if (failed.Count > 0)
+            MessageBox.Show(this, $"{summary}.\n\nKurulamayanlar:\n• " + string.Join("\n• ", failed), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+        if (IsStillActive(game))
+        {
+            RefreshActiveGameWorkspace();
+            ScanExternalModsAsync();
+        }
+        RefreshAddedGamesUi();
+    }
+
+    /// <summary>Ayni adda mod varsa "Ad (2)", "Ad (3)" ... dener.</summary>
+    private static string UniqueModName(ModStore store, string baseName)
+    {
+        var names = new HashSet<string>(store.List().Select(m => m.Name), StringComparer.OrdinalIgnoreCase);
+        var name = baseName;
+        for (int n = 2; names.Contains(name); n++) name = $"{baseName} ({n})";
+        return name;
+    }
+
+    // ---------- Eksik gereksinimler ----------
+    private int _depsId;
+
+    private void RefreshDependenciesAsync()
+    {
+        var game = _activeGame;
+        if (game == null) return;
+        int id = ++_depsId;
+        Task.Run(() => ModDependencies.FindMissing(new ModStore(game.GameRoot), game.Profile.SteamAppId)).ContinueWith(t =>
+        {
+            if (id != _depsId || !IsStillActive(game)) return;
+            var missing = t.IsCompletedSuccessfully ? t.Result : [];
+            DepsList.ItemsSource = missing;
+            DepsPanel.Visibility = missing.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            TxtDepsTitle.Text = $"Eksik gereksinimler ({missing.Count})";
+        }, TaskScheduler.FromCurrentSynchronizationContext());
+    }
+
+    private void OpenDependencyUrl_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { CommandParameter: string url }) OpenPath(url);
     }
 
     private void ToggleMod_Click(object sender, RoutedEventArgs e)

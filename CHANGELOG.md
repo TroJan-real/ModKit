@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.4 - toplu mod kurma, eksik gereksinimler
+- **Toplu kurulum:** "+ Mod Kur" ile ya da sürükle-bırak ile birden fazla arşiv seçilebilir. Modlar sırayla kurulur, ilerleme gösterilir; plan penceresi yalnızca emin olunamayan arşivlerde açılır. Bir arşiv hata verse de diğerleri kurulur, sonda kurulamayanlar listelenir. Dağıtım en sonda bir kez yapılır; aynı adda mod "Ad (2)" olarak kurulur.
+- **Eksik gereksinimler:** Açık modların ihtiyaç duyduğu ama kurulu/açık olmayan modlar mod listesinin üstünde gösterilir, indirme sayfası tek tıkla açılır. Kaynaklar: Thunderstore `manifest.json`, RimWorld `About.xml`, Bethesda `.esp/.esm` master listesi.
+- **Düzeltme:** Thunderstore paketleri artık kendi klasörüne kurulur (`BepInEx/plugins/<ModAdı>/`). Önceden her paketin `manifest.json` dosyası aynı yere yazılıp sahte çakışma çıkarıyordu (önceden kurulmuş paketler için modu yeniden kurmak gerekir).
+
 ## v0.7.3 - mod profilleri
 - **Her oyun için mod profilleri:** Oyun sayfasında sol menüdeki PROFİL bölümünden yeni profil oluşturulur; her profil kendi açık mod seçimini tutar. Profil değişince oyun klasörü hemen o profilin modlarına göre yeniden dağıtılır, diğer profillerin modları oyunda kalmaz.
 - Yeni profil boş başlar (tüm modlar kapalı). Bir profildeyken kurulan mod sadece o profilde açık olur. Kaldırılan mod tüm profillerden çıkar; profil silmek modları silmez.

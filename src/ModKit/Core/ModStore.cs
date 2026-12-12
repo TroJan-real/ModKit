@@ -23,6 +23,7 @@ public sealed class ModStore
     string StatePath => Path.Combine(StateDir, "state.json");
     string StagingDir(string mod) => Path.Combine(StateDir, "staging", mod);
     string Staged(string mod, string dest) => Path.Combine(StagingDir(mod), dest);
+    public string StagedPath(string mod, string dest) => Staged(mod, dest);
     string OriginalPath(string rel) => Path.Combine(StateDir, "originals", rel);
     string Abs(string rel) => Path.Combine(root, rel);
 
@@ -78,8 +79,39 @@ public sealed class ModStore
     public static InstallPlan Plan(string root, GameProfile profile, string zipPath)
     {
         using var zip = ZipFile.OpenRead(zipPath);
-        return LayoutAnalyzer.Analyze(root, profile,
+        var plan = LayoutAnalyzer.Analyze(root, profile,
             zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name)).Select(e => e.FullName));
+        NestThunderstorePackage(zip, plan);
+        return plan;
+    }
+
+    /// <summary>
+    /// Thunderstore paketlerinin manifest.json, icon.png ve dll'leri hepsi BepInEx/plugins kokune duserse
+    /// her yeni mod oncekinin manifest'ini ezer (sahte cakisma). r2modman gibi her paketi kendi klasorune koyariz;
+    /// BepInEx alt klasorlerdeki eklentileri de yukler.
+    /// </summary>
+    static void NestThunderstorePackage(ZipArchive zip, InstallPlan plan)
+    {
+        var entry = zip.Entries.FirstOrDefault(e => e.FullName.Equals("manifest.json", Cmp));
+        if (entry == null) return;
+        string? name;
+        try
+        {
+            using var s = entry.Open();
+            using var doc = JsonDocument.Parse(s);
+            if (!doc.RootElement.TryGetProperty("version_number", out _)) return;
+            name = doc.RootElement.TryGetProperty("name", out var n) ? n.GetString() : null;
+        }
+        catch (JsonException) { return; }
+        if (string.IsNullOrWhiteSpace(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || name.StartsWith('.')) return;
+
+        const string plugins = "BepInEx/plugins/";
+        for (int i = 0; i < plan.Files.Count; i++)
+        {
+            var dest = plan.Files[i].Dest.Replace('\\', '/');
+            if (dest.StartsWith(plugins, Cmp) && dest.IndexOf('/', plugins.Length) < 0)
+                plan.Files[i] = plan.Files[i] with { Dest = plugins + name + "/" + dest[plugins.Length..] };
+        }
     }
 
     public void Add(string zipPath, string name, InstallPlan plan)
