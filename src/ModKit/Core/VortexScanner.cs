@@ -95,13 +95,13 @@ public static class VortexScanner
             visited++;
 
             IEnumerable<string> found;
-            try { found = Directory.EnumerateFiles(dir, "vortex.deployment*.json"); }
+            try { found = Directory.EnumerateFiles(dir, "vortex.deployment*.json").ToList(); }
             catch { continue; }
             foreach (var f in found) yield return f;
 
             if (depth >= 3) continue;
             IEnumerable<string> subs;
-            try { subs = Directory.EnumerateDirectories(dir); }
+            try { subs = Directory.EnumerateDirectories(dir).ToList(); }
             catch { continue; }
             foreach (var s in subs)
             {

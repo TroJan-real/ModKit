@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.7.5 - donma ve hata düzeltmeleri
+- **Donma giderildi:** Mod aç/kapa, sıralama, kaldırma, dağıtım, Geri Al, harici mod aktarma/silme ve profil değiştirme artık arka planda çalışır. Önceden dosya kopyalama bitene kadar pencere donuyordu (özellikle büyük modlarda ve "Sadece Kopya" açıkken). İşlem 250 ms'den uzun sürerse ilerleme paneli görünür; işlem sürerken mod listesi kilitlenir ve pencere kapatılamaz (oyun klasörü yarım kalmasın).
+- **Altyapı indirirken takılma giderildi:** İndirme döngüsü artık arayüz iş parçacığına dönmüyor; ilerleme yalnızca yüzde değişince bildiriliyor.
+- **Veri kaybı düzeltmeleri:** Dağıtım ya da Geri Al yarıda hata verirse (ör. oyun açık, dosya kilitli) o ana kadar yapılanlar kaydedilir; önceden yedeklenen orijinal oyun dosyaları kayıtsız kalıp geri yüklenemiyordu. Harici mod aktarımı yarıda kalırsa taşınan dosyalar artık kaybolmuyor.
+- Kilitli dosya hatalarında "oyun açıksa kapatıp tekrar dene" ipucu gösterilir.
+- `state.json` okunurken/yazılırken çakışma olursa kısa süre tekrar denenir (arka plan taraması ile aynı anda yazma).
+- Erişim izni olmayan bir klasör (ör. `XboxGames`, `WindowsApps`) artık disk taramasını, oyun tanımayı ya da mod taramasını yarıda kesmiyor; o klasör atlanıyor.
+- Oyun taraması ya da Steam Atölyesi taraması hata verirse panel "taranıyor"da takılı kalmıyor.
+- Mod satırındaki Etkin/Devre Dışı düğmesi kilitliyken beyaza dönmüyor.
+
 ## v0.7.4 - toplu mod kurma, eksik gereksinimler
 - **Toplu kurulum:** "+ Mod Kur" ile ya da sürükle-bırak ile birden fazla arşiv seçilebilir. Modlar sırayla kurulur, ilerleme gösterilir; plan penceresi yalnızca emin olunamayan arşivlerde açılır. Bir arşiv hata verse de diğerleri kurulur, sonda kurulamayanlar listelenir. Dağıtım en sonda bir kez yapılır; aynı adda mod "Ad (2)" olarak kurulur.
 - **Eksik gereksinimler:** Açık modların ihtiyaç duyduğu ama kurulu/açık olmayan modlar mod listesinin üstünde gösterilir, indirme sayfası tek tıkla açılır. Kaynaklar: Thunderstore `manifest.json`, RimWorld `About.xml`, Bethesda `.esp/.esm` master listesi.

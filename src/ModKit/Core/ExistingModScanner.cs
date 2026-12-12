@@ -112,7 +112,7 @@ public static class ExistingModScanner
                                     relDir.Equals("Data Files", StringComparison.OrdinalIgnoreCase);
 
             List<string> subDirs;
-            try { subDirs = Directory.EnumerateDirectories(absDir).ToList(); }
+            try { subDirs = Directory.EnumerateDirectories(absDir).ToList().ToList(); }
             catch { continue; }
 
             for (int si = 0; si < subDirs.Count; si++)
@@ -150,7 +150,7 @@ public static class ExistingModScanner
 
             // 2) Loose mod files directly inside the mod folder
             IEnumerable<string> topFiles;
-            try { topFiles = Directory.EnumerateFiles(absDir); }
+            try { topFiles = Directory.EnumerateFiles(absDir).ToList(); }
             catch { continue; }
 
             foreach (var file in topFiles)
@@ -193,12 +193,12 @@ public static class ExistingModScanner
         {
             var dir = stack.Pop();
             IEnumerable<string> files;
-            try { files = Directory.EnumerateFiles(dir); }
+            try { files = Directory.EnumerateFiles(dir).ToList(); }
             catch { continue; }
             foreach (var f in files) yield return f;
 
             IEnumerable<string> subs;
-            try { subs = Directory.EnumerateDirectories(dir); }
+            try { subs = Directory.EnumerateDirectories(dir).ToList(); }
             catch { continue; }
             foreach (var s in subs) stack.Push(s);
         }

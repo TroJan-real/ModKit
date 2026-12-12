@@ -277,7 +277,7 @@ public static class LayoutAnalyzer
             {
                 var (dir, depth) = stack.Pop();
                 IEnumerable<string> subDirs;
-                try { subDirs = Directory.EnumerateDirectories(dir); }
+                try { subDirs = Directory.EnumerateDirectories(dir).ToList(); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { continue; }
 
                 foreach (var d in subDirs)

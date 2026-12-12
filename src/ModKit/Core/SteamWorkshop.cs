@@ -85,7 +85,7 @@ public static class SteamWorkshop
         if (dir == null) return result;
 
         IEnumerable<string> subs;
-        try { subs = Directory.EnumerateDirectories(dir); }
+        try { subs = Directory.EnumerateDirectories(dir).ToList(); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return result; }
 
         foreach (var sub in subs)

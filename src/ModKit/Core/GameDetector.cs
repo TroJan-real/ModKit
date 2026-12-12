@@ -204,7 +204,7 @@ public static class GameDetector
         {
             var (dir, depth) = stack.Pop();
             IEnumerable<string> files;
-            try { files = Directory.EnumerateFiles(dir, "*.exe"); }
+            try { files = Directory.EnumerateFiles(dir, "*.exe").ToList(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { continue; }
 
             foreach (var f in files)
@@ -213,7 +213,7 @@ public static class GameDetector
             if (depth < maxDepth)
             {
                 IEnumerable<string> subDirs;
-                try { subDirs = Directory.EnumerateDirectories(dir); }
+                try { subDirs = Directory.EnumerateDirectories(dir).ToList(); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { continue; }
 
                 foreach (var sub in subDirs)
@@ -265,7 +265,7 @@ public static class GameDetector
             steamDirIndex++;
             if (!Directory.Exists(steamApps)) continue;
             IEnumerable<string> acfFiles;
-            try { acfFiles = Directory.EnumerateFiles(steamApps, "appmanifest_*.acf"); }
+            try { acfFiles = Directory.EnumerateFiles(steamApps, "appmanifest_*.acf").ToList(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { continue; }
 
             foreach (var acf in acfFiles)

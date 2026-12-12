@@ -5,7 +5,7 @@
 **Basit, ücretsiz ve yerel çalışan oyun mod yöneticisi.**
 Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla geri alır.
 
-[![Sürüm](https://img.shields.io/badge/sürüm-0.7.4-orange)](CHANGELOG.md)
+[![Sürüm](https://img.shields.io/badge/sürüm-0.7.5-orange)](CHANGELOG.md)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/8.0)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](#kurulum)
 [![Oyun](https://img.shields.io/badge/desteklenen%20oyun-633-brightgreen)](src/ModKit/profiles/games/INDEX.md)
@@ -51,7 +51,7 @@ Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla ge
 ## Kurulum
 
 ### Hazır kurulum (kullanıcılar için)
-`ModKit-Setup-0.7.4.exe` dosyasını ([Releases](https://github.com/TroJan-real/ModKit/releases) sayfasından ya da aşağıdaki `build-installer.bat` ile) çalıştır.
+`ModKit-Setup-0.7.5.exe` dosyasını ([Releases](https://github.com/TroJan-real/ModKit/releases) sayfasından ya da aşağıdaki `build-installer.bat` ile) çalıştır.
 - Yönetici izni istemez.
 - .NET kurulu olması **gerekmez**.
 - Masaüstü ve Başlat menüsü kısayolu ekler, Windows'tan kaldırılabilir.
@@ -67,7 +67,7 @@ Tek dosyalık `publish\modkit.exe` oluşur. Kurulum sihirbazı da istersen [Inno
 ```bat
 build-installer.bat
 ```
-Çıktı: `dist\ModKit-Setup-0.7.4.exe`
+Çıktı: `dist\ModKit-Setup-0.7.5.exe`
 
 ## Kullanım
 

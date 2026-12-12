@@ -35,6 +35,7 @@ var global = new List<string>();
 // ---------- Genel ModStore testleri (oyundan bagimsiz) ----------
 global.AddRange(CoreTests(work));
 global.AddRange(DependencyTests(work));
+global.AddRange(RobustnessTests(work));
 
 // ---------- Veri tutarliligi ----------
 global.AddRange(DataTests(profilesDir, profiles));
@@ -278,6 +279,55 @@ List<string> CoreTests(string work)
         Check(ModStore.Plan(root, prof, zf).NeedsChoice, "FOMOD modda durup soruyor");
     }
     catch (Exception ex) { r.Add($"HATA Genel test çöktü: {ex.GetType().Name} {ex.Message}"); }
+    return r;
+}
+
+// Oyun acikken (dosya kilitli) dagitim yarida kalirsa durum kaydedilmeli ve Geri Al her seyi temizlemeli.
+List<string> RobustnessTests(string work)
+{
+    var r = new List<string>();
+    void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
+    try
+    {
+        var root = Path.Combine(work, "robust");
+        var prof = new GameProfile { Name = "R", ModFolder = "Data", Rules = [new() { Ext = [".esp"], Target = "Data" }] };
+        var orig = Path.Combine(root, "Data", "orig.esp");
+        File.WriteAllText(Touch(orig), "ORIG");
+        var before = Snapshot(root);
+        var store = new ModStore(root);
+        var z = Path.Combine(work, "robust.zip"); MakeZip(z, [("a_new.esp", "N"), ("orig.esp", "M"), ("z_new.esp", "Z")]);
+        store.Add(z, "M", ModStore.Plan(root, prof, z));
+
+        bool threw = false;
+        using (new FileStream(orig, FileMode.Open, FileAccess.Read, FileShare.None)) // oyun dosyayi tutuyor
+        {
+            try { store.Deploy(true); } catch (IOException) { threw = true; }
+        }
+        var deployed = store.GetState().Deployed;
+        Check(threw && deployed.Count > 0 && deployed.Keys.All(k => File.Exists(Path.Combine(root, k))),
+            "Yarıda kalan dağıtım kaydediliyor (kilitli dosya)");
+        store.Purge();
+        Check(File.ReadAllText(orig) == "ORIG" && Diff(before, Snapshot(root)) == null, "Yarıda kalan dağıtımdan sonra Geri Al klasörü ilk haline döndürüyor");
+        store.Deploy(true);
+        Check(File.ReadAllText(orig) == "M", "Kilit kalkınca dağıtım tamamlanıyor");
+        store.Purge();
+
+        // Harici mod aktarilirken bir dosya kilitliyse tasinanlar kaybolmamali
+        var ext1 = Path.Combine(root, "Data", "ext_a.esp"); var ext2 = Path.Combine(root, "Data", "ext_b.esp");
+        File.WriteAllText(ext1, "A"); File.WriteAllText(ext2, "B");
+        bool importThrew = false;
+        using (new FileStream(ext2, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            try { store.ImportExternalMod("Ext", ["Data/ext_a.esp", "Data/ext_b.esp"], true); } catch (IOException) { importThrew = true; }
+        }
+        var ext = store.List().FirstOrDefault(m => m.Name == "Ext");
+        Check(importThrew && ext != null && ext.Files.SequenceEqual(["Data/ext_a.esp"]) && File.Exists(store.StagedPath("Ext", "Data/ext_a.esp")) && File.Exists(ext2),
+            "Aktarma yarıda kalınca taşınan dosya kaybolmuyor, kayda geçiyor");
+        store.Deploy(true);
+        Check(File.ReadAllText(ext1) == "A", "Kısmen aktarılan mod dağıtılabiliyor");
+        store.Remove("Ext"); File.Delete(ext2);
+    }
+    catch (Exception ex) { r.Add("HATA sağlamlık testi çöktü: " + ex.Message); }
     return r;
 }
 

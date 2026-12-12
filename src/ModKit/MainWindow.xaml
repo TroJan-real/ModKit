@@ -1099,9 +1099,9 @@
                                                         <ColumnDefinition Width="110" />
                                                     </Grid.ColumnDefinitions>
 
-                                                    <Button Grid.Column="0" Content="{Binding StatusLabel}" Background="{Binding StatusBrush}"
+                                                    <Button Grid.Column="0" Content="{Binding StatusLabel}" Background="{Binding StatusBrush}" Style="{StaticResource StatusPillButton}"
                                                             Foreground="White" FontSize="11" FontWeight="SemiBold" Padding="10,4"
-                                                            HorizontalAlignment="Left" BorderThickness="0" Cursor="Hand"
+                                                            HorizontalAlignment="Left"
                                                             Click="ToggleMod_Click" CommandParameter="{Binding}" />
 
                                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">

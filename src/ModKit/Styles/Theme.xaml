@@ -550,6 +550,28 @@
         </Setter>
     </Style>
 
+    <!-- Mod satirindaki Etkin / Devre Disi dugmesi: rengi satirdan gelir; kilitliyken beyaza donmesin -->
+    <Style x:Key="StatusPillButton" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.85" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Tema secici karti: icerigi kod olusturur (renk onizlemesi + ad) -->
     <Style x:Key="ThemeSwatch" TargetType="RadioButton">
         <Setter Property="Cursor" Value="Hand" />

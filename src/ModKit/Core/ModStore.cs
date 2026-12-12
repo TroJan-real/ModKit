@@ -50,7 +50,7 @@ public sealed class ModStore
         if (!File.Exists(StatePath)) return new();
         try
         {
-            var st = JsonSerializer.Deserialize<GameState>(File.ReadAllText(StatePath), Json) ?? new();
+            var st = JsonSerializer.Deserialize<GameState>(Retry(() => File.ReadAllText(StatePath)), Json) ?? new();
             st.Deployed = new(st.Deployed, Cmpr);
             return st;
         }
@@ -66,8 +66,21 @@ public sealed class ModStore
     {
         Directory.CreateDirectory(StateDir);
         var tmp = StatePath + ".tmp";
-        File.WriteAllText(tmp, JsonSerializer.Serialize(st, Json));
-        File.Move(tmp, StatePath, overwrite: true);
+        var json = JsonSerializer.Serialize(st, Json);
+        Retry(() => { File.WriteAllText(tmp, json); File.Move(tmp, StatePath, overwrite: true); return 0; });
+    }
+
+    /// <summary>
+    /// Arka plan taramasi state.json'u okurken yazma (ya da tersi) "dosya kullanimda" hatasi verebilir;
+    /// cakisma milisaniyeler surer, birkac kez tekrar denemek yeter.
+    /// </summary>
+    static T Retry<T>(Func<T> io)
+    {
+        for (int i = 0; ; i++)
+        {
+            try { return io(); }
+            catch (IOException) when (i < 8) { System.Threading.Thread.Sleep(25 * (i + 1)); }
+        }
     }
 
     static ModEntry Find(GameState st, string name) =>
@@ -186,21 +199,30 @@ public sealed class ModStore
 
         var stage = StagingDir(uniqueName);
         var moved = new List<string>();
-        foreach (var rel in relList)
+        try
         {
-            var src = Abs(rel);
-            if (!File.Exists(src)) continue;
-            var dst = Path.GetFullPath(Path.Combine(stage, rel));
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-            File.Move(src, dst, overwrite: true);
-            moved.Add(rel);
+            foreach (var rel in relList)
+            {
+                var src = Abs(rel);
+                if (!File.Exists(src)) continue;
+                var dst = Path.GetFullPath(Path.Combine(stage, rel));
+                Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+                File.Move(src, dst, overwrite: true);
+                moved.Add(rel);
+            }
+        }
+        finally
+        {
+            // Yarida bir dosya kilitli olsa bile depoya tasinanlar kayda gecsin; yoksa oyun klasorunden kaybolurlar.
+            if (moved.Count > 0)
+            {
+                st.Mods.Add(new ModEntry { Name = uniqueName, Files = moved });
+                Save(st);
+            }
         }
 
         if (moved.Count == 0)
             throw new InvalidOperationException("Dosyalar oyun klasöründe bulunamadı.");
-
-        st.Mods.Add(new ModEntry { Name = uniqueName, Files = moved });
-        Save(st);
         return Deploy(forceCopy);
     }
 
@@ -319,6 +341,10 @@ public sealed class ModStore
             foreach (var f in m.Files) { winners[f] = m.Name; count[f] = count.GetValueOrDefault(f) + 1; }
         res.Conflicts = count.Where(kv => kv.Value > 1).Select(kv => kv.Key).OrderBy(x => x, Cmpr).ToList();
 
+        // Yarida hata olursa (orn. oyun acik, dosya kilitli) o ana kadar tasinan orijinaller ve
+        // dagitilan dosyalar yine de kaydedilmeli; yoksa Geri Al onlari bulamaz.
+        try
+        {
         foreach (var (dest, info) in st.Deployed.ToList())
         {
             var dst = Abs(dest);
@@ -367,7 +393,8 @@ public sealed class ModStore
 
         PruneCreatedDirs(st);
         DeleteEmptyTree(Path.Combine(StateDir, "originals"));
-        Save(st);
+        }
+        finally { Save(st); }
         return res;
     }
 
@@ -375,18 +402,21 @@ public sealed class ModStore
     {
         var st = Load();
         int n = 0;
-        foreach (var (dest, _) in st.Deployed.ToList())
+        try
         {
-            var dst = Abs(dest);
-            if (File.Exists(dst)) File.Delete(dst);
-            st.Deployed.Remove(dest);
-            RestoreOriginal(st, dest);
-            n++;
+            foreach (var (dest, _) in st.Deployed.ToList())
+            {
+                var dst = Abs(dest);
+                if (File.Exists(dst)) File.Delete(dst);
+                st.Deployed.Remove(dest);
+                RestoreOriginal(st, dest);
+                n++;
+            }
+            foreach (var o in st.Originals.ToList()) RestoreOriginal(st, o);
+            PruneCreatedDirs(st);
+            DeleteEmptyTree(Path.Combine(StateDir, "originals"));
         }
-        foreach (var o in st.Originals.ToList()) RestoreOriginal(st, o);
-        PruneCreatedDirs(st);
-        DeleteEmptyTree(Path.Combine(StateDir, "originals"));
-        Save(st);
+        finally { Save(st); } // yarida kalsa da yapilan geri almalar kaydedilsin
         return n;
     }
 

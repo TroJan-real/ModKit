@@ -383,18 +383,20 @@ public sealed class FrameworkManager
         {
             var archive = Path.Combine(tmp, res.FileName);
             log($"İndiriliyor: {res.FileName} ({res.Version})");
-            using (var resp = await Http.GetAsync(res.Url, HttpCompletionOption.ResponseHeadersRead, ct))
+            // ConfigureAwait(false): indirme dongusu arayuz is parcacigina donmesin (her parca icin donup pencereyi takiyordu)
+            using (var resp = await Http.GetAsync(res.Url, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
             {
                 resp.EnsureSuccessStatusCode();
                 long total = resp.Content.Headers.ContentLength ?? -1;
-                await using var src = await resp.Content.ReadAsStreamAsync(ct);
+                await using var src = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
                 await using var dst = File.Create(archive);
-                var buf = new byte[81920]; long read = 0; int n;
-                while ((n = await src.ReadAsync(buf, ct)) > 0)
+                var buf = new byte[81920]; long read = 0; int n, lastPct = -1;
+                while ((n = await src.ReadAsync(buf, ct).ConfigureAwait(false)) > 0)
                 {
-                    await dst.WriteAsync(buf.AsMemory(0, n), ct);
+                    await dst.WriteAsync(buf.AsMemory(0, n), ct).ConfigureAwait(false);
                     read += n;
-                    if (total > 0) progress.Report(read * 0.8 / total);
+                    int pct = total > 0 ? (int)(read * 100 / total) : -1;
+                    if (pct != lastPct) { lastPct = pct; progress.Report(read * 0.8 / total); } // yuzde degisince bildir
                 }
             }
 
