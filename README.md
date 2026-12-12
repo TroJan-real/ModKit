@@ -5,7 +5,7 @@
 **Basit, ücretsiz ve yerel çalışan oyun mod yöneticisi.**
 Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla geri alır.
 
-[![Sürüm](https://img.shields.io/badge/sürüm-0.7.0-orange)](CHANGELOG.md)
+[![Sürüm](https://img.shields.io/badge/sürüm-0.7.1-orange)](CHANGELOG.md)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/8.0)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](#kurulum)
 [![Oyun](https://img.shields.io/badge/desteklenen%20oyun-633-brightgreen)](src/ModKit/profiles/games/INDEX.md)
@@ -51,7 +51,7 @@ Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla ge
 ## Kurulum
 
 ### Hazır kurulum (kullanıcılar için)
-`ModKit-Setup-0.7.0.exe` dosyasını ([Releases](https://github.com/TroJan-real/ModKit/releases) sayfasından ya da aşağıdaki `build-installer.bat` ile) çalıştır.
+`ModKit-Setup-0.7.1.exe` dosyasını ([Releases](https://github.com/TroJan-real/ModKit/releases) sayfasından ya da aşağıdaki `build-installer.bat` ile) çalıştır.
 - Yönetici izni istemez.
 - .NET kurulu olması **gerekmez**.
 - Masaüstü ve Başlat menüsü kısayolu ekler, Windows'tan kaldırılabilir.
@@ -67,7 +67,7 @@ Tek dosyalık `publish\modkit.exe` oluşur. Kurulum sihirbazı da istersen [Inno
 ```bat
 build-installer.bat
 ```
-Çıktı: `dist\ModKit-Setup-0.7.0.exe`
+Çıktı: `dist\ModKit-Setup-0.7.1.exe`
 
 ## Kullanım
 
@@ -140,6 +140,7 @@ src/ModKit/
 │  └─ frameworks/    # Mod altyapıları ve oyun eşlemeleri
 ├─ Styles/           # Koyu tema
 └─ *.xaml            # Pencereler (ana pencere, açılış, kurulum planı, altyapı, profil editörü)
+tests/ModKit.Tests/     # 636 oyunluk otomatik test
 tools/
 ├─ gen_batch.py         # Katalogdan profil üretir (elle düzeltilmişleri ezmez)
 └─ validate_profiles.py # Her kuralın kaynağı var mı kontrol eder
@@ -150,6 +151,17 @@ Profil denetimi:
 ```bat
 python tools\validate_profiles.py
 ```
+
+### Test
+```bat
+dotnet run --project tests\ModKit.Tests -c Release
+```
+Her oyun profili için sahte bir Steam oyun klasörü kurar ve şunları dener: oyun doğru tanınıyor mu, gereken altyapı öneriliyor mu, örnek mod doğru klasöre kuruluyor mu, Purge ve kaldırma sonrası oyun klasörü birebir ilk haline dönüyor mu. Rapor: `tests\out\report.md`.
+
+- `--net`: altyapıların indirme kaynaklarını da kontrol eder (GitHub saatte 60 istek sınırı koyar; `GITHUB_TOKEN` ortam değişkeni bunu kaldırır).
+- `--only Skyrim`: sadece adında "Skyrim" geçen oyunlar.
+
+Sahte klasörler ModKit'in kendi adımlarını doğrular; oyunun modu gerçekten yükleyip yüklemediğini sadece gerçek oyunda görebilirsin.
 
 ## Yol haritası
 - [x] Staging, dağıtım/purge, öncelik ve çakışma yönetimi

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7.1 - 636 oyunluk otomatik test ve bulunan hataların düzeltmesi
+- **Derleme düzeltildi:** Repoda kalmış eski v0.1-0.3 kaynak dosyaları (`src/ModKit/*.cs`: Program, Menu, ConsoleUi, GameDetector, LayoutAnalyzer, ModStore, Models, FileLinker) yeni `Core/` koduyla çakışıp derlemeyi bozuyordu; silindi.
+- **Unreal modları doğru klasöre:** Profildeki `Content/Paks/~mods` yolu, oyun kökünde `Content` yoksa proje klasörünün altına çözülür (`FSD/Content/Paks/~mods`). Önceden 129 Unreal oyununda modlar oyunun bakmadığı bir yere kuruluyordu. Mevcut mod taraması da aynı yolu kullanır.
+- **İlk mod doğru klasöre:** Oyunda mod klasörü (`Mods`, `BepInEx/plugins`...) henüz yoksa mod, iç klasörüyle oyun köküne kuruluyordu (481 oyun). Profildeki mod klasörü artık henüz oluşturulmamış olsa da hedef sayılır.
+- **Aynı exe'yi kullanan oyunlar:** `hl2.exe`, `GH.exe`, `game.exe` gibi ortak exe'lerde (12 oyun) yanlış oyun seçiliyordu. Artık Steam'in `appmanifest` kaydı, o yoksa klasör adı karar verir ("II" gibi Roma rakamları dahil).
+- **Altyapı indirmeleri:** RED4ext yeni dosya adını kaçırıp eski 1.29.1'i kuruyordu; redscript macOS paketini, Codeware/ArchiveXL/TweakXL hata ayıklama (`-pdb`) paketini seçiyordu; BLSE artık `.7z` yayınlıyor. Desenler düzeltildi. HedgeModManager `hedge-dev` reposuna taşınıp sadece `.exe` yayınladığı için elle indirmeye çevrildi.
+- Cataclysm: Dark Days Ahead ve Diablo II: Resurrected profillerine Steam ID eklendi.
+- **Test:** `tests/ModKit.Tests` her profil için sahte bir Steam oyun klasörü kurup tanıma, altyapı önerisi, mod kurulumu ve geri almayı (Purge/kaldırma sonrası klasör birebir ilk hali) test eder; `--net` ile tüm altyapı indirme kaynaklarını kontrol eder.
+
 ## v0.7.0 - tüm katalog profilli (633 oyun)
 - Parti 3-7 (katalog sırası 201-633): 433 oyunun profili `profiles/games/` altına eklendi. Her katalog oyununun artık kendi dosyası var. Aile seviyesi (Unreal pak/BepInEx) kaynaklı, kalanı katalog iskeleti.
 

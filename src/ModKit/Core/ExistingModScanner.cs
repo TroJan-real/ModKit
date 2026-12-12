@@ -73,11 +73,11 @@ public static class ExistingModScanner
 
         var scanRelFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (!string.IsNullOrWhiteSpace(profile.ModFolder))
-            scanRelFolders.Add(Norm(profile.ModFolder));
+            scanRelFolders.Add(LayoutAnalyzer.ResolveRel(gameRoot, profile.ModFolder));
         foreach (var r in profile.Rules)
         {
             if (!string.IsNullOrWhiteSpace(r.Target))
-                scanRelFolders.Add(Norm(r.Target));
+                scanRelFolders.Add(LayoutAnalyzer.ResolveRel(gameRoot, r.Target));
         }
 
         // Also check standard mod-loader folders if present in game root
@@ -88,8 +88,9 @@ public static class ExistingModScanner
             "archive/pc/mod", "bin/x64/plugins", "red4ext/plugins", "r6/scripts", "r6/tweaks", "r6/inputs"
         })
         {
-            if (Directory.Exists(Path.Combine(gameRoot, extra)))
-                scanRelFolders.Add(extra);
+            var rel = LayoutAnalyzer.ResolveRel(gameRoot, extra);
+            if (Directory.Exists(Path.Combine(gameRoot, rel)))
+                scanRelFolders.Add(rel);
         }
 
         // Do not scan empty root "" directly to avoid flagging base game executables

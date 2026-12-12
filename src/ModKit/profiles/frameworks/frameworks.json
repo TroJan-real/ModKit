@@ -359,7 +359,7 @@
         {
           "type": "github",
           "repo": "BUTR/Bannerlord.BLSE",
-          "asset": ".*BLSE.*\\.zip$"
+          "asset": ".*BLSE.*\\.(zip|7z)$"
         }
       ],
       "install": {
@@ -414,9 +414,9 @@
       "verified": false,
       "sources": [
         {
-          "type": "github",
-          "repo": "thesupersonic16/HedgeModManager",
-          "asset": ".*\\.zip$"
+          "type": "manual",
+          "url": "https://github.com/hedge-dev/HedgeModManager/releases",
+          "note": "Proje hedge-dev/HedgeModManager reposuna tasindi ve artik zip degil tek HedgeModManager.exe yayinliyor."
         }
       ],
       "install": {
@@ -435,7 +435,7 @@
         {
           "type": "github",
           "repo": "WopsS/RED4ext",
-          "asset": "^red4ext_.*\\.zip$"
+          "asset": "^red4ext[-_][0-9.]+\\.zip$"
         }
       ],
       "install": {
@@ -454,7 +454,7 @@
         {
           "type": "github",
           "repo": "jac3km4/redscript",
-          "asset": "^redscript-.*\\.zip$"
+          "asset": "^redscript-.*-windows\\.zip$"
         }
       ],
       "install": {
@@ -473,7 +473,7 @@
         {
           "type": "github",
           "repo": "psiberx/cp2077-codeware",
-          "asset": "^Codeware-.*\\.zip$"
+          "asset": "^Codeware-[0-9.]+\\.zip$"
         }
       ],
       "install": {
@@ -492,7 +492,7 @@
         {
           "type": "github",
           "repo": "psiberx/cp2077-archive-xl",
-          "asset": "^ArchiveXL-.*\\.zip$"
+          "asset": "^ArchiveXL-[0-9.]+\\.zip$"
         }
       ],
       "install": {
@@ -511,7 +511,7 @@
         {
           "type": "github",
           "repo": "psiberx/cp2077-tweak-xl",
-          "asset": "^TweakXL-.*\\.zip$"
+          "asset": "^TweakXL-[0-9.]+\\.zip$"
         }
       ],
       "install": {

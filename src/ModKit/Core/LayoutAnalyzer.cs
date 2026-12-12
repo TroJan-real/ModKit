@@ -97,7 +97,7 @@ public static class LayoutAnalyzer
                && files.Select(f => f.Segs[maxStrip]).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1)
             maxStrip++;
 
-        var mf = Norm(profile.ModFolder);
+        var mf = ResolveRel(root, profile.ModFolder);
         var bases = new List<string> { "" };
         if (mf != "") bases.Add(mf);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -121,7 +121,7 @@ public static class LayoutAnalyzer
                     var segs = f.Segs.Skip(s).ToArray();
                     if (segs.Length == 1 && IsDoc(segs[0]) && FindRule(profile, segs[0]) == null) continue;
                     scored++;
-                    score += ScoreFile(game, profile, segs, b);
+                    score += ScoreFile(game, profile, segs, b, mf);
                 }
                 cands.Add((s, b, score, scored));
             }
@@ -142,7 +142,7 @@ public static class LayoutAnalyzer
             if (segs.Length == 1)
             {
                 var rule = FindRule(profile, segs[0]);
-                if (rule != null) { plan.Files.Add(new(f.Entry, Join(Norm(rule.Target), segs[0]))); continue; }
+                if (rule != null) { plan.Files.Add(new(f.Entry, Join(ResolveRel(root, rule.Target), segs[0]))); continue; }
                 if (IsDoc(segs[0])) { plan.Skipped.Add(f.Entry); continue; }
             }
             plan.Files.Add(new(f.Entry, Join(best.Base, string.Join('/', segs))));
@@ -180,7 +180,28 @@ public static class LayoutAnalyzer
         return plan;
     }
 
-    static double ScoreFile(GameView game, GameProfile p, string[] segs, string baseRel)
+    /// <summary>
+    /// Profildeki Unreal yolu (Content/..., Binaries/...) oyun kokunde yoksa, onu iceren proje klasorunun altina tasir:
+    /// Content/Paks/~mods -> [Proje]/Content/Paks/~mods. Diger yollar oldugu gibi kalir.
+    /// </summary>
+    public static string ResolveRel(string root, string rel)
+    {
+        rel = Norm(rel);
+        var first = rel.Split('/')[0];
+        if (!(first.Equals("Content", Oic) || first.Equals("Binaries", Oic)) || Directory.Exists(Path.Combine(root, first)))
+            return rel;
+        try
+        {
+            var hits = Directory.EnumerateDirectories(root)
+                .Where(d => !Path.GetFileName(d).Equals("Engine", Oic) && Directory.Exists(Path.Combine(d, first)))
+                .Take(2).ToList();
+            if (hits.Count == 1) return Join(Path.GetFileName(hits[0]), rel);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        return rel;
+    }
+
+    static double ScoreFile(GameView game, GameProfile p, string[] segs, string baseRel, string modFolder)
     {
         if (segs.Length == 1)
         {
@@ -194,7 +215,8 @@ public static class LayoutAnalyzer
             if (segs.Length > 2 && game.DirExists(Join(d1, segs[1]))) s += 2;
             return s;
         }
-        return game.DirExists(baseRel) ? 0.5 : 0;
+        // mod klasoru oyunda henuz yoksa da gecerli hedef sayilir (dagitim olusturur, purge siler)
+        return game.DirExists(baseRel) || (baseRel != "" && baseRel.Equals(modFolder, Oic)) ? 0.5 : 0;
     }
 
     static ExtRule? FindRule(GameProfile p, string fileName)

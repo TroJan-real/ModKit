@@ -18,5 +18,6 @@
       "modFolder ve rules alanları katalogdan geldi, doğrulanmadı.",
       "Gerekli mod altyapısı (loader) bilinmiyor."
     ]
-  }
+  },
+  "steamAppId": "2330750"
 }

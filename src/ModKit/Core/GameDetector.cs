@@ -131,10 +131,49 @@ public static class GameDetector
             }
         }
 
-        if (matches.Count > 0)
-            return matches.OrderByDescending(m => m.Score).First().Result;
+        if (matches.Count == 0) return null;
+        var top = matches.Where(m => m.Score == matches.Max(x => x.Score)).ToList();
+        if (top.Select(m => m.Result.Profile.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1)
+            return top[0].Result;
 
+        // Ayni exe'yi kullanan oyunlar (hl2.exe, GH.exe...): once Steam'in kendi kaydi, sonra klasor adi karar verir.
+        var appId = SteamAppIdOf(folder);
+        return top.OrderByDescending(m => appId != null && m.Result.Profile.SteamAppId == appId)
+                  .ThenByDescending(m => NameScore(m.Result.Profile.Name, Path.GetFileName(Path.GetFullPath(folder).TrimEnd('\\', '/'))))
+                  .First().Result;
+    }
+
+    /// <summary>Klasor steamapps/common/&lt;ad&gt; altindaysa, appmanifest_*.acf dosyasindan oyunun Steam ID'si.</summary>
+    static string? SteamAppIdOf(string folder)
+    {
+        try
+        {
+            var dir = new DirectoryInfo(Path.GetFullPath(folder).TrimEnd('\\', '/'));
+            var common = dir.Parent;
+            if (common?.Name.Equals("common", StringComparison.OrdinalIgnoreCase) != true || common.Parent == null) return null;
+            foreach (var acf in Directory.EnumerateFiles(common.Parent.FullName, "appmanifest_*.acf"))
+            {
+                var text = File.ReadAllText(acf);
+                var dirMatch = Regex.Match(text, @"""installdir""\s+""([^""]+)""");
+                if (!dirMatch.Success || !dirMatch.Groups[1].Value.Equals(dir.Name, StringComparison.OrdinalIgnoreCase)) continue;
+                var id = Regex.Match(text, @"""appid""\s+""(\d+)""");
+                return id.Success ? id.Groups[1].Value : null;
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         return null;
+    }
+
+    /// <summary>Oyun adi ile klasor adinin benzerligi (buyuk = daha benzer). "II" gibi Roma rakamlari sayiya cevrilir.</summary>
+    static int NameScore(string name, string folder)
+    {
+        static string Key(string s) => string.Concat(Regex.Split(s.ToLowerInvariant(), @"[^\p{L}\p{N}]+")
+            .Select(t => t switch { "ii" => "2", "iii" => "3", "iv" => "4", "v" => "5", _ => t }));
+        string a = Key(name), b = Key(folder);
+        if (a == b) return 1000;
+        int prefix = 0;
+        while (prefix < a.Length && prefix < b.Length && a[prefix] == b[prefix]) prefix++;
+        return prefix * 2 - Math.Abs(a.Length - b.Length);
     }
 
     static string ResolveGameRoot(string exeHit, string scannedFolder, GameProfile profile)
