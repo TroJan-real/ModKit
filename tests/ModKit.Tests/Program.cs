@@ -36,6 +36,7 @@ var global = new List<string>();
 global.AddRange(CoreTests(work));
 global.AddRange(DependencyTests(work));
 global.AddRange(RobustnessTests(work));
+global.AddRange(UpdateTests());
 
 // ---------- Veri tutarliligi ----------
 global.AddRange(DataTests(profilesDir, profiles));
@@ -279,6 +280,24 @@ List<string> CoreTests(string work)
         Check(ModStore.Plan(root, prof, zf).NeedsChoice, "FOMOD modda durup soruyor");
     }
     catch (Exception ex) { r.Add($"HATA Genel test çöktü: {ex.GetType().Name} {ex.Message}"); }
+    return r;
+}
+
+// Guncelleme bildirimi: GitHub release JSON'undan surum karsilastirmasi.
+List<string> UpdateTests()
+{
+    var r = new List<string>();
+    void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
+    string Rel(string tag, bool pre = false, string asset = "ModKit-Setup-0.8.0.exe") =>
+        $$"""{"tag_name":"{{tag}}","prerelease":{{(pre ? "true" : "false")}},"draft":false,"html_url":"https://x/rel","body":"notlar","assets":[{"name":"{{asset}}","browser_download_url":"https://x/setup.exe"}]}""";
+    var cur = new Version(0, 7, 5);
+    var u = UpdateChecker.Parse(Rel("v0.8.0"), cur);
+    Check(u?.Version == new Version(0, 8, 0) && u.SetupUrl == "https://x/setup.exe", "guncelleme: yeni surum + kurulum dosyasi bulunur");
+    Check(UpdateChecker.Parse(Rel("v0.7.5"), cur) == null && UpdateChecker.Parse(Rel("0.7.4"), cur) == null, "guncelleme: ayni/eski surum bildirilmez");
+    Check(UpdateChecker.Parse(Rel("v0.7.10"), cur) != null, "guncelleme: 0.7.10 > 0.7.5 (metin degil sayi karsilastirmasi)");
+    Check(UpdateChecker.Parse(Rel("v0.9.0", pre: true), cur) == null, "guncelleme: on surum (prerelease) bildirilmez");
+    Check(UpdateChecker.Parse(Rel("v0.8.0", asset: "kaynak.zip"), cur)?.SetupUrl == null, "guncelleme: kurulum dosyasi yoksa sayfa linkine duser");
+    Check(UpdateChecker.Parse(Rel("son-surum"), cur) == null, "guncelleme: surum olmayan etiket yok sayilir");
     return r;
 }
 

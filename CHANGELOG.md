@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.7.6 - güncelleme bildirimi
+- **Güncelleme bildirimi:** ModKit açılışta ve açık kaldığı sürece 6 saatte bir GitHub'daki son sürüme bakar. Yeni sürüm varsa sağ altta "Yeni sürüm · Güncelle" düğmesi çıkar, zil simgesinde kırmızı nokta belirir. Düğme sürüm notlarını gösterir, onaylanınca kurulum dosyasını indirip kurar (modlar ve ayarlar korunur). Ön sürümler (prerelease) bildirilmez; internet yoksa hiçbir şey gösterilmez.
+
 ## v0.7.5 - donma ve hata düzeltmeleri
 - **Donma giderildi:** Mod aç/kapa, sıralama, kaldırma, dağıtım, Geri Al, harici mod aktarma/silme ve profil değiştirme artık arka planda çalışır. Önceden dosya kopyalama bitene kadar pencere donuyordu (özellikle büyük modlarda ve "Sadece Kopya" açıkken). İşlem 250 ms'den uzun sürerse ilerleme paneli görünür; işlem sürerken mod listesi kilitlenir ve pencere kapatılamaz (oyun klasörü yarım kalmasın).
 - **Altyapı indirirken takılma giderildi:** İndirme döngüsü artık arayüz iş parçacığına dönmüyor; ilerleme yalnızca yüzde değişince bildiriliyor.

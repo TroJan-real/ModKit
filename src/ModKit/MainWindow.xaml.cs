@@ -78,6 +78,62 @@ public partial class MainWindow : Window
         RefreshAddedGamesUi();
         if (_settings.AutoScanOnStart) ScanLibrariesAsync();
         ShowHomeView("Dashboard");
+        StartUpdateChecks();
+    }
+
+    // ---- Guncelleme bildirimi: acilistan 5 sn sonra ve her 6 saatte bir GitHub'daki son release'e bakar ----
+    private UpdateInfo? _update;
+    private DispatcherTimer? _updateTimer;
+    private bool _updating;
+
+    private void StartUpdateChecks()
+    {
+        _updateTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+        _updateTimer.Tick += async (_, _) =>
+        {
+            _updateTimer.Interval = TimeSpan.FromHours(6);
+            var info = await UpdateChecker.CheckAsync();
+            if (info == null || info.Version == _update?.Version) return;
+            _update = info;
+            TxtUpdate.Text = $"Yeni sürüm {info.Version} · Güncelle";
+            BtnUpdate.ToolTip = $"Kurulu sürüm: {UpdateChecker.Current}";
+            BtnUpdate.Visibility = Visibility.Visible;
+            BellDot.Visibility = Visibility.Visible;
+            Log($"Yeni sürüm var: ModKit {info.Version}. Sağ alttaki 'Güncelle' ile kurabilirsin.");
+        };
+        _updateTimer.Start();
+    }
+
+    private async void Update_Click(object sender, RoutedEventArgs e)
+    {
+        if (_update is not { } info || _updating) return;
+        var notes = info.Notes.Length > 600 ? info.Notes[..600] + "…" : info.Notes;
+        if (info.SetupUrl == null)
+        {
+            if (MessageBox.Show(this, $"ModKit {info.Version} yayınlandı.\n\n{notes}\n\nİndirme sayfası açılsın mı?", "Güncelleme",
+                    MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+                Process.Start(new ProcessStartInfo(info.PageUrl) { UseShellExecute = true });
+            return;
+        }
+        if (_busy) { Log("Önce süren mod işleminin bitmesini bekle."); return; }
+        if (MessageBox.Show(this, $"ModKit {info.Version} indirilip kurulsun mu? (Kurulu: {UpdateChecker.Current})\n\n{notes}\n\nModKit kurulum için kapanacak; modların ve ayarların korunur.",
+                "Güncelleme", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+
+        _updating = true;
+        BtnUpdate.IsEnabled = false;
+        try
+        {
+            var setup = await UpdateChecker.DownloadSetupAsync(info, new Progress<int>(p => TxtUpdate.Text = $"İndiriliyor %{p}"));
+            Process.Start(new ProcessStartInfo(setup) { UseShellExecute = true });
+            Application.Current.Shutdown();
+        }
+        catch (Exception ex)
+        {
+            Log($"Güncelleme indirilemedi: {ex.Message}");
+            TxtUpdate.Text = $"Yeni sürüm {info.Version} · Tekrar dene";
+            BtnUpdate.IsEnabled = true;
+            _updating = false;
+        }
     }
 
     /// <summary>Ayar degerlerini Ayarlar sayfasindaki kontrollere yazar (acilista ve sifirlamada).</summary>
@@ -194,6 +250,7 @@ public partial class MainWindow : Window
 
     private void ToggleActivity_Click(object sender, RoutedEventArgs e)
     {
+        BellDot.Visibility = Visibility.Collapsed;
         if (ActivityDrawer.Visibility == Visibility.Visible)
         {
             var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(140));

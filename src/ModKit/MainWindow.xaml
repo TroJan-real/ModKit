@@ -118,12 +118,14 @@
                         </StackPanel>
                     </ScrollViewer>
 
-                    <StackPanel Grid.Row="3">
+                    <Grid Grid.Row="3">
                         <Button x:Name="BtnBell" Style="{StaticResource RailIconButton}" ToolTip="İşlem Geçmişi" Click="ToggleActivity_Click">
                             <Path Data="M10,2 C7.8,2 6,3.8 6,6 L6,10.5 L4,13.5 L4,14.5 L16,14.5 L16,13.5 L14,10.5 L14,6 C14,3.8 12.2,2 10,2 Z M8.5,16 C8.5,16.8 9.2,17.5 10,17.5 C10.8,17.5 11.5,16.8 11.5,16 Z"
                                   Fill="#949BA4" Width="16" Height="16" Stretch="Uniform" />
                         </Button>
-                    </StackPanel>
+                        <Ellipse x:Name="BellDot" Visibility="Collapsed" Width="8" Height="8" Fill="#F23F43" IsHitTestVisible="False"
+                                 HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,16,0" />
+                    </Grid>
                 </Grid>
             </Border>
 
@@ -1356,7 +1358,13 @@
         <Border Grid.Row="2" Height="28" Background="{DynamicResource Surface141418Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="14,0">
             <Grid>
                 <TextBlock x:Name="TxtStatusMessage" Text="Hazır" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" VerticalAlignment="Center" />
-                <TextBlock x:Name="TxtDeployMethodBadge" Text="Dağıtım: Otomatik (Hardlink)" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="BtnUpdate" Visibility="Collapsed" Style="{StaticResource StatusPillButton}" Background="{DynamicResource AccentOrangeBrush}"
+                            Padding="10,2" Margin="0,0,14,0" Click="Update_Click">
+                        <TextBlock x:Name="TxtUpdate" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                    </Button>
+                    <TextBlock x:Name="TxtDeployMethodBadge" Text="Dağıtım: Otomatik (Hardlink)" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" VerticalAlignment="Center" />
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>
