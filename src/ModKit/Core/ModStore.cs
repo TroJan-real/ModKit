@@ -187,10 +187,57 @@ public sealed class ModStore
         return removed;
     }
 
+    // ---------- Mod profilleri ----------
+    public const string DefaultProfile = "Varsayılan";
+
+    /// <summary>Aktif profilin secimini (acik modlar) profil listesine yazar.</summary>
+    static void Snapshot(GameState st) =>
+        st.Profiles[st.ActiveProfile] = st.Mods.Where(m => m.Enabled).Select(m => m.Name).ToList();
+
+    public (string Active, List<(string Name, int Enabled)> Profiles) GetProfiles()
+    {
+        var st = Load();
+        Snapshot(st);
+        return (st.ActiveProfile, st.Profiles.Select(kv => (kv.Key, kv.Value.Count)).ToList());
+    }
+
+    public void CreateProfile(string name)
+    {
+        name = name.Trim();
+        if (name.Length == 0 || name.Length > 40) throw new ArgumentException("Profil adı 1-40 karakter olmalı.");
+        var st = Load();
+        Snapshot(st);
+        if (st.Profiles.Keys.Any(k => k.Equals(name, Cmp))) throw new InvalidOperationException($"'{name}' adında bir profil zaten var.");
+        st.Profiles[name] = []; // yeni profil bos baslar: tum modlar kapali
+        Save(st);
+    }
+
+    public DeployResult SwitchProfile(string name, bool forceCopy = false)
+    {
+        var st = Load();
+        if (name == st.ActiveProfile) return new DeployResult();
+        if (!st.Profiles.TryGetValue(name, out var on)) throw new InvalidOperationException($"'{name}' profili bulunamadı.");
+        Snapshot(st);
+        var set = new HashSet<string>(on, Cmpr);
+        foreach (var m in st.Mods) m.Enabled = set.Contains(m.Name);
+        st.ActiveProfile = name;
+        Save(st);
+        return Deploy(forceCopy);
+    }
+
+    public void DeleteProfile(string name)
+    {
+        var st = Load();
+        if (name == st.ActiveProfile) throw new InvalidOperationException("Kullanımdaki profil silinemez; önce başka profile geç.");
+        st.Profiles.Remove(name);
+        Save(st);
+    }
+
     public DeployResult Remove(string name, bool forceCopy = false)
     {
         var st = Load();
         st.Mods.Remove(Find(st, name));
+        foreach (var list in st.Profiles.Values) list.RemoveAll(n => n.Equals(name, Cmp));
         Save(st);
         var res = Deploy(forceCopy);
         var stage = StagingDir(name);

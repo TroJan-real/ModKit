@@ -168,6 +168,36 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0">
+                            <!-- Mod profilleri: her profil kendi acik mod secimini tutar -->
+                            <TextBlock Text="PROFİL" Style="{StaticResource SectionLabel}" />
+                            <ItemsControl x:Name="ProfileList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource SidebarNavButton}" Tag="{Binding Tag}" Click="SwitchProfile_Click" CommandParameter="{Binding Name}">
+                                            <Grid Width="156">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE77B;" FontSize="15" Width="22" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="84" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding CountLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" ToolTip="Bu profilde açık mod sayısı" />
+                                                    <Button Style="{StaticResource WindowControlButton}" Width="20" Height="20" Margin="4,0,0,0" FontSize="9"
+                                                            FontFamily="{StaticResource IconFont}" Content="&#xE711;" ToolTip="Profili sil"
+                                                            Visibility="{Binding DeleteVisibility}" Click="DeleteModProfile_Click" CommandParameter="{Binding Name}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button x:Name="BtnNewProfile" Style="{StaticResource SidebarNavButton}" Click="NewModProfile_Click" Foreground="{DynamicResource TextMutedBrush}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE710;" FontSize="13" Width="22" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Yeni profil" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <TextBox x:Name="TxtNewProfile" Style="{StaticResource DarkTextBox}" Visibility="Collapsed" Margin="12,2,12,4" MaxLength="40"
+                                     ToolTip="Profil adını yaz, Enter ile oluştur (Esc: vazgeç)" KeyDown="TxtNewProfile_KeyDown" LostFocus="TxtNewProfile_LostFocus" />
                             <TextBlock Text="MOD YÖNETİMİ" Style="{StaticResource SectionLabel}" />
                             <Button x:Name="NavGameMods" Style="{StaticResource SidebarNavButton}" Tag="Active" Click="NavGame_Click" CommandParameter="Mods">
                                 <Grid Width="156">

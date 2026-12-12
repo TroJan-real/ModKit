@@ -250,6 +250,20 @@ List<string> CoreTests(string work)
         store.SetEnabled("A", true, true);
         store.Deploy(false);
         Check(File.Exists(Path.Combine(root, "Data", "Textures", "x.dds")), "Hardlink/kopya dağıtımı çalışıyor");
+        // Mod profilleri: yeni profil bos baslar, yeni mod sadece aktif profilde acik olur, geri donunce secim korunur
+        store.CreateProfile("Bos");
+        store.SwitchProfile("Bos", true);
+        Check(Read() == "ORIG" && !File.Exists(Path.Combine(root, "Data", "Textures", "x.dds")), "Yeni profilde modlar kapalı, orijinal dosya dönüyor");
+        var zc = Path.Combine(work, "c.zip"); MakeZip(zc, [("orig.esp", "C")]);
+        store.Add(zc, "C", ModStore.Plan(root, prof, zc)); store.Deploy(true);
+        Check(Read() == "C", "Yeni mod aktif profilde açık kuruluyor");
+        store.SwitchProfile(ModStore.DefaultProfile, true);
+        Check(Read() == "A" && !store.List().First(m => m.Name == "C").Enabled, "Profil değişince eski seçim geri geliyor, yeni mod diğer profilde kapalı");
+        store.SwitchProfile("Bos", true);
+        Check(Read() == "C", "Profile geri dönünce onun modları tekrar açılıyor");
+        store.SwitchProfile(ModStore.DefaultProfile, true);
+        store.DeleteProfile("Bos");
+        store.Remove("C");
         store.Remove("A"); store.Remove("B");
         Check(Read() == "ORIG", "Modlar kaldırılınca orijinal geri geliyor");
         Check(Diff(before, Snapshot(root)) == null, "Kaldırma sonrası klasör birebir ilk hali");

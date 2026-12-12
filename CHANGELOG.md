@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.3 - mod profilleri
+- **Her oyun için mod profilleri:** Oyun sayfasında sol menüdeki PROFİL bölümünden yeni profil oluşturulur; her profil kendi açık mod seçimini tutar. Profil değişince oyun klasörü hemen o profilin modlarına göre yeniden dağıtılır, diğer profillerin modları oyunda kalmaz.
+- Yeni profil boş başlar (tüm modlar kapalı). Bir profildeyken kurulan mod sadece o profilde açık olur. Kaldırılan mod tüm profillerden çıkar; profil silmek modları silmez.
+- Mod sıralaması (öncelik) profiller arasında ortaktır.
+
 ## v0.7.2 - temalar, yeni açılış ekranı, bölümlü ayarlar, akıcı kaydırma
 - **6 renk teması** (Ayarlar > Görünüm): Turuncu, Gece Mavisi, Orman, Ametist, Kızıl, Gece. Tüm menülere anında uygulanır; arayüzdeki tüm renkler artık temadan geliyor (`DynamicResource`).
 - **Oyun taraması görünür oldu:** "Oyunu Tara" ve oyun açılışındaki tarama artık yüzdeli ilerleme çubuğu gösteriyor ve sonucu açıkça yazıyor ("4 mod zaten ModKit'te · ModKit dışından kurulmuş mod yok"). Önceden mod bulunamayınca hiçbir şey yazılmıyor, durum çubuğu "taranıyor…" diye kalıyordu.

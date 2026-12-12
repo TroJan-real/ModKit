@@ -48,6 +48,11 @@ public class GameState
     public Dictionary<string, DeployedFile> Deployed { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public List<string> Originals { get; set; } = [];
     public List<string> CreatedDirs { get; set; } = [];
+
+    /// <summary>Secili mod profili. Modlarin Enabled bayraklari her zaman bu profilin secimidir.</summary>
+    public string ActiveProfile { get; set; } = ModStore.DefaultProfile;
+    /// <summary>Profil adi -> o profilde acik modlar. Aktif profilin listesi profil degistirilirken guncellenir.</summary>
+    public Dictionary<string, List<string>> Profiles { get; set; } = [];
 }
 
 public class DeployResult

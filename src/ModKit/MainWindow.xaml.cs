@@ -863,6 +863,9 @@ public partial class MainWindow : Window
         var conflicts = store.Conflicts();
         var state = store.GetState();
 
+        var (activeProfile, profiles) = store.GetProfiles();
+        ProfileList.ItemsSource = profiles.Select(p => new ProfileRow(p.Name, p.Enabled, p.Name == activeProfile)).ToList();
+
         TxtGameSubtitle.Text = $"{_activeGame.GameRoot}  •  Mod yeri: {(_activeGame.Profile.ModFolder == "" ? "(oyun kökü)" : _activeGame.Profile.ModFolder)}";
 
         var bannerParts = new List<string>();
@@ -1438,6 +1441,73 @@ public partial class MainWindow : Window
         Themes.Apply(name);
     }
 
+    // ---------- Mod profilleri ----------
+    private void SwitchProfile_Click(object sender, RoutedEventArgs e)
+    {
+        if (_activeGame == null || sender is not Button { CommandParameter: string name }) return;
+        try
+        {
+            var res = new ModStore(_activeGame.GameRoot).SwitchProfile(name, _settings.ForceCopy);
+            Log($"Profil: {name} ({res.Linked + res.Copied} dosya dağıtıldı, {res.Removed} kaldırıldı)");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, $"Profil değiştirilemedi: {ex.Message}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        RefreshActiveGameWorkspace();
+        RefreshAddedGamesUi();
+    }
+
+    private void NewModProfile_Click(object sender, RoutedEventArgs e)
+    {
+        BtnNewProfile.Visibility = Visibility.Collapsed;
+        TxtNewProfile.Text = "";
+        TxtNewProfile.Visibility = Visibility.Visible;
+        TxtNewProfile.Focus();
+    }
+
+    private void TxtNewProfile_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape) { CloseNewProfileBox(); return; }
+        if (e.Key != Key.Enter || _activeGame == null) return;
+        var name = TxtNewProfile.Text.Trim();
+        if (name.Length == 0) { CloseNewProfileBox(); return; }
+        try
+        {
+            var store = new ModStore(_activeGame.GameRoot);
+            store.CreateProfile(name);
+            store.SwitchProfile(name, _settings.ForceCopy);
+            Log($"Yeni profil: {name}. Tüm modlar bu profilde kapalı; istediklerini aç.");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        CloseNewProfileBox();
+        RefreshActiveGameWorkspace();
+        RefreshAddedGamesUi();
+    }
+
+    private void TxtNewProfile_LostFocus(object sender, RoutedEventArgs e) => CloseNewProfileBox();
+
+    private void CloseNewProfileBox()
+    {
+        TxtNewProfile.Visibility = Visibility.Collapsed;
+        BtnNewProfile.Visibility = Visibility.Visible;
+    }
+
+    private void DeleteModProfile_Click(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true; // ust dugmeye (profile gec) gitmesin
+        if (_activeGame == null || sender is not Button { CommandParameter: string name }) return;
+        if (MessageBox.Show(this, $"'{name}' profili silinsin mi? Modlar silinmez, sadece bu profilin seçimi gider.", "Profili sil",
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        new ModStore(_activeGame.GameRoot).DeleteProfile(name);
+        Log($"Profil silindi: {name}");
+        RefreshActiveGameWorkspace();
+    }
+
     private void ResetSettings_Click(object sender, RoutedEventArgs e)
     {
         if (MessageBox.Show(this, "Tüm ayarlar varsayılana dönsün mü? Eklediğin oyunlar ve modlar etkilenmez.", "Ayarları sıfırla",
@@ -1594,6 +1664,13 @@ public class ProfileRowItem : INotifyPropertyChanged
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(LogoVisibility)));
         });
     }
+}
+
+public record ProfileRow(string Name, int EnabledCount, bool IsActive)
+{
+    public string? Tag => IsActive ? "Active" : null;
+    public string CountLabel => EnabledCount.ToString();
+    public Visibility DeleteVisibility => IsActive ? Visibility.Collapsed : Visibility.Visible;
 }
 
 public class ModRowItem
