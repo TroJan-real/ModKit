@@ -3,7 +3,7 @@
 ; Not: once publish.bat ile ..\publish klasoru olusturulmus olmali.
 
 #define MyAppName "ModKit"
-#define MyAppVersion "0.7.1"
+#define MyAppVersion "0.7.2"
 #define MyAppExe "modkit.exe"
 
 [Setup]
@@ -44,3 +44,46 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: deskto
 
 [Run]
 Filename: "{app}\{#MyAppExe}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// Yeni surum kurulmadan once bilgisayardaki eski ModKit sessizce kaldirilir, boylece eski surumden dosya kalmaz.
+// Kullanici verisi (%APPDATA%\ModKit, oyun klasorlerindeki .modkit) kaldiricinin kapsami disindadir, korunur.
+const
+  UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6997FE7A-9316-42C8-93CB-F861A4781938}_is1';
+
+function OldUninstaller(): String;
+var
+  S: String;
+begin
+  S := '';
+  if not RegQueryStringValue(HKCU, UninstallKey, 'UninstallString', S) then
+    RegQueryStringValue(HKLM, UninstallKey, 'UninstallString', S);
+  Result := RemoveQuotes(S);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Uninstaller: String;
+  Code, Waited: Integer;
+begin
+  Result := '';
+  Uninstaller := OldUninstaller();
+  if (Uninstaller = '') or not FileExists(Uninstaller) then Exit;
+
+  if not Exec(Uninstaller, '/VERYSILENT /NORESTART /SUPPRESSMSGBOXES', '', SW_HIDE, ewWaitUntilTerminated, Code) or (Code <> 0) then
+  begin
+    Result := 'Eski ModKit sürümü kaldırılamadı. Denetim Masası > Programlar''dan kaldırıp kurulumu tekrar çalıştır.';
+    Exit;
+  end;
+
+  // Kaldirici isi gecici bir kopyasina devredip hemen doner; o kopya bitmeden kurmaya baslarsak
+  // yeni dosyalari silebilir. Kaydi ve kendi exe'si gidene kadar bekle (en fazla 60 sn).
+  Waited := 0;
+  while (RegKeyExists(HKCU, UninstallKey) or RegKeyExists(HKLM, UninstallKey) or FileExists(Uninstaller)) and (Waited < 60000) do
+  begin
+    Sleep(250);
+    Waited := Waited + 250;
+  end;
+  if FileExists(Uninstaller) then
+    Result := 'Eski ModKit sürümünün kaldırılması bitmedi. Biraz bekleyip kurulumu tekrar çalıştır.';
+end;

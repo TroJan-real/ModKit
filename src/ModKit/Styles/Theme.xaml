@@ -450,7 +450,7 @@
                 <ControlTemplate TargetType="CheckBox">
                     <Grid Width="42" Height="22">
                         <Border CornerRadius="11" Background="#484B54" />
-                        <Border x:Name="TrackActive" CornerRadius="11" Background="#2E7D32" Opacity="0" />
+                        <Border x:Name="TrackActive" CornerRadius="11" Background="#D97724" Opacity="0" />
                         <TextBlock x:Name="IconOff" Text="✕" FontSize="10" Foreground="#D0D4DC"
                                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,7,0" />
                         <TextBlock x:Name="IconOn" Text="✓" FontSize="11" FontWeight="Bold" Foreground="White"
@@ -497,6 +497,64 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- ===== Ayarlar: secenek grubu (Kucuk / Orta / Buyuk gibi) ===== -->
+    <Style x:Key="SegmentButton" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="14,6" Margin="2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#3A3C45" />
+                            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Ayarlar: bolum basligi ve satir ayirici ===== -->
+    <Style x:Key="SettingsHeader" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+        <Setter Property="Margin" Value="4,22,0,8" />
+    </Style>
+    <Style x:Key="SettingsCard" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BgCardBrush}" />
+        <Setter Property="BorderBrush" Value="#2E3038" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="18,4" />
+    </Style>
+    <Style x:Key="SettingsRow" TargetType="Grid">
+        <Setter Property="MinHeight" Value="60" />
+    </Style>
+    <Style x:Key="SettingsTitle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style x:Key="SettingsHint" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,2,16,0" />
+    </Style>
+    <Style x:Key="SettingsDivider" TargetType="Border">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="#30323A" />
     </Style>
 
     <!-- ===== Ince, modern kaydirma cubugu (Windows'un kalin gri cubugu yerine) ===== -->

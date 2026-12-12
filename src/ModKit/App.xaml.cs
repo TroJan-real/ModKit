@@ -9,7 +9,8 @@ namespace ModKit;
 
 public partial class App : Application
 {
-    const int MinSplashMs = 2600;
+    // Acilis ekrani bundan kisa surerse yanip sonmus gibi gorunur
+    const int MinSplashMs = 900;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -27,45 +28,40 @@ public partial class App : Application
         // Acilis ekrani kapanirken uygulama kapanmasin; ana pencere hazir olunca normale doneriz.
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        var splash = new SplashWindow();
-        splash.Show();
+        var settings = SettingsStore.Load();
+        SplashWindow? splash = settings.ShowSplash ? new SplashWindow() : null;
+        splash?.Show();
         var started = DateTime.UtcNow;
 
         try
         {
-            splash.SetProgress(0.12, "Ayarlar okunuyor…");
-            var settings = await Task.Run(SettingsStore.Load);
-
-            splash.SetProgress(0.38, "Oyun profilleri yükleniyor…");
+            splash?.SetProgress(0.2, "Oyun profilleri yükleniyor…");
             var profilesDir = Path.Combine(AppContext.BaseDirectory, "profiles");
             List<GameProfile> profiles = await Task.Run(() => GameDetector.LoadProfiles(profilesDir));
 
-            splash.SetProgress(0.72, "Arayüz hazırlanıyor…");
+            splash?.SetProgress(0.7, $"{profiles.Count} oyun profili yüklendi · arayüz hazırlanıyor…");
             await Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.Background);
 
             var main = new MainWindow(settings, profiles);
             MainWindow = main;
 
-            var elapsed = (DateTime.UtcNow - started).TotalMilliseconds;
-            if (elapsed < MinSplashMs)
-                await Task.Delay((int)(MinSplashMs - elapsed));
+            if (splash != null)
+            {
+                var elapsed = (DateTime.UtcNow - started).TotalMilliseconds;
+                if (elapsed < MinSplashMs) await Task.Delay((int)(MinSplashMs - elapsed));
+                await splash.CompleteAsync();
+            }
 
-            // yukleme bitti: halka kaybolur, ModKit yazisi yavasca soner
-            StartupSound.Play();
-            await splash.CompleteAsync();
-
-            // uygulama acilir, ses calar, acilis ekrani arkada eriyip gider
+            if (settings.PlayStartupSound) StartupSound.Play();
             main.PrepareIntro();
             main.Show();
             main.PlayIntro();
             ShutdownMode = ShutdownMode.OnMainWindowClose;
-
-            await splash.FadeOutAsync();
-            splash.Close();
+            splash?.Close();
         }
         catch (Exception ex)
         {
-            splash.Close();
+            splash?.Close();
             MessageBox.Show($"ModKit başlatılamadı:\n{ex.Message}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }

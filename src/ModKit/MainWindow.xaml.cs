@@ -70,17 +70,33 @@ public partial class MainWindow : Window
         _settings = settings;
         _profiles = profiles;
 
+        ApplySettingsToUi();
+        var v = typeof(MainWindow).Assembly.GetName().Version;
+        TxtAppVersion.Text = v == null ? "ModKit" : $"ModKit {v.Major}.{v.Minor}.{v.Build}";
+
+        RefreshProfilesUi();
+        RefreshAddedGamesUi();
+        if (_settings.AutoScanOnStart) ScanLibrariesAsync();
+        ShowHomeView("Dashboard");
+    }
+
+    /// <summary>Ayar degerlerini Ayarlar sayfasindaki kontrollere yazar (acilista ve sifirlamada).</summary>
+    private bool _applyingSettings;
+
+    private void ApplySettingsToUi()
+    {
+        _applyingSettings = true;
         ChkSettingForceCopy.IsChecked = _settings.ForceCopy;
         TxtLibraryRepo.Text = _settings.LibraryRepo;
         ChkSettingAutoDeploy.IsChecked = _settings.AutoDeploy;
         ChkSettingConfirm.IsChecked = _settings.ConfirmDestructive;
         ChkSettingRelativeTimes.IsChecked = _settings.RelativeTimes;
+        ChkSettingShowSplash.IsChecked = _settings.ShowSplash;
+        ChkSettingStartupSound.IsChecked = _settings.PlayStartupSound;
+        ChkSettingAutoScan.IsChecked = _settings.AutoScanOnStart;
+        (_settings.CardSize switch { "Küçük" => RbCardSmall, "Büyük" => RbCardLarge, _ => RbCardMedium }).IsChecked = true;
+        _applyingSettings = false;
         UpdateStatusBarMethod();
-
-        RefreshProfilesUi();
-        RefreshAddedGamesUi();
-        ScanLibrariesAsync();
-        ShowHomeView("Dashboard");
     }
 
     private void Log(string msg)
@@ -242,6 +258,7 @@ public partial class MainWindow : Window
             case "Settings":
                 ScanPathsList.ItemsSource = null;
                 ScanPathsList.ItemsSource = _settings.ScanPaths;
+                UpdateCacheSizeText();
                 AnimateViewIn(ViewSettings);
                 break;
             default:
@@ -440,10 +457,11 @@ public partial class MainWindow : Window
     {
         double avail = GamesGrid.ActualWidth - 12 /*kaydirma cubugu*/ - 8;
         if (avail < 300) avail = 900; // sayfa henuz olculmedi
-        const double target = 190, gap = 14;
+        double target = _settings.CardSize switch { "Küçük" => 150, "Büyük" => 240, _ => 190 };
+        const double gap = 14;
         int cols = Math.Max(2, (int)Math.Floor((avail + gap) / (target + gap)));
         _cardColumns = cols;
-        _cardWidth = Math.Min(280, avail / cols - gap);
+        _cardWidth = Math.Min(target * 1.25, avail / cols - gap);
     }
 
     private void RebuildGamesRows()
@@ -546,7 +564,11 @@ public partial class MainWindow : Window
         Log($"Oyun listeden çıkarıldı: {det.Profile.Name}");
     }
 
-    private void TxtGameSearch_TextChanged(object sender, TextChangedEventArgs e) => RefreshGamesViewLists();
+    private void TxtGameSearch_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        TxtGameSearchHint.Visibility = TxtGameSearch.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        RefreshGamesViewLists();
+    }
 
     private void ScanGames_Click(object sender, RoutedEventArgs e)
     {
@@ -1287,15 +1309,76 @@ public partial class MainWindow : Window
     // ---------- Settings ----------
     private void SettingChanged(object sender, RoutedEventArgs e)
     {
-        if (!IsLoaded) return;
+        if (!IsLoaded || _applyingSettings) return;
         _settings.ForceCopy = ChkSettingForceCopy.IsChecked == true;
         _settings.AutoDeploy = ChkSettingAutoDeploy.IsChecked == true;
         _settings.ConfirmDestructive = ChkSettingConfirm.IsChecked == true;
         _settings.RelativeTimes = ChkSettingRelativeTimes.IsChecked == true;
+        _settings.ShowSplash = ChkSettingShowSplash.IsChecked == true;
+        _settings.PlayStartupSound = ChkSettingStartupSound.IsChecked == true;
+        _settings.AutoScanOnStart = ChkSettingAutoScan.IsChecked == true;
         SettingsStore.Save(_settings);
         UpdateStatusBarMethod();
         if (_activeGame != null) RefreshActiveGameWorkspace();
         Log("Ayarlar kaydedildi.");
+    }
+
+    private void CardSize_Checked(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded || _applyingSettings || sender is not RadioButton { Tag: string size } || _settings.CardSize == size) return;
+        _settings.CardSize = size;
+        SettingsStore.Save(_settings);
+        RebuildGamesRows();
+    }
+
+    private void UpdateCacheSizeText()
+    {
+        var mb = ArtCache.DiskSize() / 1024d / 1024d;
+        TxtCacheSize.Text = $"Kapak ve logo görselleri · {mb:0.0} MB. Silinirse gerektikçe yeniden indirilir.";
+    }
+
+    private void ClearCache_Click(object sender, RoutedEventArgs e)
+    {
+        ArtCache.ClearDisk();
+        UpdateCacheSizeText();
+        Log("Görsel önbelleği temizlendi.");
+    }
+
+    private static void OpenPath(string path)
+    {
+        try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+    }
+
+    private static string DataDir => Path.GetDirectoryName(SettingsStore.SettingsPath)!;
+
+    private void OpenDataFolder_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(DataDir);
+        OpenPath(DataDir);
+    }
+
+    private void OpenErrorLog_Click(object sender, RoutedEventArgs e)
+    {
+        var log = Path.Combine(DataDir, "error.log");
+        if (File.Exists(log)) OpenPath(log);
+        else MessageBox.Show(this, "Henüz hata kaydı yok.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void OpenGitHub_Click(object sender, RoutedEventArgs e) => OpenPath("https://github.com/TroJan-real/ModKit");
+
+    private void ResetSettings_Click(object sender, RoutedEventArgs e)
+    {
+        if (MessageBox.Show(this, "Tüm ayarlar varsayılana dönsün mü? Eklediğin oyunlar ve modlar etkilenmez.", "Ayarları sıfırla",
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        _settings = new AppSettings { Recent = _settings.Recent };
+        SettingsStore.Save(_settings);
+        ApplySettingsToUi();
+        ScanPathsList.ItemsSource = null;
+        ScanPathsList.ItemsSource = _settings.ScanPaths;
+        _frameworks = null;
+        RebuildGamesRows();
+        Log("Ayarlar sıfırlandı.");
     }
 
     private void AddScanPath_Click(object sender, RoutedEventArgs e)

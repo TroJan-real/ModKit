@@ -33,6 +33,21 @@ public static class ArtCache
         return c;
     }
 
+    /// <summary>Diskteki gorsel onbelleginin boyutu (bayt).</summary>
+    public static long DiskSize()
+    {
+        try { return Directory.Exists(CacheRoot) ? new DirectoryInfo(CacheRoot).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length) : 0; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return 0; }
+    }
+
+    /// <summary>Diskteki onbellegi siler; gorseller gerektikce yeniden indirilir. Ekranda acik olanlar bellekte kalir.</summary>
+    public static void ClearDisk()
+    {
+        Pack.Clear();
+        Mem.Clear();
+        lock (PosterLock) PosterMissing.Clear();
+    }
+
     public static string[] SteamHeaderUrls(string appId) =>
     [
         $"https://cdn.cloudflare.steamstatic.com/steam/apps/{appId}/header.jpg",
@@ -306,6 +321,17 @@ internal sealed class ArtPack
         {
             EnsureLoaded();
             Append(key, data);
+        }
+    }
+
+    public void Clear()
+    {
+        lock (_lock)
+        {
+            _index.Clear();
+            _loaded = true;
+            try { if (File.Exists(_path)) File.Delete(_path); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
     }
 

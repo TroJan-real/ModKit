@@ -3,61 +3,44 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ModKit"
         Icon="pack://application:,,,/Assets/modkit.ico"
-        Width="1100" Height="640"
-        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
-        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
-        WindowStartupLocation="CenterScreen">
+        Width="460" Height="300"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        Background="#17171B">
 
-    <Grid x:Name="Root">
-        <Grid.Clip>
-            <RectangleGeometry Rect="0,0,1100,640" RadiusX="18" RadiusY="18" />
-        </Grid.Clip>
+    <Border BorderBrush="#2E3038" BorderThickness="1">
+        <Grid Margin="36,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-        <!-- koyu taban -->
-        <Rectangle Fill="#16001A" />
+            <StackPanel x:Name="Brand" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,20,0,0" Opacity="0">
+                <!-- isaret: ust uste katmanlar (staging'deki modlar) -->
+                <Border Width="64" Height="64" CornerRadius="16" Background="#D97724" HorizontalAlignment="Center">
+                    <Viewbox Width="36" Height="36">
+                        <Canvas Width="24" Height="24">
+                            <Path Fill="White" Data="M12,3 L21,8 L12,13 L3,8 Z" />
+                            <Path Stroke="White" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M3,12.5 L12,17.5 L21,12.5" />
+                            <Path Stroke="White" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M3,16.8 L12,21.8 L21,16.8" Opacity="0.6" />
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+                <TextBlock Margin="0,18,0,0" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"><Run Text="Mod" Foreground="#F0F2F5" /><Run Text="Kit" Foreground="#D97724" /></TextBlock>
+                <TextBlock x:Name="TxtVersion" FontSize="12" Foreground="#6E7380" HorizontalAlignment="Center" Margin="0,2,0,0" />
+            </StackPanel>
 
-        <!-- hareketli renk lekeleri kodla eklenir -->
-        <Canvas x:Name="Stage" ClipToBounds="True" />
-
-        <!-- kenarlari hafif karart -->
-        <Rectangle IsHitTestVisible="False">
-            <Rectangle.Fill>
-                <RadialGradientBrush Center="0.5,0.5" RadiusX="0.75" RadiusY="0.85">
-                    <GradientStop Color="#00000000" Offset="0.55" />
-                    <GradientStop Color="#70000000" Offset="1" />
-                </RadialGradientBrush>
-            </Rectangle.Fill>
-        </Rectangle>
-
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBlock x:Name="TxtLogo" FontFamily="Segoe UI" FontWeight="Bold" FontSize="84"
-                       HorizontalAlignment="Center" Opacity="0"
-                       RenderTransformOrigin="0.5,0.5"><Run Text="Mod" Foreground="#F0F2F5" /><Run Text="Kit" Foreground="{StaticResource AccentOrangeHoverBrush}" />
-                <TextBlock.Effect>
-                    <DropShadowEffect Color="#D97724" BlurRadius="36" ShadowDepth="0" Opacity="0.45" />
-                </TextBlock.Effect>
-                <TextBlock.RenderTransform>
-                    <ScaleTransform x:Name="LogoScale" ScaleX="0.92" ScaleY="0.92" />
-                </TextBlock.RenderTransform>
-            </TextBlock>
-
-            <Grid x:Name="SpinnerHost" Width="60" Height="60" Margin="0,44,0,0" HorizontalAlignment="Center" Opacity="0">
-                <Ellipse Stroke="#22FFFFFF" StrokeThickness="4" />
-                <Grid Width="60" Height="60" RenderTransformOrigin="0.5,0.5">
-                    <Grid.RenderTransform>
-                        <RotateTransform x:Name="SpinArc" Angle="0" />
-                    </Grid.RenderTransform>
-                    <Path StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                          Data="M 30,2 A 28,28 0 1 1 2,30">
-                        <Path.Stroke>
-                            <LinearGradientBrush StartPoint="1,0" EndPoint="0,1">
-                                <GradientStop Color="#F59E3B" Offset="0" />
-                                <GradientStop Color="#00D9531E" Offset="1" />
-                            </LinearGradientBrush>
-                        </Path.Stroke>
-                    </Path>
+            <StackPanel Grid.Row="1" Margin="0,0,0,30">
+                <TextBlock x:Name="TxtStatus" Text="Başlatılıyor…" FontSize="12" Foreground="#949BA4" Margin="0,0,0,10" />
+                <Grid Height="3">
+                    <Border Background="#2A2B31" CornerRadius="1.5" />
+                    <Border Background="#D97724" CornerRadius="1.5" RenderTransformOrigin="0,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="BarScale" ScaleX="0" />
+                        </Border.RenderTransform>
+                    </Border>
                 </Grid>
-            </Grid>
-        </StackPanel>
-    </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
 </Window>

@@ -76,6 +76,11 @@ public class AppSettings
     public bool ConfirmDestructive { get; set; } = true;
     public bool RelativeTimes { get; set; } = true;
     public string Language { get; set; } = "Türkçe";
+    public bool ShowSplash { get; set; } = true;
+    public bool PlayStartupSound { get; set; } = true;
+    public bool AutoScanOnStart { get; set; } = true;
+    /// <summary>Oyunlar sayfasindaki kart boyutu: Küçük | Orta | Büyük</summary>
+    public string CardSize { get; set; } = "Orta";
     /// <summary>Kendi kütüphane deposu ("kullanici/depo"). Bos ise sadece resmi kaynaklar kullanilir.</summary>
     public string LibraryRepo { get; set; } = "";
     /// <summary>"Bir daha sorma" denen oyunlar (oyun klasoru yolu).</summary>
