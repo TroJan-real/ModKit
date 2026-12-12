@@ -1,85 +1,170 @@
-# ModKit
+<div align="center">
 
-Basit, ücretsiz oyun mod yöneticisi. Oyun klasörünü verirsin, oyunu tanır, modu kurar, istersen tek komutla geri alır.
+<img src="docs/modkit-logo.svg" alt="ModKit" width="420">
 
-## Özellikler (v0.1 çekirdek)
-- Klasörden oyun tanıma (exe + karakteristik dosyalar, alt klasörlere de bakar)
-- Zip modu doğru klasöre kurma, ezilen dosyaları yedekleme
-- Tek komutla kaldırma ve orijinali geri yükleme
-- Zip-slip koruması, yarım kalan kurulumu geri alma
-- **Akıllı yerleşim (v0.2):** Zip'in iç yapısına ve oyunun gerçek klasör ağacına bakıp modun nereye gideceğine karar verir
-  - Wrapper klasörü atlar (`MyMod-1.2/Data/...` -> `Data/...`)
-  - Eksik üst klasörü bulur (`Meshes/...` -> `Data/Meshes/...`)
-  - Klasörsüz dosyaları uzantı kurallarıyla yönlendirir (`.esp` -> `Data`, `.dll` -> `Data/SKSE/Plugins`)
-  - readme/ekran görüntüsü/çöp dosyaları atlar
-  - FOMOD ve seçenekli (Option A/B) modlarda durup sorar (`--force` ile zorlanır)
-  - Her karar için güven yüzdesi verir
-- Oyun profilleri JSON: `src/ModKit/profiles/`
-- **Mevcut mod taraması (v0.5):** Oyun klasöründeki önceden kurulu modları bulur; Vortex manifestlerini (`vortex.deployment.json`) okuyup Vortex modlarını salt okunur gösterir
+**Basit, ücretsiz ve yerel çalışan oyun mod yöneticisi.**
+Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla geri alır.
 
-## Gerekli kütüphaneler (v0.6)
-Oyun seçilince eksik mod altyapısı (BepInEx, REFramework, SKSE, UE4SS, SMAPI...) tek tıkla indirilip kurulur. Veri: `src/ModKit/profiles/frameworks/`. Yeni kütüphane eklemek için `frameworks.json`'a bir kayıt, oyuna bağlamak için `game-frameworks.json`'a bir satır ekle. GitHub'da bulunmayan altyapılar (SKSE, F4SE, SFSE, Script Hook V vb.) için kendi depona `frameworks` etiketli bir release aç ve `<id>.zip` olarak yükle; Ayarlar'dan depoyu yaz.
+[![Sürüm](https://img.shields.io/badge/sürüm-0.7.0-orange)](CHANGELOG.md)
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](#kurulum)
+[![Oyun](https://img.shields.io/badge/desteklenen%20oyun-633-brightgreen)](src/ModKit/profiles/games/INDEX.md)
+[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-yellow)](LICENSE)
 
-## Kurulum paketi (başkalarına vermek için)
-`build-installer.bat` çalıştır (.NET 8 SDK + [Inno Setup 6.3+](https://jrsoftware.org/isdl.php) gerekir). Çıkan `dist\ModKit-Setup-0.5.4.exe` normal bir Windows kurulum sihirbazıdır: çift tıkla, ileri ileri, kısayol oluşur. Kullanan kişide .NET kurulu olması gerekmez.
+</div>
 
-## Hızlı başlangıç (geliştirici, masaüstü arayüzü)
-1. `publish.bat` dosyasına çift tıkla (.NET 8 SDK kurulu olmalı). Bitince `publish\modkit.exe` oluşur.
-2. `modkit.exe`'ye çift tıkla, koyu temalı masaüstü arayüzü açılır (komut satırı gerekmez).
-3. Sol menüden:
-   - **Dashboard**: Başlangıç rehberi ve yüklü profiller
-   - **Games**: Bilgisayardaki Steam/oyun klasörlerini otomatik tarama veya manuel klasör seçme
-   - **Ayarlar > Gelişmiş > Oyun Profilleri**: `.json` oyun profillerini ekleme, düzenleme ve silme
-   - **Settings**: Kopya / hardlink modu, otomatik dağıtım ve tarama klasörleri
-   - **Oyun içi (Mods / Conflicts / Staging & Files / Play)**: `.zip` mod sürükle-bırak, kurulum planı önizleme, öncelik sırası, çakışma çözümü, tek tıkla dağıtım/purge ve oyunu başlatma
+---
 
-## Nasıl çalışır (staging + dağıtım)
-1. **Mod Kur**: Mod, `.modkit/staging/<mod>/` içine açılır (oyun köküne göre yapıyı birebir yansıtır). Oyun klasörüne henüz dokunulmaz.
-2. **Deploy (Dağıt)**: Etkin modlar, öncelik sırasına göre oyun klasörüne yansıtılır. Önce **hardlink** (disk alanı harcamaz, aynı sürücü gerekir), olmazsa kopya.
-3. **Çakışma & Öncelik**: Listedeki sıra numarası büyük olan mod çakışmada kazanır. Kaybeden dosya staging'de bozulmadan durur, arayüzden sıra değiştirilince kazanan güncellenir.
-4. **Orijinal Yedekleme & Purge**: Oyundaki orijinal dosya ezilmeden önce `.modkit/originals/` içine alınır. Mod kapatma, kaldırma veya **Purge** orijinalleri geri koyar.
+## İçindekiler
+- [Neden ModKit?](#neden-modkit)
+- [Özellikler](#özellikler)
+- [Kurulum](#kurulum)
+- [Kullanım](#kullanım)
+- [Nasıl çalışır](#nasıl-çalışır)
+- [Mod altyapıları (BepInEx, UE4SS, SKSE...)](#mod-altyapıları)
+- [Oyun profilleri](#oyun-profilleri)
+- [Geliştirme](#geliştirme)
+- [Yol haritası](#yol-haritası)
+- [Lisans](#lisans)
 
-> Hardlink notu: Dağıtılan dosya ile staging dosyası aynı veridir. Oyun ya da başka bir program dağıtılan dosyayı değiştirirse staging kopyası da değişir. Bunu istemiyorsan **Settings** altından "Sadece kopya kullan" seçeneğini aç.
+## Neden ModKit?
+- **Oyun dosyalarına dokunmadan kurar.** Modlar önce ayrı bir alana açılır, sen "dağıt" deyince oyuna yansır. Bozulan bir şey olursa **Purge** ile oyun ilk haline döner.
+- **Zip'in içini anlar.** Gereksiz üst klasörleri atlar, eksik `Data/` gibi klasörleri tamamlar, dosyaları uzantısına göre doğru yere koyar.
+- **Gereken altyapıyı kendisi getirir.** BepInEx, REFramework, UE4SS, SMAPI gibi mod yükleyicileri eksikse tek tıkla indirip kurar.
+- **Tamamen yerel.** Hesap yok, bulut yok. Sadece kapak görselleri ve altyapı indirmeleri için internete çıkar.
 
-## Tasarım notu ve lisans
-Bu mimari, Vortex gibi mod yöneticilerinin **genel çalışma mantığından** (oyun tanıma, staging, deploy/purge, öncelik) esinlenmiştir. Kaynak kodu sıfırdan C# (.NET 8 WPF) ile yazılmıştır. Oyun profilleri (`src/ModKit/profiles/*.json`) kendi JSON dosyalarımızdır.
+## Özellikler
 
-## Derleme
+| | |
+|---|---|
+| 🎮 **Oyun tanıma** | Steam kütüphanelerini ve diskleri tarar, 633 oyunu exe ve karakteristik dosyalardan tanır. Katalogda olmayan oyunlar genel profille eklenir. |
+| 🧠 **Akıllı yerleşim** | Wrapper klasörü atlama (`MyMod-1.2/Data/...` → `Data/...`), eksik üst klasör (`Meshes/...` → `Data/Meshes/...`), uzantı kuralları (`.esp` → `Data`). Her karar için güven yüzdesi. |
+| 👁️ **Kurulum planı** | Kurmadan önce her dosyanın nereye gideceğini gösterir. FOMOD veya seçenekli (Option A/B) modlarda durup sorar. |
+| 📦 **Arşiv desteği** | `.zip`, `.7z`, `.rar`, `.tar`, `.gz`. Sürükle-bırak ile kurulum. |
+| ⚖️ **Öncelik ve çakışma** | Aynı dosyayı değiştiren modlar listelenir. Öncelik numarası büyük olan kazanır, sırayı değiştirmek yeter. |
+| 🧰 **Mod altyapıları** | 32 altyapı, 288 oyun eşlemesi. Mono/IL2CPP ve x64/x86 otomatik seçilir. Kendi GitHub deponu kaynak olarak verebilirsin. |
+| 🔍 **Mevcut mod taraması** | Elle kurulmuş modları bulur, ModKit'e aktarır. Vortex modlarını (`vortex.deployment.json`) salt okunur gösterir. Steam Atölyesi modlarını adı ve görseliyle listeler. |
+| 🖼️ **Poster kartlı arayüz** | Koyu tema, Steam kapak görselli oyun kartları, sanallaştırılmış liste (yüzlerce oyunda bile akıcı). |
+| ▶️ **Oyunu başlat** | Steam oyunları `steam://rungameid` ile açılır, böylece BepInEx gibi yükleyiciler doğru çalışır. |
+| 🛡️ **Güvenlik** | Zip-slip koruması, ezilen her dosyanın yedeği, yarım kalan kurulumu geri alma, yazma izni kontrolü. |
+
+## Kurulum
+
+### Hazır kurulum (kullanıcılar için)
+`ModKit-Setup-0.7.0.exe` dosyasını ([Releases](https://github.com/TroJan-real/ModKit/releases) sayfasından ya da aşağıdaki `build-installer.bat` ile) çalıştır.
+- Yönetici izni istemez.
+- .NET kurulu olması **gerekmez**.
+- Masaüstü ve Başlat menüsü kısayolu ekler, Windows'tan kaldırılabilir.
+
+### Kaynaktan derleme
+Gereken: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+
 ```bat
 publish.bat
 ```
-veya doğrudan çalıştırmak için:
-```bat
-dotnet run --project src\ModKit\ModKit.csproj
-```
+Tek dosyalık `publish\modkit.exe` oluşur. Kurulum sihirbazı da istersen [Inno Setup 6.3+](https://jrsoftware.org/isdl.php) kurup şunu çalıştır:
 
-## Yeni oyun eklemek
-`src/ModKit/profiles/` içine bir JSON ekle:
+```bat
+build-installer.bat
+```
+Çıktı: `dist\ModKit-Setup-0.7.0.exe`
+
+## Kullanım
+
+<div align="center"><img src="docs/usage-flow.svg" alt="Kullanım akışı" width="760"></div>
+
+1. **Oyunu ekle.** Oyunlar sayfasında algılanan oyunun kartındaki **+ Ekle**'ye tıkla. Listede yoksa **↻ Diski Tara** yap veya klasörü elle seç.
+2. **Altyapıyı onayla.** Oyun bir mod yükleyici istiyorsa ModKit "şu kütüphaneler indirilecek" penceresi açar. **Tamam** de.
+3. **Modu sürükle.** Arşivi pencereye bırak, kurulum planına bak, onayla.
+4. **Sırala.** Çakışma varsa **Çakışmalar** sekmesi görünür; öncelikleri ayarla.
+5. **Oyna.** **Oyunu Başlat**'a bas.
+
+## Nasıl çalışır
+
+<div align="center"><img src="docs/staging-deploy-flow.svg" alt="Staging ve dağıtım akışı" width="760"></div>
+
+1. **Staging:** Mod, `<oyun>/.modkit/staging/<mod>/` içine açılır. Oyun klasörüne henüz dokunulmaz.
+2. **Dağıtım:** Etkin modlar öncelik sırasıyla oyun klasörüne kopyalanır (varsayılan) ya da hardlink ile yansıtılır.
+3. **Çakışma:** Kaybeden modun dosyası staging'de bozulmadan durur; sıra değişince kazanan güncellenir.
+4. **Yedek ve Purge:** Oyunun orijinal dosyası ezilmeden önce `.modkit/originals/` altına alınır. Modu kapatmak, silmek veya **Purge** orijinali geri koyar.
+
+> **Hardlink notu:** Hardlink disk alanı harcamaz ama dağıtılan dosya ile staging dosyası aynı veridir; oyun dosyayı değiştirirse staging de değişir. Bu yüzden varsayılan mod **kopya**. Ayarlar'dan değiştirebilirsin.
+
+Tüm durum `.modkit/state.json` dosyasında tutulur. Uygulama hataları `%APPDATA%\ModKit\error.log` dosyasına yazılır.
+
+## Mod altyapıları
+Bir oyun açıldığında ModKit gereken altyapının kurulu olup olmadığına bakar; eksikse indirip oyun klasörüne kurar. İsteğe bağlı olanlar (ör. UE4SS) işaretsiz gelir. Oyun ayarlarındaki **Kütüphaneleri Kontrol Et / Kur** düğmesiyle her zaman açılabilir.
+
+- **Veri:** [`frameworks.json`](src/ModKit/profiles/frameworks/frameworks.json) (altyapı nereden iner, nereye kurulur, kurulu olduğu nasıl anlaşılır) ve [`game-frameworks.json`](src/ModKit/profiles/frameworks/game-frameworks.json) (hangi oyun neyi ister).
+- **Motor tespiti:** Eşlemesi olmayan oyunlarda RE Engine, Unity ve Unreal otomatik tanınıp öneri sunulur.
+- **Kendi deponu kullan:** GitHub'da resmi sürümü olmayan altyapılar (SKSE, F4SE, Script Hook V...) için kendi deponda `frameworks` etiketli bir release aç, `<id>.zip` olarak yükle ve **Ayarlar > Kütüphane Deposu**'na `kullanici/depo` yaz. Depodaki `frameworks/*.json` dosyaları listeyi uygulamayı güncellemeden yeniler.
+- **Geri alma:** Ezilen dosyalar `.modkit/fw-backup`, kurulan dosyalar `.modkit/frameworks.json` içinde tutulur.
+
+## Oyun profilleri
+Her desteklenen oyunun `src/ModKit/profiles/games/` altında kendi JSON dosyası var ([liste](src/ModKit/profiles/games/INDEX.md)).
+
+| Doğrulama seviyesi | Anlamı | Sayı |
+|---|---|---|
+| ayrıntılı | Oyuna özel kaynaklı tam `modding` bloğu (`profiles/` kökünde) | Skyrim SE, Valheim, Stardew Valley |
+| `family` | Oyun ailesinin (BepInEx, Unreal pak...) kuralı kaynaklı, oyuna özel kısımlar `unverified` altında | 240 |
+| `catalog` | Sadece katalog alanları, ileride doldurulacak | 393 |
+
+**Kural:** kaynağı olmayan bilgi profile girmez; bilinmeyen her şey `unverified` listesine yazılır. Şema: [`SCHEMA.md`](src/ModKit/profiles/SCHEMA.md).
+
+Basit bir profil:
 ```json
 {
   "name": "Oyun Adı",
   "exe": ["oyun.exe"],
   "files": ["Data/dosya.esm"],
-  "rootOffset": ".",
   "modFolder": "Data",
-  "note": "İsteğe bağlı not",
+  "steamAppId": "123456",
   "rules": [
     { "ext": [".esp", ".esm"], "target": "Data" },
     { "ext": [".dll"], "target": "Data/SKSE/Plugins" }
   ]
 }
 ```
+Profiller ayrıca uygulama içinden **Ayarlar > Gelişmiş > Oyun Profilleri** altında düzenlenebilir.
+
+## Geliştirme
+```bat
+dotnet run --project src\ModKit\ModKit.csproj
+```
+
+```
+src/ModKit/
+├─ Core/             # Oyun tanıma, yerleşim analizi, staging/dağıtım, altyapılar, tarayıcılar
+├─ profiles/
+│  ├─ games/         # Oyun başına profiller (633)
+│  └─ frameworks/    # Mod altyapıları ve oyun eşlemeleri
+├─ Styles/           # Koyu tema
+└─ *.xaml            # Pencereler (ana pencere, açılış, kurulum planı, altyapı, profil editörü)
+tools/
+├─ gen_batch.py         # Katalogdan profil üretir (elle düzeltilmişleri ezmez)
+└─ validate_profiles.py # Her kuralın kaynağı var mı kontrol eder
+installer/ModKit.iss    # Inno Setup betiği
+```
+
+Profil denetimi:
+```bat
+python tools\validate_profiles.py
+```
 
 ## Yol haritası
-- [x] Staging + deploy/purge, öncelik ve çakışma yönetimi
-- [ ] `modkit scan`: Steam kütüphanelerinden kurulu oyunları otomatik bul
-- [ ] Dışarıdan değiştirilen dosyaları algıla (import/revert)
-- [ ] Popüler oyun profilleri (doğrulanmamış işaretiyle)
-- [x] Zip yapısı analizi (wrapper, eksik klasör, uzantı kuralları)
-- [ ] Seçenekli modlarda klasör seçimi (`--select`) ve FOMOD desteği
-- [ ] Sürükle-bırak arayüz
-- [ ] Daha çok oyun profili
-- [ ] Mod kütüphanesi sitesi (hesap, yükleme, tarama)
+- [x] Staging, dağıtım/purge, öncelik ve çakışma yönetimi
+- [x] Zip yapısı analizi ve akıllı yerleşim
+- [x] Steam ve disk taramasıyla otomatik oyun bulma
+- [x] Sürükle-bırak masaüstü arayüzü, 7z/RAR desteği
+- [x] Vortex ve Steam Atölyesi taraması
+- [x] Otomatik mod altyapısı kurulumu
+- [x] 633 oyunun hepsine profil dosyası
+- [ ] `catalog` seviyesindeki profilleri kaynaklarla doldurmak
+- [ ] Seçenekli modlarda klasör seçimi ve tam FOMOD desteği
+- [ ] Dışarıdan değiştirilen dosyaları algılama (içe aktar / geri al)
+- [ ] Mod kütüphanesi sitesi
+
+Tüm değişiklikler: [CHANGELOG.md](CHANGELOG.md)
 
 ## Lisans
-MIT
+[MIT](LICENSE). Kod sıfırdan C# (.NET 8 WPF) ile yazılmıştır. Mimari, Vortex gibi mod yöneticilerinin genel çalışma mantığından (staging, dağıtım, öncelik) esinlenmiştir; onlardan kod alınmamıştır.
