@@ -1,100 +1,100 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- ModKit: Staging & Deploy Flow -->
-<svg width="700" height="340" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1a1a2e"/>
-      <stop offset="50%" stop-color="#0f3462"/>
-      <stop offset="100%" stop-color="#16213e"/>
-    </linearGradient>
-    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3498db"/>
-      <stop offset="50%" stop-color="#2980b9"/>
-      <stop offset="100%" stop-color="#1a5276"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#0f3462"/>
-    </filter>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="ModKit staging ve dağıtım akışı">
+  <style>
+    .t { font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    .m { font-family: "Cascadia Mono", Consolas, Menlo, monospace; font-size: 13px; white-space: pre; }
+    .card { fill: #212227; stroke: #2E3036; }
+    .lbl { font-size: 11px; font-weight: 600; letter-spacing: 1.3px; fill: #D97724; }
+    .ttl { font-size: 17px; font-weight: 600; fill: #F0F2F5; }
+    .txt { font-size: 13px; fill: #C3C8CF; }
+    .mut { fill: #6E7380; }
+    .hi { fill: #F0F2F5; }
+    .acc { fill: #D97724; }
+    .sep { stroke: #2E3036; }
+    .arr { fill: none; stroke: #5A5E68; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .ok { fill: none; stroke: #34D399; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="1200" height="480" rx="18" fill="#17171B"/>
+  <rect x="0.5" y="0.5" width="1199" height="479" rx="17.5" fill="none" stroke="#2A2B31"/>
 
-  <!-- Background -->
-  <rect width="700" height="340" fill="url(#bgGrad)"/>
+  <text class="t" x="40" y="52" font-size="12" font-weight="600" letter-spacing="1.4" fill="#D97724">NASIL ÇALIŞIR</text>
+  <text class="t" x="40" y="78" font-size="20" font-weight="600" fill="#F0F2F5">Staging ve dağıtım</text>
 
-  <!-- Title -->
-  <text x="350" y="30" text-anchor="middle" fill="#ecf0f1" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Staging &amp; Deploy Flow</text>
+  <!-- 1: archive -->
+  <g transform="translate(40 108)">
+    <rect class="card" x=".5" y=".5" width="203" height="215" rx="12"/>
+    <text class="t lbl" x="20" y="32">ARŞİV</text>
+    <text class="t ttl" x="20" y="56">Mod dosyası</text>
+    <line class="sep" x1="20" y1="74" x2="184" y2="74"/>
+    <text class="m hi" x="20" y="100">MyMod-1.2.zip</text>
+    <text class="m mut" x="20" y="124">└ MyMod-1.2/</text>
+    <text class="m mut" x="20" y="146">  ├ Meshes/</text>
+    <text class="m mut" x="20" y="168">  │ └ armor.nif</text>
+    <text class="m mut" x="20" y="190">  └ main.esp</text>
+  </g>
+  <path class="arr" d="M254 216h20m-5-5 5 5-5 5"/>
 
-  <!-- Step 1: User drops mod.zip -->
-  <g transform="translate(50, 70)">
-    <rect width="230" height="80" rx="8" fill="#9b59b6"/>
-    <text x="115" y="45" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">mod.zip</text>
-    <rect x="30" y="65" width="80" height="30" rx="4" fill="#7b24ae"/>
-    <text x="70" y="79" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="10">Drag &amp; Drop</text>
+  <!-- 2: analysis -->
+  <g transform="translate(284 108)">
+    <rect class="card" x=".5" y=".5" width="255" height="215" rx="12"/>
+    <text class="t lbl" x="20" y="32">1 · ANALİZ</text>
+    <text class="t ttl" x="20" y="56">Akıllı yerleşim</text>
+    <line class="sep" x1="20" y1="74" x2="236" y2="74"/>
+    <path class="ok" d="M22 98l4 4 7-8"/>
+    <text class="t txt" x="44" y="103">Üst klasörü atla</text>
+    <path class="ok" d="M22 128l4 4 7-8"/>
+    <text class="t txt" x="44" y="133">Eksik <tspan class="m hi">Data/</tspan> ekle</text>
+    <path class="ok" d="M22 158l4 4 7-8"/>
+    <text class="t txt" x="44" y="163">Uzantıya göre yönlendir</text>
+    <rect x="20" y="180" width="102" height="22" rx="11" fill="#1C3A2E"/>
+    <text class="t" x="71" y="195.5" font-size="12" fill="#34D399" text-anchor="middle">güven %96</text>
+  </g>
+  <path class="arr" d="M550 216h20m-5-5 5 5-5 5"/>
+
+  <!-- 3: staging -->
+  <g transform="translate(580 108)">
+    <rect class="card" x=".5" y=".5" width="255" height="215" rx="12"/>
+    <text class="t lbl" x="20" y="32">2 · STAGING</text>
+    <text class="t ttl" x="20" y="56" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="15">.modkit/staging/</text>
+    <line class="sep" x1="20" y1="74" x2="236" y2="74"/>
+    <rect x="20" y="86" width="216" height="28" rx="7" fill="#2A2B31"/>
+    <text class="t txt" x="32" y="105">Textures HD</text>
+    <text class="m acc" x="224" y="105" text-anchor="end">#3</text>
+    <rect x="20" y="119" width="216" height="28" rx="7" fill="#2A2B31"/>
+    <text class="t txt" x="32" y="138">MyMod</text>
+    <text class="m mut" x="224" y="138" text-anchor="end">#2</text>
+    <rect x="20" y="152" width="216" height="28" rx="7" fill="#2A2B31"/>
+    <text class="t txt" x="32" y="171">Armor Fix</text>
+    <text class="m mut" x="224" y="171" text-anchor="end">#1</text>
+    <text class="t" x="20" y="200" font-size="12" fill="#6E7380">Çakışmada büyük numara kazanır</text>
+  </g>
+  <path class="arr" d="M846 216h20m-5-5 5 5-5 5"/>
+
+  <!-- 4: game -->
+  <g transform="translate(876 108)">
+    <rect x=".5" y=".5" width="283" height="215" rx="12" fill="#2A211A" stroke="#D97724" stroke-opacity=".55"/>
+    <text class="t lbl" x="20" y="32">3 · DAĞITIM</text>
+    <text class="t ttl" x="20" y="56">Oyun klasörü</text>
+    <line x1="20" y1="74" x2="264" y2="74" stroke="#4A3626"/>
+    <text class="m hi" x="20" y="100">Skyrim Special Edition/</text>
+    <text class="m mut" x="20" y="124">└ Data/</text>
+    <text class="m" x="20" y="146"><tspan class="mut">  ├ </tspan><tspan class="hi">main.esp</tspan></text>
+    <text class="m mut" x="20" y="168">  └ Meshes/</text>
+    <text class="m" x="20" y="190"><tspan class="mut">    └ </tspan><tspan class="hi">armor.nif</tspan></text>
+    <text class="t" x="264" y="32" font-size="12" fill="#949BA4" text-anchor="end">kopya · hardlink</text>
   </g>
 
-  <!-- Arrow -->
-  <line x1="280" y1="150" x2="310" y2="150" stroke="#ecf0f1" stroke-width="2"/>
-  <polygon points="295,160 300,145 305,160" fill="#ecf0f1"/>
+  <!-- backup / purge -->
+  <path class="arr" d="M980 334v44m-5-5 5 5 5-5"/>
+  <text class="t" x="968" y="361" font-size="12" fill="#949BA4" text-anchor="end">ezilen dosya yedeklenir</text>
+  <path class="arr" d="M1056 378v-44m-5 5 5-5 5 5" stroke-dasharray="4 4"/>
+  <text class="t" x="1068" y="361" font-size="12" fill="#949BA4">Purge geri koyar</text>
 
-  <!-- Step 2: Staging -->
-  <g transform="translate(130, 170)">
-    <rect width="300" height="110" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
-    <text x="150" y="22" text-anchor="middle" fill="#ecf0f1" font-family="Arial, sans-serif" font-size="13" font-weight="bold">📂 .modkit/staging/</text>
-    <rect x="30" y="40" width="70" height="25" rx="4" fill="#e94560"/>
-    <text x="65" y="57" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="10">Game A</text>
-    <rect x="30" y="72" width="70" height="25" rx="4" fill="#e94560"/>
-    <text x="65" y="89" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="10">Game B</text>
+  <g transform="translate(876 388)">
+    <rect class="card" x=".5" y=".5" width="283" height="51" rx="12"/>
+    <text class="m hi" x="20" y="31">.modkit/originals/</text>
+    <text class="t" x="264" y="31" font-size="12" fill="#6E7380" text-anchor="end">orijinaller</text>
   </g>
 
-  <!-- Arrow -->
-  <line x1="380" y1="245" x2="410" y2="245" stroke="#ecf0f1" stroke-width="2"/>
-  <polygon points="395,255 400,240 405,255" fill="#ecf0f1"/>
-
-  <!-- Step 3: Smart placement analysis -->
-  <g transform="translate(420, 170)">
-    <rect width="260" height="80" rx="8" fill="#e67e22"/>
-    <text x="130" y="45" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">🔍 Smart Placement</text>
-    <line x1="35" y1="60" x2="65" y2="60" stroke="#ecf0f1" stroke-width="1.5"/>
-    <polygon points="48,70 53,55 58,70" fill="#ecf0f1"/>
-    <text x="70" y="65" font-family="Arial, sans-serif" font-size="9">Strip wrappers</text>
-    <line x1="90" y1="60" x2="120" y2="60" stroke="#ecf0f1" stroke-width="1.5"/>
-    <polygon points="103,70 108,55 113,70" fill="#ecf0f1"/>
-    <text x="125" y="65" font-family="Arial, sans-serif" font-size="9">Fill missing parents</text>
-    <line x1="145" y1="60" x2="175" y2="60" stroke="#ecf0f1" stroke-width="1.5"/>
-    <polygon points="158,70 163,55 168,70" fill="#ecf0f1"/>
-    <text x="180" y="65" font-family="Arial, sans-serif" font-size="9">Route by extension</text>
-  </g>
-
-  <!-- Arrow -->
-  <line x1="640" y1="230" x2="670" y2="230" stroke="#ecf0f1" stroke-width="2"/>
-  <polygon points="655,240 660,225 665,240" fill="#ecf0f1"/>
-
-  <!-- Step 4: Install plan preview -->
-  <g transform="translate(50, 280)">
-    <rect width="600" height="40" rx="8" fill="#27ae60"/>
-    <text x="300" y="31" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">👁️  Install Plan Preview</text>
-    <rect x="80" y="5" width="60" height="30" rx="4" fill="#9b59b6"/>
-    <text x="110" y="20" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="8">Data/main.esm</text>
-    <rect x="175" y="5" width="60" height="30" rx="4" fill="#e94560"/>
-    <text x="205" y="20" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="8">Data/Meshes/armor.nif</text>
-    <rect x="270" y="5" width="60" height="30" rx="4" fill="#f39c12"/>
-    <text x="300" y="20" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="8">Data/SKSE/Plugins/sk64.dll</text>
-  </g>
-
-  <!-- Arrow -->
-  <line x1="255" y1="320" x2="285" y2="320" stroke="#ecf0f1" stroke-width="2"/>
-  <polygon points="270,330 275,315 280,330" fill="#ecf0f1"/>
-
-  <!-- Step 5: Deploy -->
-  <g transform="translate(295, 170)">
-    <rect width="260" height="110" rx="8" fill="#2ecc71"/>
-    <text x="130" y="22" text-anchor="middle" fill="#ecf0f1" font-family="Arial, sans-serif" font-size="13" font-weight="bold">🚀 Deploy</text>
-    <rect x="35" y="45" width="80" height="60" rx="4" fill="#27ae60"/>
-    <text x="75" y="70" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="9">Hardlink</text>
-    <line x1="35" y1="85" x2="115" y2="85" stroke="#ecf0f1" stroke-width="1"/>
-    <polygon points="35,85 40,75 45,85 55,85 60,75 60,95 55,105 40,105 35,95" fill="#ecf0f1"/>
-    <text x="75" y="105" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="8">(zero space)</text>
-    <line x1="45" y1="92" x2="60" y2="92" stroke="#ecf0f1" stroke-width="1"/>
-    <polygon points="37,96 42,88 47,96" fill="#ecf0f1"/>
-  </g>
-
+  <text class="t" x="40" y="420" font-size="13" fill="#949BA4">Oyun klasörüne, <tspan fill="#F0F2F5" font-weight="600">Dağıt</tspan> diyene kadar dokunulmaz.</text>
+  <text class="t" x="40" y="442" font-size="13" fill="#949BA4">Modu kapatmak veya silmek orijinal dosyayı geri getirir.</text>
 </svg>
