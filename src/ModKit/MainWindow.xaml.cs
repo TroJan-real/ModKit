@@ -342,6 +342,7 @@ public partial class MainWindow : Window
         NavGameMods.Tag = tab == "Mods" ? "Active" : null;
         NavGameConflicts.Tag = tab == "Conflicts" ? "Active" : null;
         NavGameFiles.Tag = tab == "Files" ? "Active" : null;
+        NavGameHealth.Tag = tab == "Health" ? "Active" : null;
         NavGameSettings.Tag = tab == "GameSettings" ? "Active" : null;
 
         RefreshActiveGameWorkspace();
@@ -360,6 +361,9 @@ public partial class MainWindow : Window
             case "GameSettings":
                 AnimateViewIn(ViewGameSettings);
                 break;
+            case "Health":
+                AnimateViewIn(ViewGameHealth);
+                break;
             default:
                 AnimateViewIn(ViewGameMods);
                 break;
@@ -376,6 +380,7 @@ public partial class MainWindow : Window
         ViewGameConflicts.Visibility = Visibility.Collapsed;
         ViewGameFiles.Visibility = Visibility.Collapsed;
         ViewGameSettings.Visibility = Visibility.Collapsed;
+        ViewGameHealth.Visibility = Visibility.Collapsed;
     }
 
     // ---------- Games & Rail ----------
@@ -783,6 +788,7 @@ public partial class MainWindow : Window
                 ExternalModsPanel.Visibility = found.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
                 ExternalModBadge.Visibility = found.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
                 TxtExternalBadgeCount.Text = found.Count.ToString();
+                _hExternal = found.Count; UpdateHealth();
                 int vortexCount = found.Count(m => m.IsManagedElsewhere);
                 TxtExternalModsTitle.Text = vortexCount > 0
                     ? L.F("Oyun Klasöründe Bulunan Mevcut Modlar ({0})  •  Vortex: {1}", found.Count, vortexCount)
@@ -945,6 +951,7 @@ public partial class MainWindow : Window
         NavGameConflicts.Visibility = conflicts.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         ConflictBadge.Visibility = conflicts.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         TxtConflictCount.Text = conflicts.Count.ToString();
+        _hConflicts = conflicts.Count; UpdateHealth();
 
         var conflictModNames = new HashSet<string>(conflicts.SelectMany(c => c.Mods), StringComparer.OrdinalIgnoreCase);
         var filter = TxtModFilter.Text.Trim();
@@ -1145,9 +1152,52 @@ public partial class MainWindow : Window
             if (id != _depsId || !IsStillActive(game)) return;
             var missing = t.IsCompletedSuccessfully ? t.Result : [];
             DepsList.ItemsSource = missing;
-            DepsPanel.Visibility = missing.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            TxtDepsTitle.Text = L.F("Eksik gereksinimler ({0})", missing.Count);
+            TxtDepsNone.Visibility = missing.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            TxtDepsTitle.Visibility = missing.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            _hDeps = missing.Count; UpdateHealth();
         }, TaskScheduler.FromCurrentSynchronizationContext());
+        RefreshHealthFrameworks();
+    }
+
+    // ---------- Saglik raporu: altyapilar, eksik gereksinimler, cakismalar, ModKit disi modlar ----------
+    private int _hDeps, _hConflicts, _hExternal;
+    private List<FrameworkNeed>? _hFw;
+    private int _hFwId;
+    public record HealthItem(string Icon, Brush Color, string Name, string Status);
+    static readonly Brush HealthOk = Frozen(0x3F, 0xB9, 0x50), HealthOptional = Frozen(0x8B, 0x94, 0x9E), HealthBad = Frozen(0xF8, 0x51, 0x49);
+    static Brush Frozen(byte r, byte g, byte b) { var x = new SolidColorBrush(Color.FromRgb(r, g, b)); x.Freeze(); return x; }
+
+    private void RefreshHealthFrameworks()
+    {
+        var game = _activeGame;
+        if (game == null) return;
+        int id = ++_hFwId;
+        Task.Run(() => Frameworks.NeedsFor(game.Profile.Name, game.Profile.SteamAppId, game.GameRoot)).ContinueWith(t =>
+        {
+            if (id != _hFwId || !IsStillActive(game)) return;
+            _hFw = t.IsCompletedSuccessfully ? t.Result : [];
+            HealthFrameworks.ItemsSource = _hFw.Select(n => n.Installed ? new HealthItem("✓", HealthOk, n.Def.Name, L.T("Kurulu"))
+                : n.Optional ? new HealthItem("○", HealthOptional, n.Def.Name, L.T("Kurulu değil · isteğe bağlı"))
+                : new HealthItem("✕", HealthBad, n.Def.Name, L.T("Kurulu değil · modlar için gerekli"))).ToList();
+            TxtHealthFwNone.Visibility = _hFw.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            UpdateHealth();
+        }, TaskScheduler.FromCurrentSynchronizationContext());
+    }
+
+    private void UpdateHealth()
+    {
+        int problems = (_hFw?.Count(n => !n.Optional && !n.Installed) ?? 0) + _hDeps;
+        HealthBadge.Visibility = problems > 0 ? Visibility.Visible : Visibility.Collapsed;
+        TxtHealthCount.Text = problems.ToString();
+        TxtHealthSummary.Text = problems == 0
+            ? L.T("✓ Sorun bulunmadı: modların çalışması için gereken her şey yerinde görünüyor.")
+            : L.F("{0} sorun var. Aşağıda ✕ ile işaretli maddeleri çöz.", problems);
+        TxtHealthConflicts.Text = _hConflicts == 0
+            ? L.T("✓ Çakışma yok.")
+            : L.F("{0} dosyayı birden fazla mod değiştiriyor. Sıra numarası büyük olan mod kazanır; çoğu zaman sorun değildir.", _hConflicts);
+        TxtHealthExternal.Text = _hExternal == 0
+            ? L.T("✓ ModKit dışında kurulmuş mod bulunmadı.")
+            : L.F("Oyun klasöründe ModKit'in yönetmediği {0} mod var. Modlar sayfasından ModKit'e aktarabilirsin.", _hExternal);
     }
 
     private void OpenDependencyUrl_Click(object sender, RoutedEventArgs e)
@@ -1584,6 +1634,7 @@ public partial class MainWindow : Window
         if (dlg.AnyInstalled)
         {
             Log(L.F("Kütüphane kuruldu: {0}", game.Profile.Name));
+            RefreshHealthFrameworks();
             ScanExternalModsAsync();
         }
     }

@@ -92,6 +92,57 @@ public static class LayoutAnalyzer
             }
         }
 
+        // Exe'nin yanina giden dosyalar: proxy DLL'ler (UE4SS dwmapi.dll, ASI yukleyici dinput8.dll, ReShade/ENB d3d11.dll...)
+        // ve ue4ss klasoru. Bulunduklari klasor oyunun exe klasorune eslenir (Unreal: <Proje>/Binaries/Win64).
+        string? exeDir = null;
+        {
+            var anchors = files.Select(f => ExeAnchor(f.Segs)).OfType<string[]>()
+                               .DistinctBy(a => string.Join('/', a), StringComparer.OrdinalIgnoreCase).OrderBy(a => a.Length).ToList();
+            if (anchors.Count > 0)
+            {
+                exeDir = ExeDir(root, profile);
+                var anchored = files.Where(f => anchors.Any(a => Under(f.Segs, a))).ToList();
+                foreach (var (entry, segs) in anchored)
+                {
+                    var rest = segs[anchors.First(a => Under(segs, a)).Length..];
+                    var rule = rest.Length == 1 && !ProxyDlls.Contains(rest[0]) ? FindRule(profile, rest[0]) : null;
+                    if (rest.Length == 1 && rule == null && IsDoc(rest[0])) { plan.Skipped.Add(entry); continue; }
+                    overlay.Add(new(entry, rule != null ? Join(ResolveRel(root, rule.Target), rest[0]) : Join(exeDir, string.Join('/', rest))));
+                }
+                files.RemoveAll(anchored.Contains);
+                plan.Notes.Add(L.F("Mod yükleyici / DLL dosyaları oyunun exe klasörüne kurulacak: {0}", exeDir == "" ? L.T("(oyun kökü)") : exeDir));
+            }
+        }
+
+        // UE4SS script modu (<Ad>/Scripts/main.lua ya da <Ad>/dlls/main.dll): <exe klasoru>/ue4ss/Mods/<Ad>/
+        {
+            var roots = files.Select(f => f.Segs.Length >= 3 && (f.Segs[^2].Equals("Scripts", Oic) && f.Segs[^1].Equals("main.lua", Oic)
+                                                               || f.Segs[^2].Equals("dlls", Oic) && f.Segs[^1].Equals("main.dll", Oic))
+                                          ? f.Segs[..^2] : null).OfType<string[]>()
+                             .DistinctBy(a => string.Join('/', a), StringComparer.OrdinalIgnoreCase).ToList();
+            if (roots.Count > 0)
+            {
+                exeDir ??= ExeDir(root, profile);
+                var modsDir = !Directory.Exists(Path.Combine(root, exeDir, "ue4ss")) && Directory.Exists(Path.Combine(root, exeDir, "Mods"))
+                    ? Join(exeDir, "Mods") : Join(exeDir, "ue4ss/Mods"); // UE4SS 3.x: ue4ss/Mods, eskiler: Mods
+                var moved = files.Where(f => roots.Any(r => Under(f.Segs, r))).ToList();
+                foreach (var (entry, segs) in moved)
+                {
+                    var r = roots.First(x => Under(segs, x));
+                    overlay.Add(new(entry, Join(modsDir, string.Join('/', segs[(r.Length - 1)..]))));
+                }
+                files.RemoveAll(moved.Contains);
+                plan.Notes.Add(L.F("UE4SS script modu: {0}", string.Join(", ", roots.Select(r => Join(modsDir, r[^1])).Take(6))));
+            }
+        }
+
+        if (files.Count == 0)
+        {   // her sey bilinen yerlere gitti
+            plan.Files.AddRange(overlay);
+            plan.Confidence = 1;
+            return plan;
+        }
+
         var mf = ResolveRel(root, profile.ModFolder);
         if (TryPlanPackages(plan, files, overlay, mf)) return plan;
 
@@ -200,8 +251,6 @@ public static class LayoutAnalyzer
             }
         if (roots.Count == 0) return false;
 
-        static bool Under(string[] segs, string[] r) =>
-            segs.Length > r.Length && r.Select((x, k) => x.Equals(segs[k], Oic)).All(b => b);
         // ic ice paketlerde en distaki gecerli
         roots = roots.Where(r => !roots.Any(o => o.Length < r.Length && Under(r, o)))
                      .DistinctBy(r => string.Join('/', r), StringComparer.OrdinalIgnoreCase).ToList();
@@ -270,6 +319,64 @@ public static class LayoutAnalyzer
     static bool IsJunk(string e) =>
         e.StartsWith("__MACOSX/", Oic) ||
         e.EndsWith(".DS_Store", Oic) || e.EndsWith("Thumbs.db", Oic) || e.EndsWith("desktop.ini", Oic);
+
+    static bool Under(string[] segs, string[] r) =>
+        segs.Length > r.Length && r.Select((x, k) => x.Equals(segs[k], Oic)).All(b => b);
+
+    // Oyunun exe'si yanina konan "proxy" DLL'ler: oyun bunlari sistem DLL'i sanip yukler, mod yukleyicileri boyle calisir.
+    static readonly HashSet<string> ProxyDlls = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "dwmapi.dll", "winhttp.dll", "version.dll", "dinput8.dll", "dxgi.dll", "d3d9.dll", "d3d11.dll", "d3d12.dll",
+        "xinput1_3.dll", "xinput1_4.dll", "winmm.dll", "dsound.dll"
+    };
+
+    /// <summary>Dosya exe klasorune ait bir yukleyicinin parcasiysa, zip'te exe klasorune denk gelen yol (en fazla bir sarmalayici klasor).</summary>
+    static string[]? ExeAnchor(string[] segs)
+    {
+        if (segs.Length <= 2 && ProxyDlls.Contains(segs[^1])) return segs[..^1];
+        for (int i = 0; i <= 1 && i + 1 < segs.Length; i++)
+            if (segs[i].Equals("ue4ss", Oic) && (segs[i + 1].Equals("UE4SS.dll", Oic) || segs[i + 1].Equals("UE4SS-settings.ini", Oic)))
+                return segs[..i];
+        return null;
+    }
+
+    /// <summary>Oyun exe'sinin klasoru (koke gore). Unreal'da *-Shipping.exe <Proje>/Binaries/Win64 icindedir; bulunamazsa kok.</summary>
+    static string ExeDir(string root, GameProfile p)
+    {
+        foreach (var exe in p.Exe.Select(Path.GetFileName).OfType<string>().Where(n => n != "").OrderBy(n => n.Contains("Shipping", Oic) ? 0 : 1))
+            if (FindFile(root, exe) is { } hit)
+            {
+                var d = Norm(Path.GetRelativePath(root, Path.GetDirectoryName(hit)!));
+                return d == "." ? "" : d;
+            }
+        var bw = ResolveRel(root, "Binaries/Win64");
+        return Directory.Exists(Path.Combine(root, bw)) ? bw : "";
+    }
+
+    static string? FindFile(string root, string name)
+    {
+        // ponytail: en fazla 4 seviye / 400 klasor; oyun verisi (Content, Engine...) atlanir
+        var queue = new Queue<(string Dir, int Depth)>([(root, 0)]);
+        int seen = 0;
+        while (queue.Count > 0 && seen++ < 400)
+        {
+            var (dir, depth) = queue.Dequeue();
+            try
+            {
+                var f = Path.Combine(dir, name);
+                if (File.Exists(f)) return f;
+                if (depth < 4)
+                    foreach (var sub in Directory.EnumerateDirectories(dir))
+                    {
+                        var n = Path.GetFileName(sub);
+                        if (!n.StartsWith('.') && !n.Equals("Content", Oic) && !n.Equals("Engine", Oic) && !n.Equals("Saved", Oic))
+                            queue.Enqueue((sub, depth + 1));
+                    }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+        return null;
+    }
 
     static string Norm(string s) => s.Replace('\\', '/').Trim('/');
     static string Join(string a, string b) => a == "" ? b : a.TrimEnd('/') + "/" + b;

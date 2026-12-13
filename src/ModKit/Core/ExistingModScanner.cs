@@ -56,6 +56,8 @@ public static class ExistingModScanner
         ".archive", ".lua", ".json", ".xml", ".mod", ".vdf", ".jar", ".zip"
     };
 
+    static readonly HashSet<string> UnrealPakParts = new(StringComparer.OrdinalIgnoreCase) { ".pak", ".utoc", ".ucas", ".sig" };
+
     static readonly Regex VanillaChunk = new(@"^(pakchunk|Skyrim - |Fallout4 - |Starfield - |Oblivion - |ccBGSSSE|ccQDRSSE|basegame_)", RegexOptions.IgnoreCase);
 
     public static List<DetectedExternalMod> Scan(string gameRoot, GameProfile profile, GameState state,
@@ -164,9 +166,18 @@ public static class ExistingModScanner
                 if (isGenericDataDir && !ModFileExtensions.Contains(ext)) continue;
                 if (!seenRelFiles.Add(rel)) continue;
 
+                // Unreal: ayni adli .pak/.utoc/.ucas/.sig dosyalari tek moddur
+                var stem = Path.GetFileNameWithoutExtension(fileName);
+                var group = UnrealPakParts.Contains(ext)
+                    ? results.FirstOrDefault(m => m.RelativeFiles.Count > 0 && UnrealPakParts.Contains(Path.GetExtension(m.RelativeFiles[0]))
+                        && Path.GetDirectoryName(m.RelativeFiles[0]) == Path.GetDirectoryName(rel)
+                        && Path.GetFileNameWithoutExtension(m.RelativeFiles[0]).Equals(stem, StringComparison.OrdinalIgnoreCase))
+                    : null;
+                if (group != null) { group.RelativeFiles.Add(rel); group.TotalBytes += SafeFileLength(file); continue; }
+
                 results.Add(new DetectedExternalMod
                 {
-                    Name = SanitizeName(Path.GetFileNameWithoutExtension(fileName)),
+                    Name = SanitizeName(stem),
                     LocationLabel = rel,
                     RelativeFiles = [rel],
                     TotalBytes = SafeFileLength(file)

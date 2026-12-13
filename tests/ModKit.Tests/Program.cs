@@ -471,6 +471,42 @@ List<string> PackageTests(string work)
     void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
     try
     {
+        // Mod yukleyici (UE4SS) ve script modlari exe klasorune gider, pak klasorune degil
+        var ug = Path.Combine(work, "plan-ue");
+        File.WriteAllText(Touch(Path.Combine(ug, "PUKEY", "Binaries", "Win64", "PUKEY-Win64-Shipping.exe")), "x");
+        File.WriteAllText(Touch(Path.Combine(ug, "PUKEY", "Content", "Paks", "pakchunk0-Windows.pak")), "x");
+        File.WriteAllText(Touch(Path.Combine(ug, "PUKEY.exe")), "x");
+        var uprof = new GameProfile { Name = "UE", Exe = ["PUKEY-Win64-Shipping.exe"], ModFolder = "Content/Paks/~mods",
+            Rules = [new() { Ext = [".pak", ".utoc", ".ucas"], Target = "Content/Paks/~mods" }] };
+        var bundle = LayoutAnalyzer.Analyze(ug, uprof, ["dwmapi.dll", "ue4ss/UE4SS.dll", "ue4ss/UE4SS-settings.ini", "ue4ss/LICENSE",
+            "ue4ss/Mods/mods.txt", "ue4ss/Mods/LastCall/Scripts/main.lua", "LastCall_P.pak", "README.txt"]);
+        string? D(InstallPlan pl, string e) => pl.Files.FirstOrDefault(f => f.Entry == e)?.Dest;
+        Check(D(bundle, "dwmapi.dll") == "PUKEY/Binaries/Win64/dwmapi.dll" && D(bundle, "ue4ss/Mods/LastCall/Scripts/main.lua") == "PUKEY/Binaries/Win64/ue4ss/Mods/LastCall/Scripts/main.lua"
+              && D(bundle, "LastCall_P.pak") == "PUKEY/Content/Paks/~mods/LastCall_P.pak" && bundle.Confidence == 1 && !bundle.Files.Any(f => f.Entry == "README.txt"),
+            "plan: UE4SS'li paket exe klasorune (Binaries/Win64), pak ~mods'a");
+        var wrapped = LayoutAnalyzer.Analyze(ug, uprof, ["Last Call/dwmapi.dll", "Last Call/ue4ss/UE4SS.dll", "Last Call/ue4ss/Mods/LastCall/Scripts/main.lua"]);
+        Check(D(wrapped, "Last Call/ue4ss/UE4SS.dll") == "PUKEY/Binaries/Win64/ue4ss/UE4SS.dll", "plan: sarmalayici klasorlu UE4SS paketi de exe klasorune");
+        var script = LayoutAnalyzer.Analyze(ug, uprof, ["LastCall/Scripts/main.lua", "LastCall/enabled.txt"]);
+        Check(D(script, "LastCall/Scripts/main.lua") == "PUKEY/Binaries/Win64/ue4ss/Mods/LastCall/Scripts/main.lua" && D(script, "LastCall/enabled.txt") == "PUKEY/Binaries/Win64/ue4ss/Mods/LastCall/enabled.txt",
+            "plan: tek basina UE4SS script modu ue4ss/Mods/<ad>/ altina");
+        var enb = Path.Combine(work, "plan-enb");
+        File.WriteAllText(Touch(Path.Combine(enb, "SkyrimSE.exe")), "x");
+        Directory.CreateDirectory(Path.Combine(enb, "Data"));
+        var eplan = LayoutAnalyzer.Analyze(enb, new GameProfile { Name = "S", Exe = ["SkyrimSE.exe"], ModFolder = "Data" }, ["ENB/d3d11.dll", "ENB/enbseries.ini", "ENB/enbseries/a.fx"]);
+        Check(D(eplan, "ENB/d3d11.dll") == "d3d11.dll" && D(eplan, "ENB/enbseries/a.fx") == "enbseries/a.fx", "plan: ENB/ReShade gibi proxy DLL'ler exe yanina (Data'ya degil)");
+
+        // Elle ~mods'a konan Unreal modu: ayni adli .pak/.utoc/.ucas tek mod, adi dosya adi
+        var ue = Path.Combine(work, "ext-ue");
+        foreach (var f in new[] { "Cheat_P.pak", "Cheat_P.utoc", "Cheat_P.ucas", "Ceviri_P.pak" })
+            File.WriteAllText(Touch(Path.Combine(ue, "Game", "Content", "Paks", "~mods", f)), "x");
+        File.WriteAllText(Touch(Path.Combine(ue, "Game", "Content", "Paks", "pakchunk0-Windows.pak")), "oyun");
+        var found = ExistingModScanner.Scan(ue, new GameProfile { Name = "UE", ModFolder = "Content/Paks/~mods" }, new GameState());
+        Check(found.Count == 2 && found.Any(m => m.Name == "Cheat_P" && m.RelativeFiles.Count == 3) && found.Any(m => m.Name == "Ceviri_P" && m.RelativeFiles.Count == 1),
+            "harici: elle konan Unreal pak modu .pak/.utoc/.ucas tek mod olarak bulunur");
+    }
+    catch (Exception ex) { r.Add("HATA harici pak testi: " + ex.Message); }
+    try
+    {
         var rim = Path.Combine(work, "pkg-rim");
         File.WriteAllText(Touch(Path.Combine(rim, "RimWorldWin64.exe")), "x");
         File.WriteAllText(Touch(Path.Combine(rim, "Data", "Core", "About", "About.xml")), "core");

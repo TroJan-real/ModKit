@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.9 - sağlık raporu, mod yükleyiciler doğru yere
+- **Sağlık Raporu:** Her oyunun sol menüsünde yeni bölüm: mod altyapıları (kurulu / isteğe bağlı / eksik), eksik mod gereksinimleri, çakışmalar ve ModKit dışında kurulmuş modlar tek sayfada. Sorun varsa menüde sayı çıkar. Mod listesinin üstündeki sarı uyarı kutusu kaldırıldı.
+- **Mod yükleyiciler doğru yere kuruluyor:** UE4SS (`dwmapi.dll`, `ue4ss/`), ASI yükleyici, ReShade/ENB gibi oyunun exe'sinin yanına giden dosyalar artık exe klasörüne kurulur (Unreal oyunlarında `<Proje>/Binaries/Win64`). Önceden hepsi profildeki mod klasörüne (ör. `Content/Paks/~mods`) düşük güvenle yığılıyordu. Tek başına UE4SS script modları (`<Ad>/Scripts/main.lua`) `ue4ss/Mods/<Ad>/` altına gider.
+- **Elle konan Unreal modları:** Oyun klasöründe bulunan aynı adlı `.pak/.utoc/.ucas` dosyaları artık tek mod olarak listelenir (önceden üç ayrı mod görünüyordu).
+
 ## v0.7.8 - güncelleme indirme düzeltmesi
 - **Güncelleme yarıda kalmıyor:** Bazı internet bağlantıları GitHub'dan indirilen dosyayı birkaç MB'ta kesiyor; güncelleme "Unable to read data from the transport connection" hatasıyla duruyordu. İndirme artık koptuğu yerden devam ediyor (ilerleme olduğu sürece tekrar dener).
 
