@@ -38,7 +38,7 @@ public static class ArchiveConverter
                 count++;
             }
 
-            if (count == 0) throw new InvalidOperationException("Arşivin içinde dosya bulunamadı.");
+            if (count == 0) throw new InvalidOperationException(L.T("Arşivin içinde dosya bulunamadı."));
             return tmp;
         }
         catch (Exception ex)
@@ -46,7 +46,7 @@ public static class ArchiveConverter
             try { File.Delete(tmp); } catch (IOException) { }
             if (ex is InvalidOperationException) throw;
             throw new InvalidOperationException(
-                $"Arşiv açılamadı ({Path.GetFileName(archivePath)}): {ex.Message}. Şifreli veya bozuk olabilir.", ex);
+                L.F("Arşiv açılamadı ({0}): {1}. Şifreli veya bozuk olabilir.", Path.GetFileName(archivePath), ex.Message), ex);
         }
     }
 }

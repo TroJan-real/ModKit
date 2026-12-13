@@ -47,6 +47,13 @@ Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs cr
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: desktopicon
 
+[Registry]
+; Sitedeki "ModKit ile kur" dugmesi: modkit://install?mod=..&file=.. (HKCU: yonetici izni gerekmez)
+Root: HKA; Subkey: "Software\Classes\modkit"; ValueType: string; ValueName: ""; ValueData: "URL:ModKit"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\modkit"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\modkit\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExe},0"
+Root: HKA; Subkey: "Software\Classes\modkit\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExe}"" ""%1"""
+
 [Run]
 Filename: "{app}\{#MyAppExe}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
 

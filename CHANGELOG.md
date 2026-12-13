@@ -1,6 +1,10 @@
 # Changelog
 
 ## Sonraki sürüm
+- **Diller:** Arayüz artık Türkçe, English, Deutsch, Русский ve Español. Ayarlar → Görünüm → Dil; boşken Windows'un dili kullanılır (desteklenmiyorsa İngilizce). Dil değişince ModKit yeniden başlar.
+- **ModKit hesabı:** Ayarlar → Hesap'tan sitedeki hesapla giriş yapılır. Şifre saklanmaz; sadece Windows (DPAPI) ile şifrelenmiş bir oturum anahtarı `%APPDATA%\ModKit\account.dat`'ta tutulur. Çıkışta sunucudaki oturum da kapanır. ModKit hesapsız da tam çalışır.
+- **Topluluk modları:** Oyunun mod sayfasındaki yeni düğme, o oyunun sitedeki modlarını tarayıcıda açar.
+- **ModKit ile kur:** Sitedeki "ModKit ile kur" düğmesi modu indirip doğrudan kurar (önce sorar; dosyanın SHA-256 özeti doğrulanır, açık ModKit varsa ona iletilir).
 - **RimWorld mod kurulumu düzeltildi:** Zip'ten kurulan RimWorld modları `Mods/<mod>/` yerine oyunun `Data/Core` klasörüne kuruluyordu (oradaki `About`, `Defs`, `Textures` klasörleriyle eşleşiyordu). Kendi başına paket olan modlar (RimWorld `About/About.xml`, SMAPI `manifest.json`) artık doğrudan mod klasörüne kendi adıyla kurulur; tek zip'te birden fazla paket de desteklenir.
 
 ## v0.7.6 - güncelleme bildirimi

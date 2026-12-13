@@ -13,7 +13,7 @@ namespace ModKit;
 public class NeedRow : INotifyPropertyChanged
 {
     public FrameworkNeed Need { get; }
-    public NeedRow(FrameworkNeed n) { Need = n; _selected = n.Selected; _status = n.Installed ? "✔ Zaten kurulu" : ""; _brush = Ok; }
+    public NeedRow(FrameworkNeed n) { Need = n; _selected = n.Selected; _status = n.Installed ? L.T("✔ Zaten kurulu") : ""; _brush = Ok; }
 
     static readonly Brush Ok = new SolidColorBrush(Color.FromRgb(0x4C, 0xAF, 0x50));
     static readonly Brush Err = new SolidColorBrush(Color.FromRgb(0xE5, 0x53, 0x4B));
@@ -25,7 +25,7 @@ public class NeedRow : INotifyPropertyChanged
     public string Title => Need.Def.Name;
     public string Description => Need.Def.Description;
     public string Extra => string.Join("  •  ", new[] { Need.Note, Need.Def.Notes }.Where(x => !string.IsNullOrWhiteSpace(x)));
-    public string Badge => Need.Optional ? "isteğe bağlı" : (Need.Def.Verified ? "" : "doğrulanmadı");
+    public string Badge => Need.Optional ? L.T("isteğe bağlı") : (Need.Def.Verified ? "" : L.T("doğrulanmadı"));
     public string Status { get => _status; set { _status = value; P(nameof(Status)); } }
     public Brush StatusBrush { get => _brush; set { _brush = value; P(nameof(StatusBrush)); } }
     public void SetOk(string m) { StatusBrush = Ok; Status = "✔ " + m; }
@@ -57,10 +57,10 @@ public partial class FrameworkWindow : Window
 
         int req = needs.Count(n => !n.Optional && !n.Installed);
         TxtTitle.Text = req > 0
-            ? $"{gameName} için gerekli kütüphane{(req > 1 ? "ler" : "")} indirilecek"
-            : $"{gameName} için isteğe bağlı kütüphaneler";
-        TxtSub.Text = "Bu oyunu modlamak için aşağıdakiler gerekir. Tamam'a basınca kütüphanemizden indirilip oyun klasörüne kurulur; istediğin zaman geri alabilirsin.";
-        if (!needs.Any(n => n.Selected)) BtnOk.Content = "Kapat";
+            ? (req > 1 ? L.F("{0} için gerekli kütüphaneler indirilecek", gameName) : L.F("{0} için gerekli kütüphane indirilecek", gameName))
+            : L.F("{0} için isteğe bağlı kütüphaneler", gameName);
+        TxtSub.Text = L.T("Bu oyunu modlamak için aşağıdakiler gerekir. Tamam'a basınca kütüphanemizden indirilip oyun klasörüne kurulur; istediğin zaman geri alabilirsin.");
+        if (!needs.Any(n => n.Selected)) BtnOk.Content = L.T("Kapat");
     }
 
     async void Ok_Click(object sender, RoutedEventArgs e)
@@ -73,7 +73,7 @@ public partial class FrameworkWindow : Window
         int failed = 0;
         foreach (var row in todo)
         {
-            row.SetBusy("İndiriliyor...");
+            row.SetBusy(L.T("İndiriliyor..."));
             Bar.Value = 0;
             var prog = new Progress<double>(v => Bar.Value = v);
             var (ok, msg) = await _mgr.InstallAsync(row.Need.Def, _root, _exe, prog, m => Dispatcher.Invoke(() => TxtLog.Text = m), _cts.Token);
@@ -82,13 +82,13 @@ public partial class FrameworkWindow : Window
             {
                 failed++; row.SetErr(msg);
                 var url = FrameworkManager.ManualUrl(row.Need.Def);
-                if (url != null && MessageBox.Show(this, $"{row.Title} otomatik indirilemedi.\n\nKaynak sayfasını açmak ister misin?", "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                if (url != null && MessageBox.Show(this, L.F("{0} otomatik indirilemedi.\n\nKaynak sayfasını açmak ister misin?", row.Title), "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                     try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
             }
         }
         _busy = false; BtnOk.IsEnabled = true; BtnLater.IsEnabled = true; Bar.Visibility = Visibility.Collapsed;
-        TxtLog.Text = failed == 0 ? "Hepsi hazır. Artık modlayabilirsin." : $"{failed} kütüphane kurulamadı. Detay yukarıda.";
-        BtnOk.Content = failed == 0 ? "Bitti" : "Tekrar Dene";
+        TxtLog.Text = failed == 0 ? L.T("Hepsi hazır. Artık modlayabilirsin.") : L.F("{0} kütüphane kurulamadı. Detay yukarıda.", failed);
+        BtnOk.Content = failed == 0 ? L.T("Bitti") : L.T("Tekrar Dene");
         if (failed == 0) { BtnOk.Click -= Ok_Click; BtnOk.Click += (_, _) => DialogResult = true; }
     }
 

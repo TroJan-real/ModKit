@@ -49,7 +49,7 @@ public static class LayoutAnalyzer
         }
         if (files.Count == 0)
         {
-            plan.Notes.Add("Zip'te kurulabilir dosya yok.");
+            plan.Notes.Add(L.T("Zip'te kurulabilir dosya yok."));
             plan.NeedsChoice = true;
             return plan;
         }
@@ -57,7 +57,7 @@ public static class LayoutAnalyzer
         if (files.Any(f => f.Entry.EndsWith("fomod/ModuleConfig.xml", Oic)))
         {
             plan.NeedsChoice = true;
-            plan.Notes.Add("FOMOD (seçenekli kurulum) var; seçenekleri otomatik seçemem.");
+            plan.Notes.Add(L.T("FOMOD (seçenekli kurulum) var; seçenekleri otomatik seçemem."));
         }
 
         if (files.Any(f => !(f.Segs.Length == 1 && IsDoc(f.Segs[0]))))
@@ -86,7 +86,7 @@ public static class LayoutAnalyzer
                 {
                     foreach (var item in files.Where(y => y.Segs.Length > 1 && y.Segs[0].Equals(dir, StringComparison.OrdinalIgnoreCase)))
                         overlay.Add(new PlannedFile(item.Entry, string.Join('/', item.Segs.Skip(1))));
-                    plan.Notes.Add($"\"{dir}\" klasörü mod altyapısı (BepInEx) içeriyor, oyun köküne kurulacak.");
+                    plan.Notes.Add(L.F("\"{0}\" klasörü mod altyapısı (BepInEx) içeriyor, oyun köküne kurulacak.", dir));
                 }
                 files.RemoveAll(x => x.Segs.Length > 1 && overlayDirs.Contains(x.Segs[0], StringComparer.OrdinalIgnoreCase));
             }
@@ -155,13 +155,13 @@ public static class LayoutAnalyzer
         if (plan.Files.Count == 0)
         {
             plan.NeedsChoice = true;
-            plan.Notes.Add("Kurulacak dosya kalmadı (sadece doküman?).");
+            plan.Notes.Add(L.T("Kurulacak dosya kalmadı (sadece doküman?)."));
             return plan;
         }
 
         if (best.Strip > 0)
-            plan.Notes.Add($"Wrapper klasör atlandı: {string.Join('/', files[0].Segs.Take(best.Strip))}");
-        plan.Notes.Add($"Hedef klasör: {(best.Base == "" ? "(oyun kökü)" : best.Base)}");
+            plan.Notes.Add(L.F("Wrapper klasör atlandı: {0}", string.Join('/', files[0].Segs.Take(best.Strip))));
+        plan.Notes.Add(L.F("Hedef klasör: {0}", (best.Base == "" ? L.T("(oyun kökü)") : best.Base)));
 
         var tops = files.Select(f => f.Segs.Skip(best.Strip).ToArray())
                         .Where(sg => sg.Length > 1).Select(sg => sg[0])
@@ -170,14 +170,14 @@ public static class LayoutAnalyzer
         if (!anyKnown && tops.Count >= 2 && tops.Any(t => OptionName.IsMatch(t)))
         {
             plan.NeedsChoice = true;
-            plan.Notes.Add($"Seçenek klasörleri gibi görünüyor, hepsini kurmak karışıklık yaratır: {string.Join(", ", tops.Take(6))}");
+            plan.Notes.Add(L.F("Seçenek klasörleri gibi görünüyor, hepsini kurmak karışıklık yaratır: {0}", string.Join(", ", tops.Take(6))));
         }
         else if (plan.Confidence < 0.15)
-            plan.Notes.Add("Güven düşük: oyunda eşleşen klasör bulunamadı, profildeki mod klasörü varsayıldı.");
+            plan.Notes.Add(L.T("Güven düşük: oyunda eşleşen klasör bulunamadı, profildeki mod klasörü varsayıldı."));
 
         if (files.Any(f => f.Segs.Length <= 2 &&
                            (f.Entry.EndsWith(".exe", Oic) || f.Entry.EndsWith(".msi", Oic))))
-            plan.Notes.Add("Zip içinde .exe/.msi var; bu mod değil, bir installer olabilir. Kontrol et.");
+            plan.Notes.Add(L.T("Zip içinde .exe/.msi var; bu mod değil, bir installer olabilir. Kontrol et."));
 
         return plan;
     }
@@ -216,7 +216,7 @@ public static class LayoutAnalyzer
         plan.Base = mf;
         plan.Strip = roots.Min(r => r.Length) - 1;
         plan.Confidence = 1;
-        plan.Notes.Add($"Mod paketi olarak kurulacak: {string.Join(", ", roots.Select(r => Join(mf, r[^1])).Take(6))}");
+        plan.Notes.Add(L.F("Mod paketi olarak kurulacak: {0}", string.Join(", ", roots.Select(r => Join(mf, r[^1])).Take(6))));
         return true;
     }
 

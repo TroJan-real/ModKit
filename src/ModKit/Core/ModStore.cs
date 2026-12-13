@@ -85,7 +85,7 @@ public sealed class ModStore
 
     static ModEntry Find(GameState st, string name) =>
         st.Mods.FirstOrDefault(m => m.Name.Equals(name, Cmp))
-        ?? throw new InvalidOperationException($"'{name}' kurulu değil.");
+        ?? throw new InvalidOperationException(L.F("'{0}' kurulu değil.", name));
 
     public IReadOnlyList<ModEntry> List() => Load().Mods;
 
@@ -130,15 +130,15 @@ public sealed class ModStore
     public void Add(string zipPath, string name, InstallPlan plan)
     {
         if (string.IsNullOrWhiteSpace(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || name.StartsWith('.'))
-            throw new ArgumentException("Mod adında geçersiz karakter var.");
+            throw new ArgumentException(L.T("Mod adında geçersiz karakter var."));
         if (plan.Unsafe.Count > 0)
-            throw new InvalidOperationException($"Güvensiz zip yolu engellendi: {plan.Unsafe[0]}");
+            throw new InvalidOperationException(L.F("Güvensiz zip yolu engellendi: {0}", plan.Unsafe[0]));
         if (plan.Files.Count == 0)
-            throw new InvalidOperationException("Zip'te kurulacak dosya yok.");
+            throw new InvalidOperationException(L.T("Zip'te kurulacak dosya yok."));
 
         var st = Load();
         if (st.Mods.Any(m => m.Name.Equals(name, Cmp)))
-            throw new InvalidOperationException($"'{name}' zaten kurulu. Önce kaldır.");
+            throw new InvalidOperationException(L.F("'{0}' zaten kurulu. Önce kaldır.", name));
 
         var stage = StagingDir(name);
         var stageFull = Path.GetFullPath(stage) + Sep;
@@ -149,9 +149,9 @@ public sealed class ModStore
         foreach (var dest in map.Values)
         {
             if (dest.Split('/')[0].Equals(".modkit", Cmp))
-                throw new InvalidOperationException($"Mod, yönetici klasörüne yazmaya çalışıyor: {dest}");
+                throw new InvalidOperationException(L.F("Mod, yönetici klasörüne yazmaya çalışıyor: {0}", dest));
             if (!Path.GetFullPath(Path.Combine(stage, dest)).StartsWith(stageFull, Cmp))
-                throw new InvalidOperationException($"Güvensiz hedef yol engellendi: {dest}");
+                throw new InvalidOperationException(L.F("Güvensiz hedef yol engellendi: {0}", dest));
         }
 
         try
@@ -180,7 +180,7 @@ public sealed class ModStore
     public DeployResult ImportExternalMod(string name, IEnumerable<string> relativeFiles, bool forceCopy = false)
     {
         if (string.IsNullOrWhiteSpace(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || name.StartsWith('.'))
-            throw new ArgumentException("Mod adında geçersiz karakter var.");
+            throw new ArgumentException(L.T("Mod adında geçersiz karakter var."));
 
         var st = Load();
         var uniqueName = name;
@@ -195,7 +195,7 @@ public sealed class ModStore
             .ToList();
 
         if (relList.Count == 0)
-            throw new InvalidOperationException("İçe aktarılacak dosya bulunamadı.");
+            throw new InvalidOperationException(L.T("İçe aktarılacak dosya bulunamadı."));
 
         var stage = StagingDir(uniqueName);
         var moved = new List<string>();
@@ -222,7 +222,7 @@ public sealed class ModStore
         }
 
         if (moved.Count == 0)
-            throw new InvalidOperationException("Dosyalar oyun klasöründe bulunamadı.");
+            throw new InvalidOperationException(L.T("Dosyalar oyun klasöründe bulunamadı."));
         return Deploy(forceCopy);
     }
 
@@ -258,10 +258,10 @@ public sealed class ModStore
     public void CreateProfile(string name)
     {
         name = name.Trim();
-        if (name.Length == 0 || name.Length > 40) throw new ArgumentException("Profil adı 1-40 karakter olmalı.");
+        if (name.Length == 0 || name.Length > 40) throw new ArgumentException(L.T("Profil adı 1-40 karakter olmalı."));
         var st = Load();
         Snapshot(st);
-        if (st.Profiles.Keys.Any(k => k.Equals(name, Cmp))) throw new InvalidOperationException($"'{name}' adında bir profil zaten var.");
+        if (st.Profiles.Keys.Any(k => k.Equals(name, Cmp))) throw new InvalidOperationException(L.F("'{0}' adında bir profil zaten var.", name));
         st.Profiles[name] = []; // yeni profil bos baslar: tum modlar kapali
         Save(st);
     }
@@ -270,7 +270,7 @@ public sealed class ModStore
     {
         var st = Load();
         if (name == st.ActiveProfile) return new DeployResult();
-        if (!st.Profiles.TryGetValue(name, out var on)) throw new InvalidOperationException($"'{name}' profili bulunamadı.");
+        if (!st.Profiles.TryGetValue(name, out var on)) throw new InvalidOperationException(L.F("'{0}' profili bulunamadı.", name));
         Snapshot(st);
         var set = new HashSet<string>(on, Cmpr);
         foreach (var m in st.Mods) m.Enabled = set.Contains(m.Name);
@@ -282,7 +282,7 @@ public sealed class ModStore
     public void DeleteProfile(string name)
     {
         var st = Load();
-        if (name == st.ActiveProfile) throw new InvalidOperationException("Kullanımdaki profil silinemez; önce başka profile geç.");
+        if (name == st.ActiveProfile) throw new InvalidOperationException(L.T("Kullanımdaki profil silinemez; önce başka profile geç."));
         st.Profiles.Remove(name);
         Save(st);
     }
@@ -363,7 +363,7 @@ public sealed class ModStore
         {
             if (st.Deployed.ContainsKey(dest)) continue;
             var src = Staged(mod, dest);
-            if (!File.Exists(src)) { res.Warnings.Add($"Staging dosyası yok: {mod}/{dest}"); continue; }
+            if (!File.Exists(src)) { res.Warnings.Add(L.F("Staging dosyası yok: {0}/{1}", mod, dest)); continue; }
 
             var dst = Abs(dest);
             if (File.Exists(dst))
@@ -377,7 +377,7 @@ public sealed class ModStore
                 }
                 else
                 {
-                    res.Warnings.Add($"Dışarıdan değiştirilmiş dosyanın üzerine yazıldı: {dest}");
+                    res.Warnings.Add(L.F("Dışarıdan değiştirilmiş dosyanın üzerine yazıldı: {0}", dest));
                     File.Delete(dst);
                 }
             }

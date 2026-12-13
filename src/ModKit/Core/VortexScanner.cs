@@ -142,7 +142,7 @@ public static class VortexScanner
             common = i;
             if (common == 0) break;
         }
-        return common == 0 ? "(oyun kökü)" : string.Join('/', first.Take(common));
+        return common == 0 ? L.T("(oyun kökü)") : string.Join('/', first.Take(common));
     }
 
     static long SafeLength(string path)

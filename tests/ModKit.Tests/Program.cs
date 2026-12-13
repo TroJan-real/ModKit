@@ -38,6 +38,9 @@ global.AddRange(DependencyTests(work));
 global.AddRange(RobustnessTests(work));
 global.AddRange(UpdateTests());
 global.AddRange(PackageTests(work));
+global.AddRange(LanguageTests());
+global.AddRange(await AccountTests(work));
+global.AddRange(await SiteLinkTests());
 
 // ---------- Veri tutarliligi ----------
 global.AddRange(DataTests(profilesDir, profiles));
@@ -281,6 +284,183 @@ List<string> CoreTests(string work)
         Check(ModStore.Plan(root, prof, zf).NeedsChoice, "FOMOD modda durup soruyor");
     }
     catch (Exception ex) { r.Add($"HATA Genel test çöktü: {ex.GetType().Name} {ex.Message}"); }
+    return r;
+}
+
+// modkit://install baglantisi: sadece iki pozitif sayi kabul edilir; dosya siteden iner ve ozeti dogrulanir.
+// Yerel sitede kayit bileti: robot dogrulamasi icin Turnstile test belirteci, e-posta kodu yerelde cevapta doner
+static async Task<string> SignupTicket(HttpClient http, string email, string ip)
+{
+    async Task<JsonElement> Post(string path, string json)
+    {
+        var req = new HttpRequestMessage(HttpMethod.Post, "http://127.0.0.1:8787" + path) { Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json") };
+        req.Headers.Add("CF-Connecting-IP", ip);
+        return JsonDocument.Parse(await (await http.SendAsync(req)).Content.ReadAsStringAsync()).RootElement.Clone();
+    }
+    var e = await Post("/api/register/email", $$"""{"email":"{{email}}","captcha":"XXXX.DUMMY.TOKEN.XXXX"}""");
+    if (e.TryGetProperty("ticket", out var t)) return t.GetString()!;
+    var code = e.GetProperty("dev_code").GetString();
+    return (await Post("/api/register/verify", $$"""{"email":"{{email}}","code":"{{code}}"}""")).GetProperty("ticket").GetString()!;
+}
+
+async Task<List<string>> SiteLinkTests()
+{
+    var r = new List<string>();
+    void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
+    Check(SiteMods.Parse("modkit://install?mod=12&file=34") == new SiteLink(12, 34), "site baglantisi: gecerli baglanti okunur");
+    var bad = new[] { "modkit://install?mod=12", "modkit://install?mod=-1&file=2", "modkit://install?mod=1&file=2&url=http://kotu.site",
+        "modkit://install?mod=1e3&file=2", "modkit://evil?mod=1&file=2", "http://install?mod=1&file=2", "modkit://install?mod=1&file=2%00",
+        "modkit://install?mod=1&file=" + new string('9', 300), "", null };
+    Check(bad.All(b => SiteMods.Parse(b) == null), "site baglantisi: eksik/fazla/negatif/baska adres reddedilir");
+    Check(SiteMods.SafeName("..\\..\\Windows\\evil.zip") == "evil.zip" && SiteMods.SafeName("a:b*?.zip").IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && SiteMods.SafeName("...") == "mod.zip",
+        "site baglantisi: indirilen dosya adi klasor disina cikamaz");
+
+    // iki kopya arasi: ikinci ModKit baglantiyi acik olana iletir
+    using var stop = new CancellationTokenSource();
+    var got = new TaskCompletionSource<SiteLink>();
+    SiteMods.Listen(l => got.TrySetResult(l), stop.Token);
+    await Task.Delay(300);
+    var sent = SiteMods.TrySendToRunning("modkit://install?mod=5&file=6");
+    var arrived = await Task.WhenAny(got.Task, Task.Delay(3000)) == got.Task ? got.Task.Result : null;
+    stop.Cancel();
+    Check(sent && arrived == new SiteLink(5, 6), "site baglantisi: acik ModKit'e iletilir");
+
+    using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+    bool up;
+    try { up = (await http.GetAsync("http://127.0.0.1:8787/api/me")).IsSuccessStatusCode; } catch { up = false; }
+    if (!up) { r.Add("OK   site baglantisi: yerel site kapali, indirme testi atlandi"); return r; }
+    var list = JsonDocument.Parse(await http.GetStringAsync("http://127.0.0.1:8787/api/mods?sort=new"));
+    var modId = list.RootElement.GetProperty("mods")[0].GetProperty("id").GetInt64();
+    var detail = JsonDocument.Parse(await http.GetStringAsync($"http://127.0.0.1:8787/api/mods/{modId}"));
+    var fileId = detail.RootElement.GetProperty("files")[0].GetProperty("id").GetInt64();
+    var mod = await SiteMods.GetAsync(new SiteLink(modId, fileId));
+    var path = await SiteMods.DownloadAsync(mod, null);
+    Check(File.Exists(path) && new FileInfo(path).Length == mod.File.Size && path.StartsWith(Path.Combine(Path.GetTempPath(), "ModKit", "downloads")),
+        "site baglantisi: dosya indirilir ve indirme klasorunde kalir");
+    string? err = null;
+    try { await SiteMods.DownloadAsync(mod with { File = mod.File with { Sha256 = new string('0', 64) } }, null); } catch (AccountException e) { err = e.Message; }
+    Check(err == "İndirilen dosya sitedekiyle aynı değil; kurulmadı.", "site baglantisi: ozet tutmazsa kurulmaz");
+    err = null;
+    try { await SiteMods.GetAsync(new SiteLink(modId, 999999999)); } catch (AccountException e) { err = e.Message; }
+    Check(err != null, "site baglantisi: baska moda ait dosya numarasi reddedilir");
+
+    // Yetiskin mod: girissiz uygulama anlasilir mesaj verir; giris + izinle iner
+    var who = "adult_" + Guid.NewGuid().ToString("N")[..8];
+    var ip = "10.78." + Random.Shared.Next(255) + "." + Random.Shared.Next(255);
+    async Task<JsonElement> Send(HttpMethod m, string path, HttpContent? body, string? bearer = null)
+    {
+        var req = new HttpRequestMessage(m, "http://127.0.0.1:8787" + path) { Content = body };
+        req.Headers.Add("CF-Connecting-IP", ip);
+        if (bearer != null) req.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", bearer);
+        var resp = await http.SendAsync(req);
+        return JsonDocument.Parse(await resp.Content.ReadAsStringAsync()).RootElement.Clone();
+    }
+    StringContent J(string json) => new(json, System.Text.Encoding.UTF8, "application/json");
+    var tk = await SignupTicket(http, who + "@ornek.com", ip);
+    await Send(HttpMethod.Post, "/api/register", J($$"""{"ticket":"{{tk}}","name":"{{who}}","password":"Yetiskin-Sifre-1","terms":true}"""));
+    var bearer = (await Send(HttpMethod.Post, "/api/token", J($$"""{"login":"{{who}}","password":"Yetiskin-Sifre-1","label":"test"}"""))).GetProperty("token").GetString();
+    var form = new MultipartFormDataContent();
+    foreach (var (k, v) in new[] { ("game", "Valheim"), ("title", "Yetiskin test modu"), ("summary", "Uygulama testi icin yetiskin mod."), ("category", "other"), ("adult", "on") }) form.Add(new StringContent(v), $"\"{k}\""); // .NET ad tirnaksiz yollar, Workers tirnak ister
+    form.Add(new ByteArrayContent([0x50, 0x4b, 0x05, 0x06, .. new byte[18]]), "\"file\"", "\"a.zip\"");
+    var upRes = await Send(HttpMethod.Post, "/api/mods", form, bearer);
+    if (!upRes.TryGetProperty("id", out var upId)) { r.Add("HATA site baglantisi: yetiskin test modu yuklenemedi: " + upRes); return r; }
+    var adultId = upId.GetInt64();
+    var adultFile = (await Send(HttpMethod.Get, $"/api/mods/{adultId}", null, bearer)).GetProperty("files")[0].GetProperty("id").GetInt64();
+    await Account.LogoutAsync();
+    err = null;
+    try { await SiteMods.GetAsync(new SiteLink(adultId, adultFile)); } catch (AccountException e) { err = e.Message; }
+    Check(err?.Contains("yetişkin") == true && err.Contains("giriş yap"), "site baglantisi: yetiskin mod girissiz uygulamada anlasilir mesaj verir");
+    var viewer = "adultv_" + Guid.NewGuid().ToString("N")[..8];
+    tk = await SignupTicket(http, viewer + "@ornek.com", ip);
+    await Send(HttpMethod.Post, "/api/register", J($$"""{"ticket":"{{tk}}","name":"{{viewer}}","password":"Izleyici-Sifre-1","terms":true}"""));
+    await Account.LoginAsync(viewer, "Izleyici-Sifre-1");
+    err = null;
+    try { await SiteMods.GetAsync(new SiteLink(adultId, adultFile)); } catch (AccountException e) { err = e.Message; }
+    Check(err?.Contains("profil ayarlarından") == true, "site baglantisi: izin vermeyen uyeye ayarlari soyler");
+    var vb = (await Send(HttpMethod.Post, "/api/token", J($$"""{"login":"{{viewer}}","password":"Izleyici-Sifre-1","label":"test"}"""))).GetProperty("token").GetString();
+    await Send(HttpMethod.Post, "/api/me/adult", J("""{"show":true,"age":true}"""), vb);
+    var am = await SiteMods.GetAsync(new SiteLink(adultId, adultFile));
+    var ap = await SiteMods.DownloadAsync(am, null);
+    Check(File.Exists(ap), "site baglantisi: izin veren uye yetiskin modu uygulamadan indirir");
+    await Account.LogoutAsync();
+    return r;
+}
+
+// Hesap: token DPAPI ile sifreli saklanir; yerel site aciksa (npm run dev) gercek giris/cikis da denenir.
+async Task<List<string>> AccountTests(string work)
+{
+    var r = new List<string>();
+    void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
+    Environment.SetEnvironmentVariable("MODKIT_SITE", "http://127.0.0.1:8787");
+    Account.StorePath = Path.Combine(work, "account-test", "account.dat"); // gercek hesap dosyasina dokunma
+    Check(Account.SafeSite("http://evil.example") == Account.DefaultSite && Account.SafeSite("https://a.example/x") == "https://a.example"
+          && Account.SafeSite("http://localhost:8787") == "http://localhost:8787" && Account.SafeSite("javascript:alert(1)") == Account.DefaultSite,
+          "hesap: site adresi sadece https ya da localhost olabilir");
+    Check(Account.Site == "http://127.0.0.1:8787", "hesap: MODKIT_SITE ile yerel site");
+    Check(Account.Current == null, "hesap: kayit yokken girissiz");
+
+    using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+    bool up;
+    try { up = (await http.GetAsync("http://127.0.0.1:8787/api/me")).IsSuccessStatusCode; } catch { up = false; }
+    if (!up) { r.Add("OK   hesap: yerel site kapali, canli giris testi atlandi"); return r; }
+
+    var name = "apptest_" + Guid.NewGuid().ToString("N")[..8];
+    // Sitenin adim adim kaydi: once e-posta (bilet), sonra ad + sifre
+    var testIp = "10.77." + Random.Shared.Next(255) + "." + Random.Shared.Next(255);
+    async Task<System.Net.Http.HttpResponseMessage> PostJson(string path, string body)
+    {
+        var req = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, "http://127.0.0.1:8787" + path) { Content = new System.Net.Http.StringContent(body, System.Text.Encoding.UTF8, "application/json") };
+        req.Headers.Add("CF-Connecting-IP", testIp);
+        return await http.SendAsync(req);
+    }
+    var ticket = await SignupTicket(http, name + "@ornek.com", testIp);
+    Check((await PostJson("/api/register", $$"""{"ticket":"{{ticket}}","name":"{{name}}","password":"uygulama-Sifre-1","terms":true}""")).IsSuccessStatusCode, "hesap: test kullanicisi acildi");
+
+    string? err = null;
+    try { await Account.LoginAsync(name, "yanlis-sifre-1"); } catch (AccountException e) { err = e.Message; }
+    Check(err == "Kullanıcı adı veya şifre yanlış." && Account.Current == null, "hesap: yanlis sifre anlasilir mesaj verir, kayit olusmaz");
+
+    var u = await Account.LoginAsync(name, "uygulama-Sifre-1");
+    var raw = File.ReadAllBytes(Account.StorePath);
+    Check(u.Name == name && Account.Current?.Name == name, "hesap: giris yapildi ve kaydedildi");
+    Check(!System.Text.Encoding.UTF8.GetString(raw).Contains(name) && !System.Text.Encoding.UTF8.GetString(raw).Contains("token"), "hesap: dosya sifreli (duz metin icermiyor)");
+    Check((await Account.RefreshAsync())?.Name == name, "hesap: token sunucuda gecerli");
+    // baska bir Windows kullanicisi/bozuk dosya: sessizce girissiz sayilir
+    File.WriteAllBytes(Account.StorePath + ".bak", raw);
+    File.WriteAllBytes(Account.StorePath, [1, 2, 3]);
+    Check(Account.Current == null, "hesap: bozuk dosya girissiz sayilir");
+    File.Move(Account.StorePath + ".bak", Account.StorePath, true);
+
+    await Account.LogoutAsync();
+    Check(Account.Current == null && !File.Exists(Account.StorePath), "hesap: cikista yerel kayit silinir");
+    // sunucuda da kapandi mi? eski tokenla dene
+    var stored = System.Text.Json.JsonDocument.Parse(System.Security.Cryptography.ProtectedData.Unprotect(raw, System.Text.Encoding.UTF8.GetBytes("ModKit.account.v1"), System.Security.Cryptography.DataProtectionScope.CurrentUser));
+    var me = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, "http://127.0.0.1:8787/api/me");
+    me.Headers.Authorization = new("Bearer", stored.RootElement.GetProperty("Token").GetString());
+    Check((await (await http.SendAsync(me)).Content.ReadAsStringAsync()).Contains("\"user\":null"), "hesap: cikista sunucudaki oturum da kapanir");
+    return r;
+}
+
+// Dil dosyalari: hepsi ayni anahtarlari tasir, {0} gibi yer tutucular korunur, bozuk ceviri uygulamayi dusurmez.
+List<string> LanguageTests()
+{
+    var r = new List<string>();
+    void Check(bool ok, string what) => r.Add((ok ? "OK   " : "HATA ") + what);
+    static string Holes(string s) => string.Join(",", System.Text.RegularExpressions.Regex.Matches(s, @"(?<!\{)\{(\d+)[^{}]*\}").Select(m => m.Groups[1].Value).OrderBy(x => x));
+    var en = L.Load("en");
+    Check(en.Count > 300, $"dil: en.json gomulu ve dolu ({en.Count} metin)");
+    foreach (var (code, _) in L.Languages.Where(l => l.Code != "tr"))
+    {
+        var d = L.Load(code);
+        var missing = en.Keys.Where(k => string.IsNullOrEmpty(d.GetValueOrDefault(k))).ToList();
+        var broken = d.Where(kv => Holes(kv.Key) != Holes(kv.Value)).Select(kv => kv.Key).ToList();
+        Check(missing.Count == 0 && d.Count == en.Count, $"dil {code}: tum metinler var" + (missing.Count > 0 ? $" (eksik: {missing[0]})" : ""));
+        Check(broken.Count == 0, $"dil {code}: yer tutucular dogru" + (broken.Count > 0 ? $" (bozuk: {broken[0]})" : ""));
+    }
+    L.Use("en");
+    Check(L.T("Kaldır") == "Remove" && L.F("{0} dk önce", 5) == "5 min ago" && L.T("listede olmayan metin") == "listede olmayan metin", "dil: ceviri ve Turkceye geri dusme");
+    L.Use("tr");
+    Check(L.T("Kaldır") == "Kaldır" && L.Resolve("Türkçe") == "tr" && L.Resolve("xx") is "en" or "tr" or "de" or "ru" or "es", "dil: Turkce ve eski ayar degeri");
     return r;
 }
 

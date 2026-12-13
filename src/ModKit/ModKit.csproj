@@ -14,10 +14,12 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="SharpCompress" Version="0.37.2" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\modkit.ico" />
     <Resource Include="Assets\startup.wav" />
+    <EmbeddedResource Include="lang\*.json" LogicalName="ModKit.lang.%(Filename).json" />
     <!-- Always + ExcludeFromSingleFile: PreserveNewest ile ayni publish klasorune ikinci kez derleyince
          profiller siliniyordu (kurulum paketi profilsiz cikti, tum oyunlar "Bilinmeyen" goruldu). -->
     <None Update="profiles\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />

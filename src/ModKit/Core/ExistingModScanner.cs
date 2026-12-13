@@ -18,12 +18,12 @@ public class DetectedExternalMod
     /// <summary>Baska bir mod yoneticisi (Vortex) yonetiyorsa true: ModKit bunlari tasimaz/silmez.</summary>
     public bool IsManagedElsewhere { get; set; }
 
-    public string SourceLabel => string.IsNullOrEmpty(Source) ? "Elle kurulmuş" : Source;
+    public string SourceLabel => string.IsNullOrEmpty(Source) ? L.T("Elle kurulmuş") : Source;
     public System.Windows.Visibility OwnActionsVisibility =>
         IsManagedElsewhere ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
     public System.Windows.Visibility ManagedNoteVisibility =>
         IsManagedElsewhere ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
-    public string FileCountLabel => $"{RelativeFiles.Count} dosya";
+    public string FileCountLabel => L.F("{0} dosya", RelativeFiles.Count);
     public string SizeLabel => TotalBytes >= 1024 * 1024
         ? $"{TotalBytes / (1024.0 * 1024.0):0.0} MB"
         : $"{Math.Max(1, TotalBytes / 1024)} KB";
@@ -67,7 +67,7 @@ public static class ExistingModScanner
         var managedSet = new HashSet<string>(state.Deployed.Keys.Select(Norm), StringComparer.OrdinalIgnoreCase);
 
         // Vortex ile kurulan modlar: manifestten okunur, listenin basina eklenir, genel taramadan cikarilir.
-        progress?.Report((0.05, "Vortex kayıtları okunuyor…"));
+        progress?.Report((0.05, L.T("Vortex kayıtları okunuyor…")));
         var vortex = VortexScanner.Scan(gameRoot);
         results.AddRange(vortex.Mods);
         managedSet.UnionWith(vortex.OwnedFiles);
@@ -119,7 +119,7 @@ public static class ExistingModScanner
             {
                 var sub = subDirs[si];
                 var subName = Path.GetFileName(sub);
-                progress?.Report((0.1 + 0.9 * (di + (double)si / subDirs.Count) / relDirs.Count, $"Taranıyor: {relDir}/{subName}"));
+                progress?.Report((0.1 + 0.9 * (di + (double)si / subDirs.Count) / relDirs.Count, L.F("Taranıyor: {0}/{1}", relDir, subName)));
                 if (IgnoredFolderNames.Contains(subName) || subName.StartsWith('.')) continue;
 
                 // In Bethesda Data/ folder, don't treat standard asset dirs as standalone mods unless they are SKSE/F4SE plugins

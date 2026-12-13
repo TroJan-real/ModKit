@@ -238,7 +238,7 @@ public static class GameDetector
             lastReport = clock.ElapsedMilliseconds;
             progress.Report((Math.Clamp(fraction, 0, 1), status));
         }
-        Report(0.02, "Kütüphaneler aranıyor…", force: true);
+        Report(0.02, L.T("Kütüphaneler aranıyor…"), force: true);
 
         var profileList = profiles as IReadOnlyList<GameProfile> ?? profiles.ToList();
         var exeIndex = BuildExeIndex(profileList);
@@ -255,13 +255,13 @@ public static class GameDetector
         var seenProfiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         var (steamAppsDirs, libraryRoots) = DiscoverLibraries(customScanPaths);
-        Report(0.08, "Steam ve diğer kütüphaneler bulundu", force: true);
+        Report(0.08, L.T("Steam ve diğer kütüphaneler bulundu"), force: true);
         int steamDirIndex = 0;
 
         // 1) Instant Steam appmanifest_*.acf detection by SteamAppId
         foreach (var steamApps in steamAppsDirs)
         {
-            Report(0.08 + 0.22 * steamDirIndex / Math.Max(1, steamAppsDirs.Count), "Steam oyunları okunuyor…", force: true);
+            Report(0.08 + 0.22 * steamDirIndex / Math.Max(1, steamAppsDirs.Count), L.T("Steam oyunları okunuyor…"), force: true);
             steamDirIndex++;
             if (!Directory.Exists(steamApps)) continue;
             IEnumerable<string> acfFiles;
@@ -315,7 +315,7 @@ public static class GameDetector
         foreach (var dir in candidateFolders)
         {
             Report(0.30 + 0.68 * candidateIndex / Math.Max(1, candidateFolders.Count),
-                $"Taranıyor: {Path.GetFileName(dir.TrimEnd('\\', '/'))}");
+                L.F("Taranıyor: {0}", Path.GetFileName(dir.TrimEnd('\\', '/'))));
             candidateIndex++;
             var normalized = Path.GetFullPath(dir);
             if (seenRoots.Contains(normalized)) continue;
@@ -326,7 +326,7 @@ public static class GameDetector
                 found.Add(det);
         }
 
-        Report(1.0, "Tarama bitti", force: true);
+        Report(1.0, L.T("Tarama bitti"), force: true);
         return found.OrderBy(f => f.Profile.Name, StringComparer.OrdinalIgnoreCase).ToList();
     }
 
@@ -436,17 +436,17 @@ public static class GameDetector
             if (unityData != null && (File.Exists(Path.Combine(unityData, "globalgamemanagers")) ||
                                       File.Exists(Path.Combine(folder, "UnityPlayer.dll"))))
             {
-                var p = new GameProfile { Name = "Bilinmeyen Unity oyunu", ModFolder = "BepInEx/plugins" };
+                var p = new GameProfile { Name = L.T("Bilinmeyen Unity oyunu"), ModFolder = "BepInEx/plugins" };
                 return new(p, folder, false,
-                    "Unity oyunu gibi görünüyor. Modların çoğu BepInEx ister; önce BepInEx'i oyun klasörüne kur.");
+                    L.T("Unity oyunu gibi görünüyor. Modların çoğu BepInEx ister; önce BepInEx'i oyun klasörüne kur."));
             }
 
             if (Directory.Exists(Path.Combine(folder, "Engine")) && !Directory.Exists(Path.Combine(folder, "Content"))
                 && Directory.EnumerateDirectories(folder).Any(d => Directory.Exists(Path.Combine(d, "Binaries"))))
             {
-                var p = new GameProfile { Name = "Bilinmeyen Unreal oyunu", ModFolder = "" };
+                var p = new GameProfile { Name = L.T("Bilinmeyen Unreal oyunu"), ModFolder = "" };
                 return new(p, folder, false,
-                    "Unreal oyunu gibi görünüyor. Pak modları genelde <Oyun>/Content/Paks/~mods içine gider; profil yazman lazım.");
+                    L.T("Unreal oyunu gibi görünüyor. Pak modları genelde <Oyun>/Content/Paks/~mods içine gider; profil yazman lazım."));
             }
 
             // Hicbir sey tanimlanamadiysa: klasorde bir exe varsa genel (bilinmeyen) oyun olarak ekle.
@@ -459,7 +459,7 @@ public static class GameDetector
                 var name = new DirectoryInfo(folder).Name;
                 var p = new GameProfile { Name = name, ModFolder = "" };
                 return new(p, folder, false,
-                    "Bu oyun için hazır profil yok; modlar zip içindeki yapıya göre oyun klasörüne kurulur. Kurulum planını kontrol et.",
+                    L.T("Bu oyun için hazır profil yok; modlar zip içindeki yapıya göre oyun klasörüne kurulur. Kurulum planını kontrol et."),
                     anyExe);
             }
         }

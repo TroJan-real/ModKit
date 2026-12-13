@@ -1,3 +1,4 @@
+using ModKit.Core;
 using System;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -39,7 +40,7 @@ public partial class SplashWindow : Window
     /// <summary>Cubuk sona dolar, kisa bir an "Hazır" yazar.</summary>
     public Task CompleteAsync()
     {
-        SetProgress(1, "Hazır");
+        SetProgress(1, L.T("Hazır"));
         return Task.Delay(260);
     }
 

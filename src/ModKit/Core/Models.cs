@@ -80,7 +80,8 @@ public class AppSettings
     public bool AutoDeploy { get; set; } = true;
     public bool ConfirmDestructive { get; set; } = true;
     public bool RelativeTimes { get; set; } = true;
-    public string Language { get; set; } = "Türkçe";
+    /// <summary>Dil kodu (tr, en, de, ru, es). Bos: Windows dili.</summary>
+    public string Language { get; set; } = "";
     public bool ShowSplash { get; set; } = true;
     public bool PlayStartupSound { get; set; } = true;
     public bool AutoScanOnStart { get; set; } = true;

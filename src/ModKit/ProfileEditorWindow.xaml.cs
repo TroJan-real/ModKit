@@ -35,14 +35,14 @@ public partial class ProfileEditorWindow : Window
         var name = TxtName.Text.Trim();
         if (string.IsNullOrWhiteSpace(name))
         {
-            MessageBox.Show(this, "Oyun adı boş olamaz.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, L.T("Oyun adı boş olamaz."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         var exe = TxtExe.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (exe.Length == 0)
         {
-            MessageBox.Show(this, "En az bir exe adı girin.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, L.T("En az bir exe adı girin."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 

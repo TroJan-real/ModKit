@@ -179,7 +179,7 @@
                                             <Grid Width="156">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE77B;" FontSize="15" Width="22" Margin="0,0,10,0" VerticalAlignment="Center" />
-                                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="84" />
+                                                    <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="84" />
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                                     <TextBlock Text="{Binding CountLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" ToolTip="Bu profilde açık mod sayısı" />
@@ -663,6 +663,40 @@
                         <TextBlock Text="Ayarlar" FontSize="20" FontWeight="SemiBold" />
                         <TextBlock Text="Değişiklikler anında kaydedilir." Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,2,0,0" />
 
+                        <!-- HESAP -->
+                        <TextBlock Text="HESAP" Style="{StaticResource SettingsHeader}" />
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <StackPanel x:Name="AccountLoggedOut" Margin="0,14">
+                                    <TextBlock Text="ModKit hesabı" Style="{StaticResource SettingsTitle}" />
+                                    <TextBlock Text="Sitede mod paylaşmak, yorum yazmak ve beğenmek için. ModKit hesapsız da tam çalışır." Style="{StaticResource SettingsHint}" />
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="200" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                        <TextBlock Text="Kullanıcı adı veya e-posta" Style="{StaticResource SettingsHint}" Margin="0,0,0,4" />
+                                        <TextBlock Grid.Column="1" Text="Şifre" Style="{StaticResource SettingsHint}" Margin="8,0,0,4" />
+                                        <TextBox x:Name="TxtAccountLogin" Grid.Row="1" Height="34" Style="{StaticResource DarkTextBox}" MaxLength="254" />
+                                        <PasswordBox x:Name="PwdAccount" Grid.Row="1" Grid.Column="1" Height="34" Margin="8,0,0,0" Style="{StaticResource DarkPasswordBox}" MaxLength="128" KeyDown="PwdAccount_KeyDown" />
+                                        <Button x:Name="BtnAccountLogin" Grid.Row="1" Grid.Column="2" Content="Giriş yap" Style="{StaticResource OrangeButton}" Margin="8,0,0,0" Click="AccountLogin_Click" />
+                                        <Button Grid.Row="1" Grid.Column="3" Content="Hesap oluştur" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="AccountRegister_Click" ToolTip="Kayıt sayfasını tarayıcıda açar" />
+                                    </Grid>
+                                    <TextBlock x:Name="TxtAccountError" Foreground="#FFFF8A80" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+                                </StackPanel>
+                                <Grid x:Name="AccountLoggedIn" Style="{StaticResource SettingsRow}" Visibility="Collapsed">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtAccountName" Style="{StaticResource SettingsTitle}" />
+                                        <TextBlock Text="Şifren bu bilgisayarda saklanmaz; sadece Windows ile şifrelenmiş bir oturum anahtarı tutulur." Style="{StaticResource SettingsHint}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="Profilim" Style="{StaticResource SecondaryButton}" Click="AccountProfile_Click" />
+                                        <Button Content="Topluluk modları" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="CommunityMods_Click" />
+                                        <Button Content="Çıkış yap" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="AccountLogout_Click" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
                         <!-- GENEL -->
                         <TextBlock Text="GENEL" Style="{StaticResource SettingsHeader}" />
                         <Border Style="{StaticResource SettingsCard}">
@@ -700,6 +734,17 @@
                         <TextBlock Text="GÖRÜNÜM" Style="{StaticResource SettingsHeader}" />
                         <Border Style="{StaticResource SettingsCard}">
                             <StackPanel>
+                                <Grid Style="{StaticResource SettingsRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Dil" Style="{StaticResource SettingsTitle}" />
+                                        <TextBlock Text="Uygulamanın dili. Değiştirince ModKit yeniden başlar." Style="{StaticResource SettingsHint}" />
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" VerticalAlignment="Center">
+                                        <StackPanel x:Name="LanguagePicker" Orientation="Horizontal" />
+                                    </Border>
+                                </Grid>
+                                <Border Style="{StaticResource SettingsDivider}" />
                                 <Grid Style="{StaticResource SettingsRow}">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
@@ -909,6 +954,7 @@
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                             <Button Content="+ Mod Kur (.zip)" Style="{StaticResource OrangeButton}" Margin="0,0,8,0" Click="InstallModDialog_Click" />
                             <Button Content="↻ Oyunu Tara" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="ScanExternalMods_Click" ToolTip="Oyun klasöründe önceden kurulu modları tara" />
+                            <Button Content="Topluluk modları" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="CommunityMods_Click" ToolTip="Bu oyunun ModKit sitesindeki modlarını tarayıcıda aç" />
                             <Button x:Name="BtnOpenWorkshop" Content="Steam Atölyesi" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Visibility="Collapsed"
                                     Click="OpenWorkshop_Click" ToolTip="Bu oyunun Steam Atölyesi sayfasını Steam'de aç" />
                             <Button x:Name="BtnDeployMods" Content="✓ Dağıt" Style="{StaticResource GreenButton}" Margin="0,0,8,0" Click="DeployMods_Click" Visibility="Collapsed" />

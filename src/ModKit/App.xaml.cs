@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using ModKit.Core;
@@ -16,11 +17,15 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // modkit://install baglantisiyla acildiysa ve ModKit zaten aciksa, baglantiyi ona verip kapan
+        var linkArg = e.Args.FirstOrDefault(a => a.StartsWith(SiteMods.Scheme + ":", StringComparison.OrdinalIgnoreCase));
+        if (linkArg != null && SiteMods.TrySendToRunning(linkArg)) { Shutdown(); return; }
+
         // Beklenmeyen hatada uygulama aniden kapanmasin: mesaj goster, kaydet, devam et.
         DispatcherUnhandledException += (_, args) =>
         {
             LogCrash(args.Exception);
-            MessageBox.Show($"Beklenmeyen bir hata oluştu, uygulama açık kalıyor.\n\n{args.Exception.Message}\n\nDetay: %APPDATA%\\ModKit\\error.log",
+            MessageBox.Show(L.F("Beklenmeyen bir hata oluştu, uygulama açık kalıyor.\n\n{0}\n\nDetay: {1}", args.Exception.Message, @"%APPDATA%\ModKit\error.log"),
                 "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
             args.Handled = true;
         };
@@ -29,6 +34,8 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         var settings = SettingsStore.Load();
+        L.Use(settings.Language);
+        UiTranslator.Install();
         Themes.Apply(settings.Theme);
         SplashWindow? splash = settings.ShowSplash ? new SplashWindow() : null;
         splash?.Show();
@@ -36,11 +43,11 @@ public partial class App : Application
 
         try
         {
-            splash?.SetProgress(0.2, "Oyun profilleri yükleniyor…");
+            splash?.SetProgress(0.2, L.T("Oyun profilleri yükleniyor…"));
             var profilesDir = Path.Combine(AppContext.BaseDirectory, "profiles");
             List<GameProfile> profiles = await Task.Run(() => GameDetector.LoadProfiles(profilesDir));
 
-            splash?.SetProgress(0.7, $"{profiles.Count} oyun profili yüklendi · arayüz hazırlanıyor…");
+            splash?.SetProgress(0.7, L.F("{0} oyun profili yüklendi · arayüz hazırlanıyor…", profiles.Count));
             await Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.Background);
 
             var main = new MainWindow(settings, profiles);
@@ -59,11 +66,15 @@ public partial class App : Application
             main.PlayIntro();
             ShutdownMode = ShutdownMode.OnMainWindowClose;
             splash?.Close();
+            var stop = new System.Threading.CancellationTokenSource();
+            main.Closed += (_, _) => stop.Cancel();
+            SiteMods.Listen(link => main.Dispatcher.InvokeAsync(() => main.HandleSiteLink(link)), stop.Token);
+            if (SiteMods.Parse(linkArg) is { } first) main.HandleSiteLink(first);
         }
         catch (Exception ex)
         {
             splash?.Close();
-            MessageBox.Show($"ModKit başlatılamadı:\n{ex.Message}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(L.F("ModKit başlatılamadı:\n{0}", ex.Message), "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }

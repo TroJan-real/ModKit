@@ -181,11 +181,11 @@ public sealed class FrameworkManager
         try
         {
             if (Directory.EnumerateFiles(root, "re_chunk_000.pak", SearchOption.TopDirectoryOnly).Any())
-                l.Add(new() { Id = "reframework", Optional = true, Note = "RE Engine oyunu algilandi." });
+                l.Add(new() { Id = "reframework", Optional = true, Note = L.T("RE Engine oyunu algilandi.") });
             else if (Directory.EnumerateDirectories(root, "*_Data").Any() && File.Exists(Path.Combine(root, "UnityPlayer.dll")))
-                l.Add(new() { Id = "bepinex-auto", Optional = true, Note = "Unity oyunu algilandi." });
+                l.Add(new() { Id = "bepinex-auto", Optional = true, Note = L.T("Unity oyunu algilandi.") });
             else if (FindShippingDir(root) != null)
-                l.Add(new() { Id = "ue4ss", Optional = true, Note = "Unreal Engine oyunu algilandi; sadece script modlari icin." });
+                l.Add(new() { Id = "ue4ss", Optional = true, Note = L.T("Unreal Engine oyunu algilandi; sadece script modlari icin.") });
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         return l;
@@ -310,7 +310,7 @@ public sealed class FrameworkManager
             {
                 using var req = new HttpRequestMessage(HttpMethod.Get, url);
                 using var res = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
-                if (res.IsSuccessStatusCode) { log("Kütüphane deposundan bulundu."); return new Resolved(url, "kütüphane", def.Id + ".zip"); }
+                if (res.IsSuccessStatusCode) { log(L.T("Kütüphane deposundan bulundu.")); return new Resolved(url, L.T("kütüphane"), def.Id + ".zip"); }
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException) { }
         }
@@ -318,7 +318,7 @@ public sealed class FrameworkManager
         // 2) Resmi GitHub sürümü
         var matching = def.Sources.Where(s => WhenOk(s.When, root)).ToList();
         if (matching.Count == 0)
-            log("Oyun klasöründe bu kütüphane için uygun motor dosyası bulunamadı (ör. *_Data/Managed/Assembly-CSharp.dll veya GameAssembly.dll yok). Oyun klasörünü doğru seçtiğinden emin ol.");
+            log(L.T("Oyun klasöründe bu kütüphane için uygun motor dosyası bulunamadı (ör. *_Data/Managed/Assembly-CSharp.dll veya GameAssembly.dll yok). Oyun klasörünü doğru seçtiğinden emin ol."));
         foreach (var src in matching)
         {
             if (src.Type == "url" && src.Url != null)
@@ -347,11 +347,11 @@ public sealed class FrameworkManager
                             return new Resolved(a.GetProperty("browser_download_url").GetString()!, tag, name);
                     }
                 }
-                log($"{src.Repo}: uygun dosya bulunamadı (desen: {src.Asset}).");
+                log(L.F("{0}: uygun dosya bulunamadı (desen: {1}).", src.Repo, src.Asset));
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
             {
-                log($"{src.Repo}: sürüm bilgisi alınamadı ({ex.Message}).");
+                log(L.F("{0}: sürüm bilgisi alınamadı ({1}).", src.Repo, ex.Message));
             }
         }
         return null;
@@ -365,7 +365,7 @@ public sealed class FrameworkManager
         IProgress<double> progress, Action<string> log, CancellationToken ct = default)
     {
         var arch = DetectArch(gameRoot, exePath);
-        log($"{def.Name}: kaynak aranıyor ({arch})...");
+        log(L.F("{0}: kaynak aranıyor ({1})...", def.Name, arch));
         string? lastLog = null;
         void Track(string m) { lastLog = m; log(m); }
         var res = await ResolveAsync(def, gameRoot, arch, Track, ct);
@@ -373,8 +373,8 @@ public sealed class FrameworkManager
         {
             var manual = ManualUrl(def);
             return (false, manual != null
-                ? $"Otomatik indirilemedi. Dosyayı kutuphane deposunun 'frameworks' release'ine {def.Id}.zip adıyla yükle (kaynak: {manual})."
-                : "Uygun sürüm bulunamadı. " + (lastLog ?? "İnternet bağlantını ya da kütüphane ayarını kontrol et."));
+                ? L.F("Otomatik indirilemedi. Dosyayı kutuphane deposunun 'frameworks' release'ine {0}.zip adıyla yükle (kaynak: {1}).", def.Id, manual)
+                : L.T("Uygun sürüm bulunamadı. ") + (lastLog ?? L.T("İnternet bağlantını ya da kütüphane ayarını kontrol et.")));
         }
 
         var tmp = Path.Combine(Path.GetTempPath(), "modkit-fw-" + Guid.NewGuid().ToString("N"));
@@ -382,7 +382,7 @@ public sealed class FrameworkManager
         try
         {
             var archive = Path.Combine(tmp, res.FileName);
-            log($"İndiriliyor: {res.FileName} ({res.Version})");
+            log(L.F("İndiriliyor: {0} ({1})", res.FileName, res.Version));
             // ConfigureAwait(false): indirme dongusu arayuz is parcacigina donmesin (her parca icin donup pencereyi takiyordu)
             using (var resp = await Http.GetAsync(res.Url, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
             {
@@ -400,21 +400,21 @@ public sealed class FrameworkManager
                 }
             }
 
-            log("Açılıyor ve yerleştiriliyor...");
+            log(L.T("Açılıyor ve yerleştiriliyor..."));
             var written = await Task.Run(() => Extract(def, archive, tmp, gameRoot, arch, log), ct);
             progress.Report(1.0);
 
-            if (written == null) return (false, "Arşiv içinde kurulacak dosya bulunamadı.");
+            if (written == null) return (false, L.T("Arşiv içinde kurulacak dosya bulunamadı."));
 
             var recs = LoadRecords(gameRoot);
             recs.RemoveAll(r => r.Id == def.Id);
             recs.Add(new InstalledFramework { Id = def.Id, Version = res.Version, Files = written });
             SaveRecords(gameRoot, recs);
-            return (true, $"{def.Name} {res.Version} kuruldu ({written.Count} dosya).");
+            return (true, L.F("{0} {1} kuruldu ({2} dosya).", def.Name, res.Version, written.Count));
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or UnauthorizedAccessException or InvalidOperationException or ArchiveException)
         {
-            return (false, ex is UnauthorizedAccessException ? "Oyun klasörüne yazılamadı. ModKit'i yönetici olarak çalıştırmayı dene." : ex.Message);
+            return (false, ex is UnauthorizedAccessException ? L.T("Oyun klasörüne yazılamadı. ModKit'i yönetici olarak çalıştırmayı dene.") : ex.Message);
         }
         finally
         {
@@ -470,14 +470,14 @@ public sealed class FrameworkManager
         if (toTemp && inst.Run != null)
         {
             var exe = FindByGlob(dest, inst.Run);
-            if (exe == null) { log("Kurulum programı arşivde bulunamadı."); return null; }
+            if (exe == null) { log(L.T("Kurulum programı arşivde bulunamadı.")); return null; }
             var args = (inst.RunArgs ?? "").Replace("{gameRoot}", gameRoot);
-            log("Kurulum programı çalıştırılıyor...");
+            log(L.T("Kurulum programı çalıştırılıyor..."));
             using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, args)
             { WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = false, CreateNoWindow = true })!;
             if (!p.WaitForExit(120_000)) { try { p.Kill(); } catch (InvalidOperationException) { } return null; }
-            if (p.ExitCode != 0) { log($"Kurulum programı hata kodu döndürdü: {p.ExitCode}"); return null; }
-            written.Add("(kurulum programı ile kuruldu)");
+            if (p.ExitCode != 0) { log(L.F("Kurulum programı hata kodu döndürdü: {0}", p.ExitCode)); return null; }
+            written.Add(L.T("(kurulum programı ile kuruldu)"));
         }
         return written.Count > 0 ? written : null;
     }

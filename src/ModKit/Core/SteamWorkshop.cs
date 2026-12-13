@@ -100,7 +100,7 @@ public static class SteamWorkshop
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
 
-            result.Add(new WorkshopItem { Id = id, FolderPath = sub, SizeBytes = size, Title = "Atölye modu #" + id });
+            result.Add(new WorkshopItem { Id = id, FolderPath = sub, SizeBytes = size, Title = L.T("Atölye modu #") + id });
         }
 
         return result.OrderBy(x => x.Id.Length).ThenBy(x => x.Id, StringComparer.Ordinal).ToList();

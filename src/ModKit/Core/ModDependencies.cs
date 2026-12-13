@@ -11,7 +11,7 @@ namespace ModKit.Core;
 /// <summary>Acik bir modun ihtiyac duydugu ama acik olmayan mod. Disabled: kurulu ama kapali.</summary>
 public record MissingDependency(string Mod, string Name, string? Url, bool Disabled)
 {
-    public string Label => Disabled ? $"{Name}  (kurulu ama kapalı)" : Name;
+    public string Label => Disabled ? L.F("{0}  (kurulu ama kapalı)", Name) : Name;
     public System.Windows.Visibility UrlVisibility => Url == null ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
 }
 

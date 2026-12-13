@@ -24,9 +24,9 @@ public partial class InstallPlanWindow : Window
         ChkAutoDeploy.IsChecked = defaultDeploy;
 
         var pct = (int)Math.Round(plan.Confidence * 100);
-        TxtSummary.Text = $"{plan.Files.Count} kurulabilir dosya" +
-                          (plan.Skipped.Count > 0 ? $"  •  {plan.Skipped.Count} atlanan (readme/çöp)" : "");
-        TxtConfidence.Text = $"Güven: %{pct}";
+        TxtSummary.Text = L.F("{0} kurulabilir dosya", plan.Files.Count) +
+                          (plan.Skipped.Count > 0 ? L.F("  •  {0} atlanan (readme/çöp)", plan.Skipped.Count) : "");
+        TxtConfidence.Text = L.F("Güven: %{0}", pct);
         ConfidenceBar.Value = pct;
 
         var notes = new List<string>(plan.Notes);
@@ -48,13 +48,13 @@ public partial class InstallPlanWindow : Window
     {
         if (string.IsNullOrWhiteSpace(ModName))
         {
-            MessageBox.Show(this, "Lütfen geçerli bir mod adı girin.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, L.T("Lütfen geçerli bir mod adı girin."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (_plan.NeedsChoice && !ForceInstall)
         {
-            MessageBox.Show(this, "Otomatik karar verilemedi. Yine de kurmak için '--force' onay kutusunu işaretleyin.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, L.T("Otomatik karar verilemedi. Yine de kurmak için '--force' onay kutusunu işaretleyin."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 

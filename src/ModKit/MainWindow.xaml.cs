@@ -95,11 +95,11 @@ public partial class MainWindow : Window
             var info = await UpdateChecker.CheckAsync();
             if (info == null || info.Version == _update?.Version) return;
             _update = info;
-            TxtUpdate.Text = $"Yeni sürüm {info.Version} · Güncelle";
-            BtnUpdate.ToolTip = $"Kurulu sürüm: {UpdateChecker.Current}";
+            TxtUpdate.Text = L.F("Yeni sürüm {0} · Güncelle", info.Version);
+            BtnUpdate.ToolTip = L.F("Kurulu sürüm: {0}", UpdateChecker.Current);
             BtnUpdate.Visibility = Visibility.Visible;
             BellDot.Visibility = Visibility.Visible;
-            Log($"Yeni sürüm var: ModKit {info.Version}. Sağ alttaki 'Güncelle' ile kurabilirsin.");
+            Log(L.F("Yeni sürüm var: ModKit {0}. Sağ alttaki 'Güncelle' ile kurabilirsin.", info.Version));
         };
         _updateTimer.Start();
     }
@@ -110,27 +110,27 @@ public partial class MainWindow : Window
         var notes = info.Notes.Length > 600 ? info.Notes[..600] + "…" : info.Notes;
         if (info.SetupUrl == null)
         {
-            if (MessageBox.Show(this, $"ModKit {info.Version} yayınlandı.\n\n{notes}\n\nİndirme sayfası açılsın mı?", "Güncelleme",
+            if (MessageBox.Show(this, L.F("ModKit {0} yayınlandı.\n\n{1}\n\nİndirme sayfası açılsın mı?", info.Version, notes), L.T("Güncelleme"),
                     MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
                 Process.Start(new ProcessStartInfo(info.PageUrl) { UseShellExecute = true });
             return;
         }
-        if (_busy) { Log("Önce süren mod işleminin bitmesini bekle."); return; }
-        if (MessageBox.Show(this, $"ModKit {info.Version} indirilip kurulsun mu? (Kurulu: {UpdateChecker.Current})\n\n{notes}\n\nModKit kurulum için kapanacak; modların ve ayarların korunur.",
-                "Güncelleme", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (_busy) { Log(L.T("Önce süren mod işleminin bitmesini bekle.")); return; }
+        if (MessageBox.Show(this, L.F("ModKit {0} indirilip kurulsun mu? (Kurulu: {1})\n\n{2}\n\nModKit kurulum için kapanacak; modların ve ayarların korunur.", info.Version, UpdateChecker.Current, notes),
+                L.T("Güncelleme"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _updating = true;
         BtnUpdate.IsEnabled = false;
         try
         {
-            var setup = await UpdateChecker.DownloadSetupAsync(info, new Progress<int>(p => TxtUpdate.Text = $"İndiriliyor %{p}"));
+            var setup = await UpdateChecker.DownloadSetupAsync(info, new Progress<int>(p => TxtUpdate.Text = L.F("İndiriliyor %{0}", p)));
             Process.Start(new ProcessStartInfo(setup) { UseShellExecute = true });
             Application.Current.Shutdown();
         }
         catch (Exception ex)
         {
-            Log($"Güncelleme indirilemedi: {ex.Message}");
-            TxtUpdate.Text = $"Yeni sürüm {info.Version} · Tekrar dene";
+            Log(L.F("Güncelleme indirilemedi: {0}", ex.Message));
+            TxtUpdate.Text = L.F("Yeni sürüm {0} · Tekrar dene", info.Version);
             BtnUpdate.IsEnabled = true;
             _updating = false;
         }
@@ -152,7 +152,9 @@ public partial class MainWindow : Window
         ChkSettingAutoScan.IsChecked = _settings.AutoScanOnStart;
         (_settings.CardSize switch { "Küçük" => RbCardSmall, "Büyük" => RbCardLarge, _ => RbCardMedium }).IsChecked = true;
         BuildThemePicker();
+        BuildLanguagePicker();
         _applyingSettings = false;
+        _ = RefreshAccountAsync();
         UpdateStatusBarMethod();
     }
 
@@ -169,8 +171,8 @@ public partial class MainWindow : Window
     private void UpdateStatusBarMethod()
     {
         TxtDeployMethodBadge.Text = _settings.ForceCopy
-            ? "Dağıtım: Sadece Kopya"
-            : "Dağıtım: Otomatik (Hardlink / Kopya)";
+            ? L.T("Dağıtım: Sadece Kopya")
+            : L.T("Dağıtım: Otomatik (Hardlink / Kopya)");
     }
 
     private bool _scanning;
@@ -181,7 +183,7 @@ public partial class MainWindow : Window
         _scanning = true;
         BtnScanGames.IsEnabled = false;
         ScanProgressBar.Value = 0;
-        ShowScanProgress(0, "Kütüphaneler aranıyor…");
+        ShowScanProgress(0, L.T("Kütüphaneler aranıyor…"));
 
         try
         {
@@ -191,15 +193,15 @@ public partial class MainWindow : Window
             _detectedGames = scanned;
             RefreshGamesViewLists();
             TxtDashDetectedSummary.Text = scanned.Count > 0
-                ? $"Diskte {scanned.Count} kurulu oyun algılandı"
-                : "Steam, GOG ve diskteki oyunları tara";
+                ? L.F("Diskte {0} kurulu oyun algılandı", scanned.Count)
+                : L.T("Steam, GOG ve diskteki oyunları tara");
 
-            ShowScanProgress(1, $"Tamamlandı: {scanned.Count} kurulu oyun bulundu");
+            ShowScanProgress(1, L.F("Tamamlandı: {0} kurulu oyun bulundu", scanned.Count));
             await Task.Delay(1500);
         }
         catch (Exception ex)
         {
-            Log($"Tarama hatası: {ex.Message}");
+            Log(L.F("Tarama hatası: {0}", ex.Message));
         }
         finally
         {
@@ -291,10 +293,10 @@ public partial class MainWindow : Window
         BtnRailHome.Tag = "Active";
         TxtBreadcrumb.Text = tab switch
         {
-            "Games" => "Ana Sayfa  ›  Oyunlar",
-            "Profiles" => "Ana Sayfa  ›  Profiller",
-            "Settings" => "Ana Sayfa  ›  Ayarlar",
-            _ => "Ana Sayfa"
+            "Games" => L.T("Ana Sayfa  ›  Oyunlar"),
+            "Profiles" => L.T("Ana Sayfa  ›  Profiller"),
+            "Settings" => L.T("Ana Sayfa  ›  Ayarlar"),
+            _ => L.T("Ana Sayfa")
         };
 
         HideAllViews();
@@ -390,7 +392,7 @@ public partial class MainWindow : Window
             IconImage = icon,
             IconVisibility = icon != null ? Visibility.Visible : Visibility.Collapsed,
             MonogramVisibility = icon == null ? Visibility.Visible : Visibility.Collapsed,
-            ModCountText = $"{modCount} yönetilen mod",
+            ModCountText = L.F("{0} yönetilen mod", modCount),
             RailTag = isActive ? "Active" : null,
             ToolTipText = $"{det.Profile.Name}\n{det.GameRoot}"
         };
@@ -464,7 +466,7 @@ public partial class MainWindow : Window
             {
                 Kind = GameCardKind.Added,
                 Title = det.Profile.Name,
-                Subtitle = $"{modCount} yönetilen mod",
+                Subtitle = L.F("{0} yönetilen mod", modCount),
                 Monogram = MakeMonogram(det.Profile.Name),
                 BadgeBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Palette[idx % Palette.Length])),
                 AppId = det.Profile.SteamAppId,
@@ -481,12 +483,12 @@ public partial class MainWindow : Window
             {
                 Kind = GameCardKind.Detected,
                 Title = d.Profile.Name,
-                Subtitle = "Bilgisayarında bulundu",
+                Subtitle = L.T("Bilgisayarında bulundu"),
                 Monogram = MakeMonogram(d.Profile.Name),
                 BadgeBrush = PaletteBrushFor(d.Profile.Name),
                 AppId = d.Profile.SteamAppId,
                 Payload = d,
-                ToolTipText = $"{d.Profile.Name}\n{d.GameRoot}\nEklemek için tıkla"
+                ToolTipText = L.F("{0}\n{1}\nEklemek için tıkla", d.Profile.Name, d.GameRoot)
             });
         }
 
@@ -504,7 +506,7 @@ public partial class MainWindow : Window
                 BadgeBrush = PaletteBrushFor(p.Name),
                 AppId = p.SteamAppId,
                 Payload = p,
-                ToolTipText = $"{p.Name}\nOyun klasörünü seçerek ekle"
+                ToolTipText = L.F("{0}\nOyun klasörünü seçerek ekle", p.Name)
             });
         }
 
@@ -530,30 +532,30 @@ public partial class MainWindow : Window
 
         var rows = new List<GamesRow>();
 
-        rows.Add(new SectionRow { Title = "Eklenen Oyunlar", CountText = _addedCards.Count > 0 ? _addedCards.Count.ToString() : "" });
+        rows.Add(new SectionRow { Title = L.T("Eklenen Oyunlar"), CountText = _addedCards.Count > 0 ? _addedCards.Count.ToString() : "" });
         if (_addedCards.Count == 0)
-            rows.Add(new NoteRow { Text = "Henüz yönetilen oyun yok. Aşağıdan bir oyun seç ya da '+ Klasör Seç' ile ekle." });
+            rows.Add(new NoteRow { Text = L.T("Henüz yönetilen oyun yok. Aşağıdan bir oyun seç ya da '+ Klasör Seç' ile ekle.") });
         else
             AddCardRows(rows, _addedCards);
 
         rows.Add(new SectionRow
         {
-            Title = "Bilgisayarda Algılanan Yeni Oyunlar",
+            Title = L.T("Bilgisayarda Algılanan Yeni Oyunlar"),
             CountText = _detectedCards.Count > 0 ? _detectedCards.Count.ToString() : "",
-            Subtitle = "Steam, GOG, Epic ve oyun klasörlerinde bulunanlar. Eklemek için karta tıkla."
+            Subtitle = L.T("Steam, GOG, Epic ve oyun klasörlerinde bulunanlar. Eklemek için karta tıkla.")
         });
         if (_detectedCards.Count == 0)
-            rows.Add(new NoteRow { Text = "Eklenmemiş yeni oyun bulunamadı. 'Diski Tara' veya '+ Klasör Seç' ile ekleyebilirsin." });
+            rows.Add(new NoteRow { Text = L.T("Eklenmemiş yeni oyun bulunamadı. 'Diski Tara' veya '+ Klasör Seç' ile ekleyebilirsin.") });
         else
             AddCardRows(rows, _detectedCards);
 
         rows.Add(new SectionRow
         {
-            Title = "Desteklenen tüm oyunlar",
+            Title = L.T("Desteklenen tüm oyunlar"),
             CountText = _supportedCards.Count.ToString(),
-            Subtitle = "Oyun algılanmadı mı? Karta tıklayıp oyun klasörünü elle ekleyebilirsin.",
+            Subtitle = L.T("Oyun algılanmadı mı? Karta tıklayıp oyun klasörünü elle ekleyebilirsin."),
             ShowSort = true,
-            SortText = _sortDescending ? "Ad Z–A  ⇅" : "Ad A–Z  ⇅"
+            SortText = _sortDescending ? L.T("Ad Z–A  ⇅") : L.T("Ad A–Z  ⇅")
         });
         AddCardRows(rows, _supportedCards);
 
@@ -619,7 +621,7 @@ public partial class MainWindow : Window
         if (_activeGame != null && _activeGame.GameRoot.Equals(det.GameRoot, StringComparison.OrdinalIgnoreCase))
             _activeGame = null;
         RefreshAddedGamesUi();
-        Log($"Oyun listeden çıkarıldı: {det.Profile.Name}");
+        Log(L.F("Oyun listeden çıkarıldı: {0}", det.Profile.Name));
     }
 
     private void TxtGameSearch_TextChanged(object sender, TextChangedEventArgs e)
@@ -630,7 +632,7 @@ public partial class MainWindow : Window
 
     private void ScanGames_Click(object sender, RoutedEventArgs e)
     {
-        Log("Oyun kütüphaneleri taranıyor...");
+        Log(L.T("Oyun kütüphaneleri taranıyor..."));
         ScanLibrariesAsync();
     }
 
@@ -638,7 +640,7 @@ public partial class MainWindow : Window
     {
         var dlg = new OpenFolderDialog
         {
-            Title = "Oyun klasörünü seç"
+            Title = L.T("Oyun klasörünü seç")
         };
         if (dlg.ShowDialog(this) != true) return;
 
@@ -680,7 +682,7 @@ public partial class MainWindow : Window
             if (_activeGame != null && _activeGame.GameRoot.Equals(item.GameRoot, StringComparison.OrdinalIgnoreCase))
                 _activeGame = null;
             RefreshAddedGamesUi();
-            Log($"Oyun listeden çıkarıldı: {item.Name}");
+            Log(L.F("Oyun listeden çıkarıldı: {0}", item.Name));
         }
     }
 
@@ -689,7 +691,7 @@ public partial class MainWindow : Window
         var det = GameDetector.Detect(folder, _profiles);
         if (det == null)
         {
-            MessageBox.Show(this, "Oyun tanınamadı. Klasör yanlış olabilir ya da Profiller sekmesinden bu oyun için bir profil eklemen gerekebilir.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, L.T("Oyun tanınamadı. Klasör yanlış olabilir ya da Profiller sekmesinden bu oyun için bir profil eklemen gerekebilir."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -699,7 +701,7 @@ public partial class MainWindow : Window
         SettingsStore.Save(_settings);
 
         _activeGame = det;
-        Log($"Oyun eklendi: {det.Profile.Name} ({det.GameRoot})");
+        Log(L.F("Oyun eklendi: {0} ({1})", det.Profile.Name, det.GameRoot));
         ShowGameView("Mods");
         RefreshAddedGamesUi();
     }
@@ -717,7 +719,7 @@ public partial class MainWindow : Window
 
         GameScanBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, null);
         GameScanBar.Value = 0;
-        ShowGameScan(0, "Oyun klasörü taranıyor…");
+        ShowGameScan(0, L.T("Oyun klasörü taranıyor…"));
         var progress = new Progress<(double F, string S)>(p => { if (Current() && !done) ShowGameScan(p.F, p.S); });
 
         Task.Run(() =>
@@ -739,8 +741,8 @@ public partial class MainWindow : Window
                 {
                     done = true;
                     if (!Current()) return;
-                    Log($"{game.Profile.Name}: tarama başarısız ({ex.Message})");
-                    ShowGameScan(1, $"Tarama başarısız: {ex.Message}");
+                    Log(L.F("{0}: tarama başarısız ({1})", game.Profile.Name, ex.Message));
+                    ShowGameScan(1, L.F("Tarama başarısız: {0}", ex.Message));
                     await Task.Delay(4000);
                     if (id == _gameScanId) GameScanPanel.Visibility = Visibility.Collapsed;
                 });
@@ -753,9 +755,9 @@ public partial class MainWindow : Window
                 if (!Current()) return;
                 int managed = state.Mods.Count;
                 var parts = new List<string>();
-                if (managed > 0) parts.Add($"{managed} mod zaten ModKit'te");
-                parts.Add(found.Count > 0 ? $"{found.Count} yeni mod bulundu" : "ModKit dışından kurulmuş mod yok");
-                var summary = $"{game.Profile.Name} tarandı: {string.Join(" · ", parts)}";
+                if (managed > 0) parts.Add(L.F("{0} mod zaten ModKit'te", managed));
+                parts.Add(found.Count > 0 ? L.F("{0} yeni mod bulundu", found.Count) : L.T("ModKit dışından kurulmuş mod yok"));
+                var summary = L.F("{0} tarandı: {1}", game.Profile.Name, string.Join(" · ", parts));
                 Log(summary);
                 ShowGameScan(1, summary);
                 await Task.Delay(found.Count > 0 ? 1800 : 3500);
@@ -768,12 +770,12 @@ public partial class MainWindow : Window
                     return;
 
                 var warn = writable ? null
-                    : "⚠ Bu oyun klasörüne yazma izni yok (Program Files gibi korumalı bir yer olabilir). Modları görebilirsin ama kurma/aktarma/silme için ModKit'e sağ tık → \"Yönetici olarak çalıştır\" gerekir.";
+                    : L.T("⚠ Bu oyun klasörüne yazma izni yok (Program Files gibi korumalı bir yer olabilir). Modları görebilirsin ama kurma/aktarma/silme için ModKit'e sağ tık → \"Yönetici olarak çalıştır\" gerekir.");
                 if (warn != _writeWarning)
                 {
                     _writeWarning = warn;
                     RefreshActiveGameWorkspace();
-                    if (warn != null) Log($"{game.Profile.Name}: klasöre yazma izni yok, yönetici olarak çalıştırmak gerekebilir.");
+                    if (warn != null) Log(L.F("{0}: klasöre yazma izni yok, yönetici olarak çalıştırmak gerekebilir.", game.Profile.Name));
                 }
 
                 _externalMods = found;
@@ -783,11 +785,11 @@ public partial class MainWindow : Window
                 TxtExternalBadgeCount.Text = found.Count.ToString();
                 int vortexCount = found.Count(m => m.IsManagedElsewhere);
                 TxtExternalModsTitle.Text = vortexCount > 0
-                    ? $"Oyun Klasöründe Bulunan Mevcut Modlar ({found.Count})  •  Vortex: {vortexCount}"
-                    : $"Oyun Klasöründe Bulunan Mevcut Modlar ({found.Count})";
+                    ? L.F("Oyun Klasöründe Bulunan Mevcut Modlar ({0})  •  Vortex: {1}", found.Count, vortexCount)
+                    : L.F("Oyun Klasöründe Bulunan Mevcut Modlar ({0})", found.Count);
                 TxtExternalModsHint.Text = vortexCount > 0
-                    ? "Vortex ile kurulan modlar salt okunur gösterilir; onları Vortex'ten yönetmeye devam et (ModKit dokunmaz). Elle kurulanları 'ModKit'e Aktar' ile yönetebilirsin."
-                    : "Bunlar ModKit dışından (önceden) kurulmuş. 'ModKit'e Aktar' ile tek tıkla yönetilebilir hale getirebilirsin.";
+                    ? L.T("Vortex ile kurulan modlar salt okunur gösterilir; onları Vortex'ten yönetmeye devam et (ModKit dokunmaz). Elle kurulanları 'ModKit'e Aktar' ile yönetebilirsin.")
+                    : L.T("Bunlar ModKit dışından (önceden) kurulmuş. 'ModKit'e Aktar' ile tek tıkla yönetilebilir hale getirebilirsin.");
                 BtnImportAllExternal.Visibility = found.Any(m => !m.IsManagedElsewhere) ? Visibility.Visible : Visibility.Collapsed;
 
             });
@@ -807,7 +809,7 @@ public partial class MainWindow : Window
     private void ScanExternalMods_Click(object sender, RoutedEventArgs e)
     {
         if (_activeGame == null) return;
-        Log("Oyun klasörü önceden kurulu modlar için taranıyor...");
+        Log(L.T("Oyun klasörü önceden kurulu modlar için taranıyor..."));
         ScanExternalModsAsync();
         RefreshWorkshopAsync();
     }
@@ -816,10 +818,10 @@ public partial class MainWindow : Window
     {
         if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not DetectedExternalMod ext || ext.IsManagedElsewhere) return;
         bool copy = _settings.ForceCopy;
-        if (await RunModOp($"{ext.Name} ModKit'e aktarılıyor…", s =>
+        if (await RunModOp(L.F("{0} ModKit'e aktarılıyor…", ext.Name), s =>
             {
                 var res = s.ImportExternalMod(ext.Name, ext.RelativeFiles, copy);
-                return $"ModKit'e aktarıldı: {ext.Name} ({res.Linked} hardlink, {res.Copied} kopya)";
+                return L.F("ModKit'e aktarıldı: {0} ({1} hardlink, {2} kopya)", ext.Name, res.Linked, res.Copied);
             }))
             RefreshAddedGamesUi();
         ScanExternalModsAsync();
@@ -831,10 +833,10 @@ public partial class MainWindow : Window
         var mods = _externalMods.Where(m => !m.IsManagedElsewhere).ToList();
         if (mods.Count == 0) return;
         bool copy = _settings.ForceCopy;
-        if (await RunModOp($"{mods.Count} mod ModKit'e aktarılıyor…", s =>
+        if (await RunModOp(L.F("{0} mod ModKit'e aktarılıyor…", mods.Count), s =>
             {
                 foreach (var ext in mods) s.ImportExternalMod(ext.Name, ext.RelativeFiles, copy);
-                return $"{mods.Count} mevcut mod ModKit yönetimine aktarıldı.";
+                return L.F("{0} mevcut mod ModKit yönetimine aktarıldı.", mods.Count);
             }))
             RefreshAddedGamesUi();
         ScanExternalModsAsync();
@@ -845,11 +847,11 @@ public partial class MainWindow : Window
         if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not DetectedExternalMod ext || ext.IsManagedElsewhere) return;
         if (_settings.ConfirmDestructive)
         {
-            var r = MessageBox.Show(this, $"'{ext.Name}' ({ext.RelativeFiles.Count} dosya) oyun klasöründen kalıcı olarak silinsin mi?",
+            var r = MessageBox.Show(this, L.F("'{0}' ({1} dosya) oyun klasöründen kalıcı olarak silinsin mi?", ext.Name, ext.RelativeFiles.Count),
                 "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (r != MessageBoxResult.Yes) return;
         }
-        await RunModOp($"{ext.Name} siliniyor…", s => $"Harici mod silindi: {ext.Name} ({s.DeleteExternalFiles(ext.RelativeFiles)} dosya)");
+        await RunModOp($"{ext.Name} siliniyor…", s => L.F("Harici mod silindi: {0} ({1} dosya)", ext.Name, s.DeleteExternalFiles(ext.RelativeFiles)));
         ScanExternalModsAsync();
     }
 
@@ -882,9 +884,9 @@ public partial class MainWindow : Window
                 BtnOpenWorkshop.Visibility = supported == false ? Visibility.Collapsed : Visibility.Visible;
                 WorkshopList.ItemsSource = items;
                 WorkshopPanel.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-                TxtWorkshopTitle.Text = $"Steam Atölyesi Modları ({items.Count})";
+                TxtWorkshopTitle.Text = L.F("Steam Atölyesi Modları ({0})", items.Count);
                 if (items.Count > 0)
-                    Log($"{game.Profile.Name}: Steam Atölyesi'nden {items.Count} mod bulundu.");
+                    Log(L.F("{0}: Steam Atölyesi'nden {1} mod bulundu.", game.Profile.Name, items.Count));
             });
 
             if (items.Count == 0) return;
@@ -909,7 +911,7 @@ public partial class MainWindow : Window
         var appId = _activeGame?.Profile.SteamAppId;
         if (string.IsNullOrWhiteSpace(appId)) return;
         SteamWorkshop.OpenWorkshopPage(appId);
-        Log("Steam Atölyesi açılıyor. Aboneliğin ardından mod Steam tarafından indirilir; burada 'Oyunu Tara' ile görünür.");
+        Log(L.T("Steam Atölyesi açılıyor. Aboneliğin ardından mod Steam tarafından indirilir; burada 'Oyunu Tara' ile görünür."));
     }
 
     private void OpenWorkshopItem_Click(object sender, RoutedEventArgs e)
@@ -931,10 +933,10 @@ public partial class MainWindow : Window
         var (activeProfile, profiles) = store.GetProfiles();
         ProfileList.ItemsSource = profiles.Select(p => new ProfileRow(p.Name, p.Enabled, p.Name == activeProfile)).ToList();
 
-        TxtGameSubtitle.Text = $"{_activeGame.GameRoot}  •  Mod yeri: {(_activeGame.Profile.ModFolder == "" ? "(oyun kökü)" : _activeGame.Profile.ModFolder)}";
+        TxtGameSubtitle.Text = L.F("{0}  •  Mod yeri: {1}", _activeGame.GameRoot, (_activeGame.Profile.ModFolder == "" ? L.T("(oyun kökü)") : _activeGame.Profile.ModFolder));
 
         var bannerParts = new List<string>();
-        if (!string.IsNullOrWhiteSpace(_activeGame.Note)) bannerParts.Add($"Not: {_activeGame.Note}");
+        if (!string.IsNullOrWhiteSpace(_activeGame.Note)) bannerParts.Add(L.F("Not: {0}", _activeGame.Note));
         if (_writeWarning != null) bannerParts.Add(_writeWarning);
         GameNoteBanner.Visibility = bannerParts.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         TxtGameNote.Text = string.Join("\n", bannerParts);
@@ -962,10 +964,10 @@ public partial class MainWindow : Window
                 PriorityLabel = $"#{i + 1}",
                 CanMoveDown = i > 0,
                 CanMoveUp = i < mods.Count - 1,
-                StatusLabel = m.Enabled ? "Etkin" : "Devre Dışı",
+                StatusLabel = m.Enabled ? L.T("Etkin") : L.T("Devre Dışı"),
                 StatusBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(m.Enabled ? "#2E7D32" : "#484B54")),
-                FileCountLabel = $"{m.Files.Count} dosya",
-                ConflictLabel = hasConflict ? "⚠ Çakışma" : "Temiz",
+                FileCountLabel = L.F("{0} dosya", m.Files.Count),
+                ConflictLabel = hasConflict ? L.T("⚠ Çakışma") : L.T("Temiz"),
                 ConflictBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hasConflict ? "#D29922" : "#6E7681")),
                 AddedDisplay = FormatDate(m.AddedAt)
             });
@@ -985,13 +987,13 @@ public partial class MainWindow : Window
             .Select(kv => new { Dest = kv.Key, Mod = kv.Value.Mod, Method = kv.Value.Method })
             .ToList();
 
-        TxtInfoProfileName.Text = $"Profil: {_activeGame.Profile.Name}{(_activeGame.Exact ? "" : " (Tahmin)")}";
-        TxtInfoGameRoot.Text = $"Oyun Kökü: {_activeGame.GameRoot}";
-        TxtInfoModFolder.Text = $"Hedef Mod Klasörü: {(_activeGame.Profile.ModFolder == "" ? "(oyun kökü)" : _activeGame.Profile.ModFolder)}";
-        TxtInfoExe.Text = $"Çalıştırılabilir Dosya: {_activeGame.ExePath ?? "(bulunamadı)"}";
+        TxtInfoProfileName.Text = L.F("Profil: {0}", _activeGame.Profile.Name) + (_activeGame.Exact ? "" : L.T(" (Tahmin)"));
+        TxtInfoGameRoot.Text = L.F("Oyun Kökü: {0}", _activeGame.GameRoot);
+        TxtInfoModFolder.Text = L.F("Hedef Mod Klasörü: {0}", (_activeGame.Profile.ModFolder == "" ? L.T("(oyun kökü)") : _activeGame.Profile.ModFolder));
+        TxtInfoExe.Text = L.F("Çalıştırılabilir Dosya: {0}", _activeGame.ExePath ?? L.T("(bulunamadı)"));
         GameRulesList.ItemsSource = _activeGame.Profile.Rules.Count > 0
             ? _activeGame.Profile.Rules.Select(r => $"{string.Join(", ", r.Ext)}  →  {r.Target}").ToList()
-            : ["Özel uzantı kuralı yok."];
+            : [L.T("Özel uzantı kuralı yok.")];
 
         BtnPlayGame.IsEnabled = !string.IsNullOrWhiteSpace(_activeGame.ExePath) && File.Exists(_activeGame.ExePath);
     }
@@ -1000,10 +1002,10 @@ public partial class MainWindow : Window
     {
         if (!_settings.RelativeTimes) return dt.ToString("dd.MM.yyyy HH:mm");
         var span = DateTime.Now - dt;
-        if (span.TotalMinutes < 1) return "Az önce";
-        if (span.TotalHours < 1) return $"{(int)span.TotalMinutes} dk önce";
-        if (span.TotalDays < 1) return $"{(int)span.TotalHours} sa önce";
-        return $"{(int)span.TotalDays} gün önce";
+        if (span.TotalMinutes < 1) return L.T("Az önce");
+        if (span.TotalHours < 1) return L.F("{0} dk önce", (int)span.TotalMinutes);
+        if (span.TotalDays < 1) return L.F("{0} sa önce", (int)span.TotalHours);
+        return L.F("{0} gün önce", (int)span.TotalDays);
     }
 
     private void TxtModFilter_TextChanged(object sender, TextChangedEventArgs e) => RefreshActiveGameWorkspace();
@@ -1013,8 +1015,8 @@ public partial class MainWindow : Window
         if (_activeGame == null) return;
         var dlg = new OpenFileDialog
         {
-            Title = "Mod arşivi seç (.zip, .7z, .rar)",
-            Filter = "Mod Arşivi (*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz)|*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz|Tüm dosyalar (*.*)|*.*",
+            Title = L.T("Mod arşivi seç (.zip, .7z, .rar)"),
+            Filter = L.T("Mod Arşivi (*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz)|*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz|Tüm dosyalar (*.*)|*.*"),
             Multiselect = true
         };
         if (dlg.ShowDialog(this) != true) return;
@@ -1042,7 +1044,7 @@ public partial class MainWindow : Window
     {
         var game = _activeGame;
         if (game == null || paths.Count == 0) return;
-        if (_busy) { Log("Önceki işlem sürüyor, bitmesini bekle."); return; }
+        if (_busy) { Log(L.T("Önceki işlem sürüyor, bitmesini bekle.")); return; }
         SetBusy(true); // kurulum surerken mod listesine dokunulup durum bozulmasin
 
         var store = new ModStore(game.GameRoot);
@@ -1055,17 +1057,17 @@ public partial class MainWindow : Window
             for (int i = 0; i < paths.Count; i++)
             {
                 var file = paths[i];
-                ShowGameScan((double)i / paths.Count, $"Kuruluyor ({i + 1}/{paths.Count}): {Path.GetFileName(file)}");
+                ShowGameScan((double)i / paths.Count, L.F("Kuruluyor ({0}/{1}): {2}", i + 1, paths.Count, Path.GetFileName(file)));
                 string? tempZip = null;
                 try
                 {
-                    if (!ArchiveConverter.IsSupported(file)) throw new InvalidOperationException("desteklenmeyen dosya türü (zip, 7z, rar, tar, gz)");
+                    if (!ArchiveConverter.IsSupported(file)) throw new InvalidOperationException(L.T("desteklenmeyen dosya türü (zip, 7z, rar, tar, gz)"));
                     var zipPath = file;
                     if (!file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                         zipPath = tempZip = await Task.Run(() => ArchiveConverter.ConvertToZip(file));
 
                     var plan = await Task.Run(() => ModStore.Plan(game.GameRoot, game.Profile, zipPath));
-                    if (plan.Unsafe.Count > 0) throw new InvalidOperationException($"güvensiz zip yolu engellendi: {plan.Unsafe[0]}");
+                    if (plan.Unsafe.Count > 0) throw new InvalidOperationException(L.F("güvensiz zip yolu engellendi: {0}", plan.Unsafe[0]));
 
                     var name = UniqueModName(store, Path.GetFileNameWithoutExtension(file));
                     if (!bulk || plan.NeedsChoice || plan.Confidence < 0.7 || plan.Files.Count == 0)
@@ -1079,12 +1081,12 @@ public partial class MainWindow : Window
 
                     await Task.Run(() => store.Add(zipPath, name, plan));
                     installed.Add(name);
-                    Log($"Mod eklendi: {name} ({plan.Files.Count} dosya)");
+                    Log(L.F("Mod eklendi: {0} ({1} dosya)", name, plan.Files.Count));
                 }
                 catch (Exception ex)
                 {
                     failed.Add($"{Path.GetFileName(file)}: {ex.Message}");
-                    Log($"Kurulamadı: {Path.GetFileName(file)} ({ex.Message})");
+                    Log(L.F("Kurulamadı: {0} ({1})", Path.GetFileName(file), ex.Message));
                 }
                 finally
                 {
@@ -1094,24 +1096,24 @@ public partial class MainWindow : Window
 
             if (installed.Count > 0 && deploy)
             {
-                ShowGameScan(0.98, "Oyun klasörüne dağıtılıyor…");
+                ShowGameScan(0.98, L.T("Oyun klasörüne dağıtılıyor…"));
                 var res = await Task.Run(() => store.Deploy(_settings.ForceCopy));
-                Log($"Dağıtım: {res.Linked} hardlink, {res.Copied} kopya, {res.Removed} kaldırıldı");
+                Log(L.F("Dağıtım: {0} hardlink, {1} kopya, {2} kaldırıldı", res.Linked, res.Copied, res.Removed));
             }
         }
         catch (Exception ex)
         {
-            failed.Add($"Dağıtım: {ex.Message}");
+            failed.Add(L.F("Dağıtım: {0}", ex.Message));
         }
         finally
         {
             SetBusy(false);
         }
 
-        var summary = $"{installed.Count} mod kuruldu" + (skipped > 0 ? $", {skipped} atlandı" : "") + (failed.Count > 0 ? $", {failed.Count} hata" : "");
+        var summary = L.F("{0} mod kuruldu", installed.Count) + (skipped > 0 ? L.F(", {0} atlandı", skipped) : "") + (failed.Count > 0 ? L.F(", {0} hata", failed.Count) : "");
         Log(summary);
         if (failed.Count > 0)
-            MessageBox.Show(this, $"{summary}.\n\nKurulamayanlar:\n• " + string.Join("\n• ", failed), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, summary + L.T(".\n\nKurulamayanlar:\n• ") + string.Join("\n• ", failed), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
 
         if (IsStillActive(game))
         {
@@ -1144,7 +1146,7 @@ public partial class MainWindow : Window
             var missing = t.IsCompletedSuccessfully ? t.Result : [];
             DepsList.ItemsSource = missing;
             DepsPanel.Visibility = missing.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            TxtDepsTitle.Text = $"Eksik gereksinimler ({missing.Count})";
+            TxtDepsTitle.Text = L.F("Eksik gereksinimler ({0})", missing.Count);
         }, TaskScheduler.FromCurrentSynchronizationContext());
     }
 
@@ -1164,7 +1166,7 @@ public partial class MainWindow : Window
     {
         var game = _activeGame;
         if (game == null) return false;
-        if (_busy) { Log("Önceki işlem sürüyor, bitmesini bekle."); return false; }
+        if (_busy) { Log(L.T("Önceki işlem sürüyor, bitmesini bekle.")); return false; }
         SetBusy(true);
         bool ok = false;
         try
@@ -1177,9 +1179,9 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Log($"Hata: {ex.Message}");
+            Log(L.F("Hata: {0}", ex.Message));
             var hint = ex is IOException or UnauthorizedAccessException
-                ? "\n\nOyun açıksa kapatıp tekrar dene. Klasör korumalıysa (Program Files) ModKit'i yönetici olarak çalıştır. O ana kadar yapılanlar kaydedildi; 'Geri Al' güvenle çalışır."
+                ? L.T("\n\nOyun açıksa kapatıp tekrar dene. Klasör korumalıysa (Program Files) ModKit'i yönetici olarak çalıştır. O ana kadar yapılanlar kaydedildi; 'Geri Al' güvenle çalışır.")
                 : "";
             MessageBox.Show(this, ex.Message + hint, "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
         }
@@ -1197,7 +1199,7 @@ public partial class MainWindow : Window
         if (_busy)
         {
             e.Cancel = true;
-            MessageBox.Show(this, "Bir mod işlemi sürüyor. Bitmesini bekleyip sonra kapat.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, L.T("Bir mod işlemi sürüyor. Bitmesini bekleyip sonra kapat."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         base.OnClosing(e);
@@ -1230,10 +1232,10 @@ public partial class MainWindow : Window
         if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not ModRowItem row) return;
         bool on = !row.Entry.Enabled;
         bool copy = _settings.ForceCopy;
-        await RunModOp($"{row.Name} {(on ? "açılıyor" : "kapatılıyor")}…", s =>
+        await RunModOp(on ? L.F("{0} açılıyor…", row.Name) : L.F("{0} kapatılıyor…", row.Name), s =>
         {
             var res = s.SetEnabled(row.Name, on, copy);
-            return $"{row.Name}: {(on ? "etkinleştirildi" : "devre dışı")} ({res.Linked} hardlink, {res.Copied} kopya)";
+            return L.F("{0}: {1} ({2} hardlink, {3} kopya)", row.Name, (on ? L.T("etkinleştirildi") : L.T("devre dışı")), res.Linked, res.Copied);
         });
     }
 
@@ -1245,10 +1247,10 @@ public partial class MainWindow : Window
         if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not ModRowItem row) return;
         int pos = row.Priority + delta;
         bool copy = _settings.ForceCopy;
-        await RunModOp($"{row.Name} sırası değiştiriliyor…", s =>
+        await RunModOp(L.F("{0} sırası değiştiriliyor…", row.Name), s =>
         {
             s.SetPriority(row.Name, pos, copy);
-            return $"{row.Name} sırası #{pos} yapıldı";
+            return L.F("{0} sırası #{1} yapıldı", row.Name, pos);
         });
     }
 
@@ -1257,14 +1259,14 @@ public partial class MainWindow : Window
         if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not ModRowItem row) return;
         if (_settings.ConfirmDestructive)
         {
-            var r = MessageBox.Show(this, $"'{row.Name}' kaldırılsın mı?", "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            var r = MessageBox.Show(this, L.F("'{0}' kaldırılsın mı?", row.Name), "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (r != MessageBoxResult.Yes) return;
         }
         bool copy = _settings.ForceCopy;
-        if (await RunModOp($"{row.Name} kaldırılıyor…", s =>
+        if (await RunModOp(L.F("{0} kaldırılıyor…", row.Name), s =>
             {
                 var res = s.Remove(row.Name, copy);
-                return $"Kaldırıldı: {row.Name} ({res.Removed} dosya geri çekildi)";
+                return L.F("Kaldırıldı: {0} ({1} dosya geri çekildi)", row.Name, res.Removed);
             }))
             RefreshAddedGamesUi();
     }
@@ -1272,10 +1274,10 @@ public partial class MainWindow : Window
     private async void DeployMods_Click(object sender, RoutedEventArgs e)
     {
         bool copy = _settings.ForceCopy;
-        await RunModOp("Oyun klasörüne dağıtılıyor…", s =>
+        await RunModOp(L.T("Oyun klasörüne dağıtılıyor…"), s =>
         {
             var res = s.Deploy(copy);
-            return $"Dağıtım: {res.Linked} hardlink, {res.Copied} kopya, {res.Removed} kaldırıldı";
+            return L.F("Dağıtım: {0} hardlink, {1} kopya, {2} kaldırıldı", res.Linked, res.Copied, res.Removed);
         });
     }
 
@@ -1285,11 +1287,104 @@ public partial class MainWindow : Window
         if (_settings.ConfirmDestructive)
         {
             var r = MessageBox.Show(this,
-                "Tüm mod dosyaları oyundan çekilecek ve orijinal dosyalar geri yüklenecek. Modlar staging klasöründe kalır. Devam edilsin mi?",
-                "ModKit Geri Al", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                L.T("Tüm mod dosyaları oyundan çekilecek ve orijinal dosyalar geri yüklenecek. Modlar staging klasöründe kalır. Devam edilsin mi?"),
+                L.T("ModKit Geri Al"), MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (r != MessageBoxResult.Yes) return;
         }
-        await RunModOp("Modlar oyundan çekiliyor…", s => $"Geri Al: {s.Purge()} dosya oyundan çekildi, orijinaller geri yüklendi.");
+        await RunModOp(L.T("Modlar oyundan çekiliyor…"), s => L.F("Geri Al: {0} dosya oyundan çekildi, orijinaller geri yüklendi.", s.Purge()));
+    }
+
+    // ---------- Siteden tek tikla kurulum (modkit://install) ----------
+
+    /// <summary>Sitedeki "ModKit ile kur" baglantisi. Her seferinde kullaniciya sorulur; dosya sadece ModKit sitesinden iner.</summary>
+    public async void HandleSiteLink(SiteLink link)
+    {
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+        if (_busy) { Log(L.T("Önce süren mod işleminin bitmesini bekle.")); return; }
+        SiteMod mod;
+        try { mod = await SiteMods.GetAsync(link); }
+        catch (AccountException ex) { MessageBox.Show(this, ex.Message, "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+
+        var roots = _settings.Recent.ToList();
+        var det = await Task.Run(() => roots.Select(r => GameDetector.Detect(r, _profiles))
+            .FirstOrDefault(d => d != null && d.Profile.Name.Equals(mod.Game, StringComparison.OrdinalIgnoreCase)));
+        if (det == null)
+        {
+            MessageBox.Show(this, L.F("Bu mod {0} için. Önce oyunu ModKit'e ekle, sonra tekrar dene.", mod.Game), "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var size = mod.File.Size >= 1048576 ? $"{mod.File.Size / 1048576.0:0.0} MB" : $"{Math.Max(1, mod.File.Size / 1024)} KB";
+        var ok = MessageBox.Show(this,
+            L.F("\"{0}\" indirilip {1} oyununa kurulsun mu?\n\nYükleyen: {2}\nDosya: {3} ({4})\n\nSadece güvendiğin modları kur.", mod.Title, mod.Game, mod.Author, mod.File.Name, size),
+            "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (ok != MessageBoxResult.Yes) return;
+
+        _activeGame = det;
+        ShowGameView("Mods");
+        RefreshAddedGamesUi();
+        try
+        {
+            var path = await SiteMods.DownloadAsync(mod, new Progress<int>(p => TxtStatusMessage.Text = L.F("İndiriliyor: {0} ({1}%)", mod.Title, p)));
+            Log(L.F("İndirildi: {0}", mod.Title));
+            if (IsStillActive(det)) InstallMods([path]);
+        }
+        catch (AccountException ex) { MessageBox.Show(this, ex.Message, "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    // ---------- Hesap (ModKit sitesi) ----------
+
+    private void ShowAccount(AccountUser? user)
+    {
+        AccountLoggedIn.Visibility = user != null ? Visibility.Visible : Visibility.Collapsed;
+        AccountLoggedOut.Visibility = user != null ? Visibility.Collapsed : Visibility.Visible;
+        TxtAccountName.Text = user != null ? L.F("{0} olarak giriş yapıldı", user.Name) : "";
+    }
+
+    private async Task RefreshAccountAsync()
+    {
+        ShowAccount(Account.Current);
+        ShowAccount(await Account.RefreshAsync());
+    }
+
+    private async void AccountLogin_Click(object sender, RoutedEventArgs e)
+    {
+        TxtAccountError.Visibility = Visibility.Collapsed;
+        BtnAccountLogin.IsEnabled = false;
+        try
+        {
+            var user = await Account.LoginAsync(TxtAccountLogin.Text, PwdAccount.Password);
+            PwdAccount.Clear();
+            ShowAccount(user);
+            Log(L.F("{0} olarak giriş yapıldı", user.Name));
+        }
+        catch (AccountException ex)
+        {
+            TxtAccountError.Text = ex.Message;
+            TxtAccountError.Visibility = Visibility.Visible;
+        }
+        finally { BtnAccountLogin.IsEnabled = true; }
+    }
+
+    private void PwdAccount_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) AccountLogin_Click(sender, e);
+    }
+
+    private async void AccountLogout_Click(object sender, RoutedEventArgs e)
+    {
+        await Account.LogoutAsync();
+        ShowAccount(null);
+    }
+
+    private void AccountRegister_Click(object sender, RoutedEventArgs e) => OpenUrl(Account.RegisterUrl);
+    private void AccountProfile_Click(object sender, RoutedEventArgs e) { if (Account.Current is { } u) OpenUrl(Account.ProfileUrl(u.Name)); }
+    private void CommunityMods_Click(object sender, RoutedEventArgs e) => OpenUrl(Account.ModsUrl(_activeGame?.Profile.Name));
+
+    private void OpenUrl(string url)
+    {
+        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch (Exception ex) { MessageBox.Show(this, ex.Message, "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning); }
     }
 
     private void OpenGameFolder_Click(object sender, RoutedEventArgs e)
@@ -1312,7 +1407,7 @@ public partial class MainWindow : Window
             {
                 if (!createIfMissing)
                 {
-                    MessageBox.Show(this, $"Klasör bulunamadı:\n{dir}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(this, L.F("Klasör bulunamadı:\n{0}", dir), "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
                 Directory.CreateDirectory(dir);
@@ -1321,7 +1416,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Klasör açılamadı:\n{dir}\n\n{ex.Message}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, L.F("Klasör açılamadı:\n{0}\n\n{1}", dir, ex.Message), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -1338,12 +1433,12 @@ public partial class MainWindow : Window
             try
             {
                 Process.Start(new ProcessStartInfo($"steam://rungameid/{appId}") { UseShellExecute = true });
-                Log($"Oyun Steam üzerinden başlatıldı: {_activeGame.Profile.Name}");
+                Log(L.F("Oyun Steam üzerinden başlatıldı: {0}", _activeGame.Profile.Name));
                 return;
             }
             catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
             {
-                Log("Steam başlatılamadı, doğrudan exe deneniyor.");
+                Log(L.T("Steam başlatılamadı, doğrudan exe deneniyor."));
             }
         }
 
@@ -1354,11 +1449,11 @@ public partial class MainWindow : Window
                 WorkingDirectory = Path.GetDirectoryName(_activeGame.ExePath)!,
                 UseShellExecute = true
             });
-            Log($"Oyun başlatıldı: {Path.GetFileName(_activeGame.ExePath)}");
+            Log(L.F("Oyun başlatıldı: {0}", Path.GetFileName(_activeGame.ExePath)));
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Oyun başlatılamadı: {ex.Message}", "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, L.F("Oyun başlatılamadı: {0}", ex.Message), "ModKit", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -1372,7 +1467,7 @@ public partial class MainWindow : Window
             .Select(p => new ProfileRowItem(p))
             .ToList();
         ProfilesTable.ItemsSource = filtered;
-        TxtProfilesSubtitle.Text = $"Oyun tanıma ve uzantı kuralları ({_profiles.Count} desteklenen oyun profili)";
+        TxtProfilesSubtitle.Text = L.F("Oyun tanıma ve uzantı kuralları ({0} desteklenen oyun profili)", _profiles.Count);
         RefreshGamesViewLists();
     }
 
@@ -1392,7 +1487,7 @@ public partial class MainWindow : Window
         {
             RefreshProfilesUi();
             ScanLibrariesAsync();
-            Log("Yeni oyun profili kaydedildi.");
+            Log(L.T("Yeni oyun profili kaydedildi."));
         }
     }
 
@@ -1405,7 +1500,7 @@ public partial class MainWindow : Window
             {
                 RefreshProfilesUi();
                 ScanLibrariesAsync();
-                Log($"Profil güncellendi: {row.Name}");
+                Log(L.F("Profil güncellendi: {0}", row.Name));
             }
         }
     }
@@ -1415,15 +1510,15 @@ public partial class MainWindow : Window
         if (sender is not Button btn || btn.CommandParameter is not ProfileRowItem row) return;
         if (row.Profile.IsCatalog)
         {
-            MessageBox.Show(this, "Yerleşik katalog profilleri silinemez; ancak 'Düzenle' ile kendi özel profilinizi oluşturup üzerine yazabilirsiniz.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, L.T("Yerleşik katalog profilleri silinemez; ancak 'Düzenle' ile kendi özel profilinizi oluşturup üzerine yazabilirsiniz."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         if (string.IsNullOrWhiteSpace(row.Profile.SourceFile) || !File.Exists(row.Profile.SourceFile)) return;
-        var r = MessageBox.Show(this, $"'{row.Name}' profili silinsin mi?", "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        var r = MessageBox.Show(this, L.F("'{0}' profili silinsin mi?", row.Name), "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (r != MessageBoxResult.Yes) return;
         File.Delete(row.Profile.SourceFile);
         RefreshProfilesUi();
-        Log($"Profil silindi: {row.Name}");
+        Log(L.F("Profil silindi: {0}", row.Name));
     }
 
     private void OpenProfilesFolder_Click(object sender, RoutedEventArgs e)
@@ -1443,7 +1538,7 @@ public partial class MainWindow : Window
             {
                 var dest = Path.Combine(_profilesDir, Path.GetFileName(f));
                 File.Copy(f, dest, overwrite: true);
-                Log($"Profil içe aktarıldı: {Path.GetFileName(f)}");
+                Log(L.F("Profil içe aktarıldı: {0}", Path.GetFileName(f)));
             }
         }
         RefreshProfilesUi();
@@ -1473,7 +1568,7 @@ public partial class MainWindow : Window
         if (needs.Count == 0)
         {
             if (force)
-                MessageBox.Show(this, "Bu oyun için ek bir kütüphane gerekmiyor. Modları doğrudan kurabilirsin.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(this, L.T("Bu oyun için ek bir kütüphane gerekmiyor. Modları doğrudan kurabilirsin."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         // Kendiliğinden sadece ZORUNLU ve eksik bir kütüphane varsa sor; isteğe bağlılar butonla açılır.
@@ -1488,7 +1583,7 @@ public partial class MainWindow : Window
         }
         if (dlg.AnyInstalled)
         {
-            Log($"Kütüphane kuruldu: {game.Profile.Name}");
+            Log(L.F("Kütüphane kuruldu: {0}", game.Profile.Name));
             ScanExternalModsAsync();
         }
     }
@@ -1501,7 +1596,7 @@ public partial class MainWindow : Window
         _settings.LibraryRepo = TxtLibraryRepo.Text.Trim();
         SettingsStore.Save(_settings);
         _frameworks = null;
-        Log("Kütüphane deposu kaydedildi.");
+        Log(L.T("Kütüphane deposu kaydedildi."));
     }
 
     // ---------- Settings ----------
@@ -1518,7 +1613,7 @@ public partial class MainWindow : Window
         SettingsStore.Save(_settings);
         UpdateStatusBarMethod();
         if (_activeGame != null) RefreshActiveGameWorkspace();
-        Log("Ayarlar kaydedildi.");
+        Log(L.T("Ayarlar kaydedildi."));
     }
 
     private void CardSize_Checked(object sender, RoutedEventArgs e)
@@ -1532,14 +1627,14 @@ public partial class MainWindow : Window
     private void UpdateCacheSizeText()
     {
         var mb = ArtCache.DiskSize() / 1024d / 1024d;
-        TxtCacheSize.Text = $"Kapak ve logo görselleri · {mb:0.0} MB. Silinirse gerektikçe yeniden indirilir.";
+        TxtCacheSize.Text = L.F("Kapak ve logo görselleri · {0:0.0} MB. Silinirse gerektikçe yeniden indirilir.", mb);
     }
 
     private void ClearCache_Click(object sender, RoutedEventArgs e)
     {
         ArtCache.ClearDisk();
         UpdateCacheSizeText();
-        Log("Görsel önbelleği temizlendi.");
+        Log(L.T("Görsel önbelleği temizlendi."));
     }
 
     private static void OpenPath(string path)
@@ -1560,10 +1655,39 @@ public partial class MainWindow : Window
     {
         var log = Path.Combine(DataDir, "error.log");
         if (File.Exists(log)) OpenPath(log);
-        else MessageBox.Show(this, "Henüz hata kaydı yok.", "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
+        else MessageBox.Show(this, L.T("Henüz hata kaydı yok."), "ModKit", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void OpenGitHub_Click(object sender, RoutedEventArgs e) => OpenPath("https://github.com/TroJan-real/ModKit");
+
+    private void BuildLanguagePicker()
+    {
+        LanguagePicker.Children.Clear();
+        foreach (var (code, name) in L.Languages)
+        {
+            var rb = new RadioButton { Content = name, Tag = code, GroupName = "Language", Style = (Style)FindResource("SegmentButton"), IsChecked = code == L.Code };
+            rb.Checked += Language_Checked;
+            LanguagePicker.Children.Add(rb);
+        }
+    }
+
+    private void Language_Checked(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded || _applyingSettings || sender is not RadioButton { Tag: string code } || code == L.Code) return;
+        // soru yeni dilde sorulur: dil secen kisi eskisini okuyamayabilir
+        var map = code == "tr" ? new Dictionary<string, string>() : L.Load(code);
+        string In(string tr) => map.TryGetValue(tr, out var v) && v.Length > 0 ? v : tr;
+        if (MessageBox.Show(this, In("ModKit yeni dille yeniden başlatılsın mı?"), "ModKit", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+        {
+            _applyingSettings = true; BuildLanguagePicker(); _applyingSettings = false;
+            return;
+        }
+        if (_busy) { Log(L.T("Önce süren mod işleminin bitmesini bekle.")); return; }
+        _settings.Language = code;
+        SettingsStore.Save(_settings);
+        Process.Start(new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false });
+        Application.Current.Shutdown();
+    }
 
     private void BuildThemePicker()
     {
@@ -1610,10 +1734,10 @@ public partial class MainWindow : Window
     {
         if (_activeGame == null || sender is not Button { CommandParameter: string name }) return;
         bool copy = _settings.ForceCopy;
-        if (await RunModOp($"'{name}' profiline geçiliyor…", s =>
+        if (await RunModOp(L.F("'{0}' profiline geçiliyor…", name), s =>
             {
                 var res = s.SwitchProfile(name, copy);
-                return $"Profil: {name} ({res.Linked + res.Copied} dosya dağıtıldı, {res.Removed} kaldırıldı)";
+                return L.F("Profil: {0} ({1} dosya dağıtıldı, {2} kaldırıldı)", name, res.Linked + res.Copied, res.Removed);
             }))
             RefreshAddedGamesUi();
     }
@@ -1634,11 +1758,11 @@ public partial class MainWindow : Window
         CloseNewProfileBox();
         if (name.Length == 0) return;
         bool copy = _settings.ForceCopy;
-        if (await RunModOp($"'{name}' profili oluşturuluyor…", s =>
+        if (await RunModOp(L.F("'{0}' profili oluşturuluyor…", name), s =>
             {
                 s.CreateProfile(name);
                 s.SwitchProfile(name, copy);
-                return $"Yeni profil: {name}. Tüm modlar bu profilde kapalı; istediklerini aç.";
+                return L.F("Yeni profil: {0}. Tüm modlar bu profilde kapalı; istediklerini aç.", name);
             }))
             RefreshAddedGamesUi();
     }
@@ -1655,14 +1779,14 @@ public partial class MainWindow : Window
     {
         e.Handled = true; // ust dugmeye (profile gec) gitmesin
         if (_activeGame == null || sender is not Button { CommandParameter: string name }) return;
-        if (MessageBox.Show(this, $"'{name}' profili silinsin mi? Modlar silinmez, sadece bu profilin seçimi gider.", "Profili sil",
+        if (MessageBox.Show(this, L.F("'{0}' profili silinsin mi? Modlar silinmez, sadece bu profilin seçimi gider.", name), L.T("Profili sil"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-        await RunModOp("Profil siliniyor…", s => { s.DeleteProfile(name); return $"Profil silindi: {name}"; });
+        await RunModOp(L.T("Profil siliniyor…"), s => { s.DeleteProfile(name); return L.F("Profil silindi: {0}", name); });
     }
 
     private void ResetSettings_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show(this, "Tüm ayarlar varsayılana dönsün mü? Eklediğin oyunlar ve modlar etkilenmez.", "Ayarları sıfırla",
+        if (MessageBox.Show(this, L.T("Tüm ayarlar varsayılana dönsün mü? Eklediğin oyunlar ve modlar etkilenmez."), L.T("Ayarları sıfırla"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         _settings = new AppSettings { Recent = _settings.Recent };
         SettingsStore.Save(_settings);
@@ -1672,12 +1796,12 @@ public partial class MainWindow : Window
         ScanPathsList.ItemsSource = _settings.ScanPaths;
         _frameworks = null;
         RebuildGamesRows();
-        Log("Ayarlar sıfırlandı.");
+        Log(L.T("Ayarlar sıfırlandı."));
     }
 
     private void AddScanPath_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = "Taranacak oyun kütüphanesi klasörü seç" };
+        var dlg = new OpenFolderDialog { Title = L.T("Taranacak oyun kütüphanesi klasörü seç") };
         if (dlg.ShowDialog(this) != true) return;
         if (!_settings.ScanPaths.Contains(dlg.FolderName, StringComparer.OrdinalIgnoreCase))
         {
@@ -1770,9 +1894,9 @@ public class ProfileRowItem : INotifyPropertyChanged
 
     public GameProfile Profile { get; }
     public string Name => Profile.Name;
-    public string ModFolderDisplay => string.IsNullOrWhiteSpace(Profile.ModFolder) ? "(oyun kökü)" : Profile.ModFolder;
+    public string ModFolderDisplay => string.IsNullOrWhiteSpace(Profile.ModFolder) ? L.T("(oyun kökü)") : Profile.ModFolder;
     public string SteamIdDisplay => string.IsNullOrWhiteSpace(Profile.SteamAppId) ? "—" : Profile.SteamAppId;
-    public string RulesCountDisplay => $"{Profile.Rules.Count} kural";
+    public string RulesCountDisplay => L.F("{0} kural", Profile.Rules.Count);
 
     /// <summary>Satir ekrana geldiginde (binding okununca) logo tembel olarak yuklenir.</summary>
     public ImageSource? Logo
@@ -1822,6 +1946,7 @@ public record ProfileRow(string Name, int EnabledCount, bool IsActive)
 {
     public string? Tag => IsActive ? "Active" : null;
     public string CountLabel => EnabledCount.ToString();
+    public string DisplayName => Name == ModStore.DefaultProfile ? L.T(Name) : Name;
     public Visibility DeleteVisibility => IsActive ? Visibility.Collapsed : Visibility.Visible;
 }
 
