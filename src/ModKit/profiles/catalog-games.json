@@ -2298,6 +2298,25 @@
     "steamAppId": "1562430"
   },
   {
+    "name": "Drunken Goddess Reflux",
+    "exe": [
+      "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+    ],
+    "files": [],
+    "modFolder": "Content/Paks/~mods",
+    "rules": [
+      {
+        "ext": [
+          ".pak",
+          ".utoc",
+          ".ucas"
+        ],
+        "target": "Content/Paks/~mods"
+      }
+    ],
+    "steamAppId": "4150720"
+  },
+  {
     "name": "Duck Game",
     "exe": [
       "DuckGame.exe"

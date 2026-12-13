@@ -16,7 +16,7 @@ echo Kurulum sihirbazi olusturuluyor...
 if errorlevel 1 goto fail
 
 echo.
-echo Hazir: dist\ModKit-Setup-0.7.6.exe
+echo Hazir: dist\ModKit-Setup-0.7.7.exe
 pause
 exit /b 0
 

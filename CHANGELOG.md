@@ -1,6 +1,7 @@
 # Changelog
 
-## Sonraki sürüm
+## v0.7.7 - 5 dil, ModKit hesabı, yeni oyun
+- **Yeni oyun: Drunken Goddess Reflux.** Steam'den kuruluysa otomatik bulunur. Pak modları (`.pak/.utoc/.ucas`) `Content/Paks/~mods` içine kurulur; hile menüsü gibi kod modları için UE4SS isteğe bağlı altyapı olarak sunulur.
 - **Diller:** Arayüz artık Türkçe, English, Deutsch, Русский ve Español. Ayarlar → Görünüm → Dil; boşken Windows'un dili kullanılır (desteklenmiyorsa İngilizce). Dil değişince ModKit yeniden başlar.
 - **ModKit hesabı:** Ayarlar → Hesap'tan sitedeki hesapla giriş yapılır. Şifre saklanmaz; sadece Windows (DPAPI) ile şifrelenmiş bir oturum anahtarı `%APPDATA%\ModKit\account.dat`'ta tutulur. Çıkışta sunucudaki oturum da kapanır. ModKit hesapsız da tam çalışır.
 - **Topluluk modları:** Oyunun mod sayfasındaki yeni düğme, o oyunun sitedeki modlarını tarayıcıda açar.

@@ -2873,6 +2873,17 @@
     }
    ],
    "steamAppId": "1435790"
+  },
+  {
+   "name": "Drunken Goddess Reflux",
+   "frameworks": [
+    {
+     "id": "ue4ss",
+     "optional": true,
+     "note": "Kod modlari (hile menusu vb.) icin. .pak ceviri/gorsel modlari icin gerekmez."
+    }
+   ],
+   "steamAppId": "4150720"
   }
  ]
 }
