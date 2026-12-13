@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.7.8 - güncelleme indirme düzeltmesi
+- **Güncelleme yarıda kalmıyor:** Bazı internet bağlantıları GitHub'dan indirilen dosyayı birkaç MB'ta kesiyor; güncelleme "Unable to read data from the transport connection" hatasıyla duruyordu. İndirme artık koptuğu yerden devam ediyor (ilerleme olduğu sürece tekrar dener).
+
 ## v0.7.7 - 5 dil, ModKit hesabı, yeni oyun
 - **Yeni oyun: Drunken Goddess Reflux.** Steam'den kuruluysa otomatik bulunur. Pak modları (`.pak/.utoc/.ucas`) `Content/Paks/~mods` içine kurulur; hile menüsü gibi kod modları için UE4SS isteğe bağlı altyapı olarak sunulur.
 - **Diller:** Arayüz artık Türkçe, English, Deutsch, Русский ve Español. Ayarlar → Görünüm → Dil; boşken Windows'un dili kullanılır (desteklenmiyorsa İngilizce). Dil değişince ModKit yeniden başlar.

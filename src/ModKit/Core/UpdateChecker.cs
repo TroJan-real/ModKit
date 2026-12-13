@@ -60,25 +60,52 @@ public static class UpdateChecker
             setup, r.TryGetProperty("body", out var b) ? b.GetString() ?? "" : "");
     }
 
-    /// <summary>Kurulum dosyasini %TEMP%'e indirir, yolunu dondurur.</summary>
-    public static async Task<string> DownloadSetupAsync(UpdateInfo info, IProgress<int>? progress)
+    /// <summary>Kurulum dosyasini %TEMP%'e indirir, yolunu dondurur. Baglanti koparsa kaldigi yerden devam eder
+    /// (bazi aglar GitHub indirmelerini birkac MB'ta kesiyor).</summary>
+    public static async Task<string> DownloadSetupAsync(UpdateInfo info, IProgress<int>? progress) =>
+        await DownloadResumableAsync(info.SetupUrl!, Path.Combine(Path.GetTempPath(), $"ModKit-Setup-{info.Version}.exe"), progress).ConfigureAwait(false);
+
+    public static async Task<string> DownloadResumableAsync(string url, string path, IProgress<int>? progress, int maxStalls = 5)
     {
-        var path = Path.Combine(Path.GetTempPath(), $"ModKit-Setup-{info.Version}.exe");
-        using var resp = await Http.GetAsync(info.SetupUrl, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
-        resp.EnsureSuccessStatusCode();
-        var total = resp.Content.Headers.ContentLength ?? 0;
         var tmp = path + ".part";
-        await using (var src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
-        await using (var dst = File.Create(tmp))
+        long done = 0, total = 0;
+        int last = -1, stalls = 0;
+        await using (var dst = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
         {
-            var buf = new byte[81920];
-            long done = 0; int last = -1, n;
-            while ((n = await src.ReadAsync(buf).ConfigureAwait(false)) > 0)
+            while (true)
             {
-                await dst.WriteAsync(buf.AsMemory(0, n)).ConfigureAwait(false);
-                done += n;
-                var pct = total > 0 ? (int)(done * 100 / total) : 0;
-                if (pct != last) { last = pct; progress?.Report(pct); }
+                var before = done;
+                try
+                {
+                    using var req = new HttpRequestMessage(HttpMethod.Get, url);
+                    if (done > 0) req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(done, null);
+                    using var resp = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+                    resp.EnsureSuccessStatusCode();
+                    if (done > 0 && resp.StatusCode != System.Net.HttpStatusCode.PartialContent)
+                    {   // sunucu devam etmeyi desteklemiyor: bastan yaz
+                        done = 0; dst.SetLength(0); dst.Position = 0;
+                    }
+                    if (total == 0) total = resp.Content.Headers.ContentRange?.Length ?? done + (resp.Content.Headers.ContentLength ?? 0);
+                    await using var src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false);
+                    var buf = new byte[81920];
+                    int n;
+                    while ((n = await src.ReadAsync(buf).ConfigureAwait(false)) > 0)
+                    {
+                        await dst.WriteAsync(buf.AsMemory(0, n)).ConfigureAwait(false);
+                        done += n;
+                        var pct = total > 0 ? (int)(done * 100 / total) : 0;
+                        if (pct != last) { last = pct; progress?.Report(pct); }
+                    }
+                    if (total == 0 || done >= total) break;
+                    throw new IOException("Indirme yarida kaldi.");
+                }
+                catch (Exception ex) when (ex is IOException or TaskCanceledException || ex is HttpRequestException { StatusCode: null })
+                {
+                    // ilerleme oldukca sinirsiz, ilerlemeden ust uste maxStalls kez koparsa vazgec
+                    stalls = done > before ? 0 : stalls + 1;
+                    if (stalls >= maxStalls) throw;
+                    await Task.Delay(1000).ConfigureAwait(false);
+                }
             }
         }
         File.Move(tmp, path, overwrite: true);

@@ -519,6 +519,35 @@ List<string> UpdateTests()
     Check(UpdateChecker.Parse(Rel("v0.9.0", pre: true), cur) == null, "guncelleme: on surum (prerelease) bildirilmez");
     Check(UpdateChecker.Parse(Rel("v0.8.0", asset: "kaynak.zip"), cur)?.SetupUrl == null, "guncelleme: kurulum dosyasi yoksa sayfa linkine duser");
     Check(UpdateChecker.Parse(Rel("son-surum"), cur) == null, "guncelleme: surum olmayan etiket yok sayilir");
+
+    // Bazi aglar GitHub indirmesini birkac MB'ta kesiyor: her istekte 300 KB sonra baglantiyi koparan sunucu
+    try
+    {
+        var data = new byte[1_000_003]; new Random(7).NextBytes(data);
+        var port = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0); port.Start(); var pn = ((System.Net.IPEndPoint)port.LocalEndpoint).Port; port.Stop();
+        using var srv = new System.Net.HttpListener(); srv.Prefixes.Add($"http://127.0.0.1:{pn}/"); srv.Start();
+        int hits = 0; bool ranged = false;
+        _ = Task.Run(async () =>
+        {
+            while (srv.IsListening)
+            {
+                System.Net.HttpListenerContext ctx; try { ctx = await srv.GetContextAsync(); } catch { return; }
+                hits++;
+                long from = 0;
+                if (ctx.Request.Headers["Range"] is { } rg) { ranged = true; from = long.Parse(rg[6..].TrimEnd('-')); ctx.Response.StatusCode = 206; ctx.Response.AddHeader("Content-Range", $"bytes {from}-{data.Length - 1}/{data.Length}"); }
+                ctx.Response.ContentLength64 = data.Length - from;
+                var chunk = (int)Math.Min(300_000, data.Length - from);
+                try { ctx.Response.OutputStream.Write(data, (int)from, chunk); ctx.Response.OutputStream.Flush(); } catch { }
+                if (from + chunk < data.Length) ctx.Response.Abort(); else ctx.Response.Close();
+            }
+        });
+        var dst = Path.Combine(Path.GetTempPath(), "modkit-dl-test.bin");
+        var got = UpdateChecker.DownloadResumableAsync($"http://127.0.0.1:{pn}/setup.exe", dst, null).GetAwaiter().GetResult();
+        Check(ranged && hits >= 4 && File.ReadAllBytes(got).AsSpan().SequenceEqual(data), "guncelleme: baglanti koparsa kaldigi yerden devam eder, dosya eksiksiz");
+        File.Delete(got);
+        srv.Stop();
+    }
+    catch (Exception ex) { r.Add("HATA guncelleme indirme testi: " + ex.Message); }
     return r;
 }
 
