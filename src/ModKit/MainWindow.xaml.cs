@@ -63,6 +63,7 @@ public partial class MainWindow : Window
             st.BeginAnimation(ScaleTransform.ScaleXProperty, grow);
             st.BeginAnimation(ScaleTransform.ScaleYProperty, grow);
         }
+        StartGuideOnLaunch();
     }
 
     private void LoadAll(AppSettings settings, List<GameProfile> profiles)
@@ -150,6 +151,7 @@ public partial class MainWindow : Window
         ChkSettingShowSplash.IsChecked = _settings.ShowSplash;
         ChkSettingStartupSound.IsChecked = _settings.PlayStartupSound;
         ChkSettingAutoScan.IsChecked = _settings.AutoScanOnStart;
+        ChkSettingGuide.IsChecked = _settings.ShowGuide;
         (_settings.CardSize switch { "Küçük" => RbCardSmall, "Büyük" => RbCardLarge, _ => RbCardMedium }).IsChecked = true;
         BuildThemePicker();
         BuildLanguagePicker();
@@ -261,6 +263,7 @@ public partial class MainWindow : Window
         }
         else
         {
+            if (!Guide.IsTourRunning) Guide.HideNow(); // gecmis paneli ayni koseyi kullaniyor, Kira o sirada konusmaz
             AnimateViewIn(ActivityDrawer);
         }
     }
@@ -368,6 +371,7 @@ public partial class MainWindow : Window
                 AnimateViewIn(ViewGameMods);
                 break;
         }
+        if (tab == "Mods") KiraOnGameOpened();
     }
 
     private void HideAllViews()
@@ -1119,6 +1123,8 @@ public partial class MainWindow : Window
 
         var summary = L.F("{0} mod kuruldu", installed.Count) + (skipped > 0 ? L.F(", {0} atlandı", skipped) : "") + (failed.Count > 0 ? L.F(", {0} hata", failed.Count) : "");
         Log(summary);
+        if (failed.Count > 0) KiraSay(GuideLines.InstallFailed(), 0.7, TimeSpan.FromSeconds(10), force: true);
+        else if (installed.Count > 0) KiraSay(GuideLines.Installed(installed.Count), 0.5, TimeSpan.FromSeconds(20));
         if (failed.Count > 0)
             MessageBox.Show(this, summary + L.T(".\n\nKurulamayanlar:\n• ") + string.Join("\n• ", failed), "ModKit", MessageBoxButton.OK, MessageBoxImage.Warning);
 
@@ -1324,11 +1330,12 @@ public partial class MainWindow : Window
     private async void DeployMods_Click(object sender, RoutedEventArgs e)
     {
         bool copy = _settings.ForceCopy;
-        await RunModOp(L.T("Oyun klasörüne dağıtılıyor…"), s =>
+        if (await RunModOp(L.T("Oyun klasörüne dağıtılıyor…"), s =>
         {
             var res = s.Deploy(copy);
             return L.F("Dağıtım: {0} hardlink, {1} kopya, {2} kaldırıldı", res.Linked, res.Copied, res.Removed);
-        });
+        }))
+            KiraSay(GuideLines.Deployed(), 0.35, TimeSpan.FromSeconds(20));
     }
 
     private async void PurgeMods_Click(object sender, RoutedEventArgs e)
@@ -1341,7 +1348,8 @@ public partial class MainWindow : Window
                 L.T("ModKit Geri Al"), MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (r != MessageBoxResult.Yes) return;
         }
-        await RunModOp(L.T("Modlar oyundan çekiliyor…"), s => L.F("Geri Al: {0} dosya oyundan çekildi, orijinaller geri yüklendi.", s.Purge()));
+        if (await RunModOp(L.T("Modlar oyundan çekiliyor…"), s => L.F("Geri Al: {0} dosya oyundan çekildi, orijinaller geri yüklendi.", s.Purge())))
+            KiraSay(GuideLines.Purged(), 0.4, TimeSpan.FromSeconds(20));
     }
 
     // ---------- Siteden tek tikla kurulum (modkit://install) ----------
@@ -1484,6 +1492,7 @@ public partial class MainWindow : Window
             {
                 Process.Start(new ProcessStartInfo($"steam://rungameid/{appId}") { UseShellExecute = true });
                 Log(L.F("Oyun Steam üzerinden başlatıldı: {0}", _activeGame.Profile.Name));
+                KiraOnLaunch(_activeGame.Profile.Name);
                 return;
             }
             catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
@@ -1500,6 +1509,7 @@ public partial class MainWindow : Window
                 UseShellExecute = true
             });
             Log(L.F("Oyun başlatıldı: {0}", Path.GetFileName(_activeGame.ExePath)));
+            KiraOnLaunch(_activeGame.Profile.Name);
         }
         catch (Exception ex)
         {
@@ -1661,6 +1671,12 @@ public partial class MainWindow : Window
         _settings.ShowSplash = ChkSettingShowSplash.IsChecked == true;
         _settings.PlayStartupSound = ChkSettingStartupSound.IsChecked == true;
         _settings.AutoScanOnStart = ChkSettingAutoScan.IsChecked == true;
+        if (_settings.ShowGuide != (ChkSettingGuide.IsChecked == true))
+        {
+            _settings.ShowGuide = ChkSettingGuide.IsChecked == true;
+            ApplyGuideVisibility();
+            if (_settings.ShowGuide) KiraSay(new("happy", L.T("Geri döndüm! Özledin mi?")), 1, TimeSpan.Zero, force: true);
+        }
         SettingsStore.Save(_settings);
         UpdateStatusBarMethod();
         if (_activeGame != null) RefreshActiveGameWorkspace();
@@ -1839,7 +1855,7 @@ public partial class MainWindow : Window
     {
         if (MessageBox.Show(this, L.T("Tüm ayarlar varsayılana dönsün mü? Eklediğin oyunlar ve modlar etkilenmez."), L.T("Ayarları sıfırla"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-        _settings = new AppSettings { Recent = _settings.Recent };
+        _settings = new AppSettings { Recent = _settings.Recent, GuideDone = _settings.GuideDone };
         SettingsStore.Save(_settings);
         Themes.Apply(_settings.Theme);
         ApplySettingsToUi();

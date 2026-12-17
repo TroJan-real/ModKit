@@ -1,5 +1,11 @@
 # Changelog
 
+## Yayınlanmamış - rehber asistan
+- **Rehber asistan (Kira):** ModKit ilk kez açılınca sağ alt köşede Kira belirir ve uygulamayı 10 adımda anlatır: oyun bulma, mod kurma, kurulum planı, Dağıt / Geri Al, Sağlık Raporu, işlem geçmişi ve ayarlar. Her adımda ilgili sayfayı açar, anlattığı düğmeyi parlayan bir çerçeveyle gösterir ve duruma göre yüz ifadesi değişir (11 ifade). Tur istenince geçilebilir, bir daha kendiliğinden açılmaz.
+- **Kira konuşur:** Konuşmadığı zaman gizlidir; bir şey diyeceği zaman sağ alttan yükselir, birkaç saniye sonra iner (fare üstündeyse bekler, tıklayınca hemen kapanır). Açılışta saate göre hoş geldin der (sabah, öğlen, akşam, gece, hafta sonu). Oyun sayfası açılınca bazen oyuna özel bir laf eder (Skyrim, Stardew, Cyberpunk, Elden Ring ve 20'ye yakın oyun; diğerlerinde genel). "Oyunu Başlat"a basınca "açılıyor" der, gece geç saatte uyarır. Mod kurulunca, dağıtılınca, Geri Al'dan sonra ara sıra yorum yapar; kurulum hatasında üzülür. Ara sıra (7-14 dakikada bir, pencere öndeyken) saate göre bir şey söyler. Her seferinde konuşmaz: olaya göre şans ve bekleme süresi var, aynı cümleyi arka arkaya söylemez.
+- Ayarlar › Genel › Rehber asistanı: Kira'yı kapatır/açar, "Turu başlat" turu tekrar açar. İşlem geçmişi paneli açıkken konuşmaz.
+- Görseller `tools/guide_images.py` ile hazırlanır: hepsi aynı ölçek ve hizaya getirilir (saçın tepesi ile şortun alt kenarı arası sabit), alt kenar yumuşakça silinir.
+
 ## v0.7.9 - sağlık raporu, mod yükleyiciler doğru yere
 - **Sağlık Raporu:** Her oyunun sol menüsünde yeni bölüm: mod altyapıları (kurulu / isteğe bağlı / eksik), eksik mod gereksinimleri, çakışmalar ve ModKit dışında kurulmuş modlar tek sayfada. Sorun varsa menüde sayı çıkar. Mod listesinin üstündeki sarı uyarı kutusu kaldırıldı.
 - **Mod yükleyiciler doğru yere kuruluyor:** UE4SS (`dwmapi.dll`, `ue4ss/`), ASI yükleyici, ReShade/ENB gibi oyunun exe'sinin yanına giden dosyalar artık exe klasörüne kurulur (Unreal oyunlarında `<Proje>/Binaries/Win64`). Önceden hepsi profildeki mod klasörüne (ör. `Content/Paks/~mods`) düşük güvenle yığılıyordu. Tek başına UE4SS script modları (`<Ad>/Scripts/main.lua`) `ue4ss/Mods/<Ad>/` altına gider.

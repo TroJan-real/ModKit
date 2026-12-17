@@ -19,6 +19,7 @@
   <ItemGroup>
     <Resource Include="Assets\modkit.ico" />
     <Resource Include="Assets\startup.wav" />
+    <Resource Include="Assets\guide\*.png" />
     <EmbeddedResource Include="lang\*.json" LogicalName="ModKit.lang.%(Filename).json" />
     <!-- Always + ExcludeFromSingleFile: PreserveNewest ile ayni publish klasorune ikinci kez derleyince
          profiller siliniyordu (kurulum paketi profilsiz cikti, tum oyunlar "Bilinmeyen" goruldu). -->

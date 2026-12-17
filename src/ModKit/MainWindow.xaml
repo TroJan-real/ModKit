@@ -286,7 +286,7 @@
                         </Border>
 
                         <!-- 3 Simple Quick Actions -->
-                        <Grid Margin="0,0,0,20">
+                        <Grid x:Name="DashQuickActions" Margin="0,0,0,20">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="12" />
@@ -738,6 +738,16 @@
                                         <TextBlock Text="Steam, GOG, Epic ve tarama klasörlerindeki yeni oyunları her açılışta arar. Kapalıyken sadece 'Diski Tara' ile taranır." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
                                     <CheckBox x:Name="ChkSettingAutoScan" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                </Grid>
+                                <Border Style="{StaticResource SettingsDivider}" />
+                                <Grid x:Name="GuideSettingsRow" Style="{StaticResource SettingsRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Rehber asistanı" Style="{StaticResource SettingsTitle}" />
+                                        <TextBlock Text="Kira ara sıra sağ alttan çıkıp konuşur: açılışta, oyun açınca, oyunu başlatınca ve saate göre. Konuşmadığında gizlenir." Style="{StaticResource SettingsHint}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Turu başlat" Style="{StaticResource SecondaryButton}" Margin="0,0,12,0" VerticalAlignment="Center" Click="StartGuideTour_Click" />
+                                    <CheckBox x:Name="ChkSettingGuide" Grid.Column="2" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -1451,6 +1461,17 @@
                 </Border>
             </Grid>
         </Grid>
+
+        <!-- Rehber: vurgu cercevesi (tiklamayi engellemez) ve sag alttaki asistan -->
+        <Canvas x:Name="GuideHighlightLayer" Grid.RowSpan="3" IsHitTestVisible="False" Panel.ZIndex="50">
+            <Border x:Name="GuideHighlight" Visibility="Collapsed" CornerRadius="12" BorderThickness="2"
+                    BorderBrush="{DynamicResource AccentLightBrush}" Background="#14FFFFFF">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="22" ShadowDepth="0" Opacity="0.9" Color="#F59E3B" />
+                </Border.Effect>
+            </Border>
+        </Canvas>
+        <local:GuideAssistant x:Name="Guide" Grid.Row="1" Panel.ZIndex="60" Margin="0,0,14,0" />
 
         <!-- Bottom Status Bar -->
         <Border Grid.Row="2" Height="28" Background="{DynamicResource Surface141418Brush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="14,0">

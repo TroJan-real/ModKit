@@ -92,4 +92,8 @@ public class AppSettings
     public string LibraryRepo { get; set; } = "";
     /// <summary>"Bir daha sorma" denen oyunlar (oyun klasoru yolu).</summary>
     public List<string> FrameworkSkipped { get; set; } = [];
+    /// <summary>Ilk acilis turu izlendi ya da gecildi; bir daha kendiliginden baslamaz.</summary>
+    public bool GuideDone { get; set; }
+    /// <summary>Rehber asistan (Kira) sag alt kosede dursun.</summary>
+    public bool ShowGuide { get; set; } = true;
 }
