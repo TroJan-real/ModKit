@@ -1,6 +1,6 @@
 # Changelog
 
-## Yayınlanmamış
+## v0.8.1 - Vortex kaldırıldı, tar.gz düzeltmesi
 - **Vortex taraması kaldırıldı:** Vortex ile kurulmuş modlar artık ayrıca tanınmıyor; oyun klasöründeki tüm dışarıdan kurulmuş modlar "Mevcut Modlar" listesinde aynı şekilde görünür ve ModKit'e aktarılabilir.
 - **.tar.gz modlar kuruluyor:** `.tar.gz` arşivleri açılamıyordu, düzeltildi. Arşiv kütüphanesi (SharpCompress) güncellendi, bilinen bir güvenlik açığı kapandı.
 
