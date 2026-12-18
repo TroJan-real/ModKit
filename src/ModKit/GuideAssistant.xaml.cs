@@ -256,24 +256,31 @@ public partial class GuideAssistant : UserControl
         ImgBack.BeginAnimation(OpacityProperty, fadeOut);
         ImgFront.Source = next;
         ImgFront.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)));
-        var pop = new DoubleAnimation(0.97, 1, TimeSpan.FromMilliseconds(320)) { EasingFunction = new BackEase { Amplitude = 0.4, EasingMode = EasingMode.EaseOut } };
+        var pop = new DoubleAnimation(0.97, 1, TimeSpan.FromMilliseconds(320)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
         CharScale.BeginAnimation(ScaleTransform.ScaleXProperty, pop);
         CharScale.BeginAnimation(ScaleTransform.ScaleYProperty, pop);
     }
 
-    /// <summary>Alttan yukari kayarak gelir, sonra hafifce suzulur. Zaten ekrandaysa (inmiyorsa) bir sey yapmaz.</summary>
+    /// <summary>Alttan yukari kayarak gelir, sonra hafifce suzulur. Zaten ekrandaysa (inmiyorsa) bir sey yapmaz.
+    /// Inerken tekrar cagrilirsa bulundugu yerden geri cikar (en alta isinlanmaz).</summary>
     void Appear()
     {
         if (Visibility == Visibility.Visible && !_retreating) return;
+        bool fromHidden = Visibility != Visibility.Visible;
         _retreating = false;
         Visibility = Visibility.Visible;
-        var rise = new DoubleAnimation(_charHeight + 20, 0, TimeSpan.FromMilliseconds(520)) { EasingFunction = new BackEase { Amplitude = 0.3, EasingMode = EasingMode.EaseOut } };
+        var ease = new CubicEase { EasingMode = EasingMode.EaseOut }; // geri esneme yok: ziplamadan yerine oturur
+        var rise = fromHidden
+            ? new DoubleAnimation(_charHeight + 20, 0, TimeSpan.FromMilliseconds(460)) { EasingFunction = ease }
+            : new DoubleAnimation(0, TimeSpan.FromMilliseconds(300)) { EasingFunction = ease };
         rise.Completed += (_, _) => { if (!_retreating && _mode != Mode.Hidden) StartBob(); };
         CharShift.BeginAnimation(TranslateTransform.YProperty, rise);
-        Character.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)));
+        Character.BeginAnimation(OpacityProperty, fromHidden
+            ? new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260))
+            : new DoubleAnimation(1, TimeSpan.FromMilliseconds(200)));
     }
 
-    /// <summary>Balonu kapat, asagi kayarak kaybol.</summary>
+    /// <summary>Balonu kapat, asagi kayarak ve solarak kaybol.</summary>
     void Retreat()
     {
         _chatTimer.Stop();
@@ -281,10 +288,11 @@ public partial class GuideAssistant : UserControl
         _mode = Mode.Leaving;
         _retreating = true;
         FadeBubble();
-        var down = new DoubleAnimation(_charHeight + 20, TimeSpan.FromMilliseconds(420))
+        // EaseIn (geri esneme degil): once yukari ziplamaz, yavasca baslayip asagi kayar
+        var down = new DoubleAnimation(_charHeight + 20, TimeSpan.FromMilliseconds(380))
         {
-            BeginTime = TimeSpan.FromMilliseconds(120),
-            EasingFunction = new BackEase { Amplitude = 0.25, EasingMode = EasingMode.EaseIn }
+            BeginTime = TimeSpan.FromMilliseconds(100),
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn }
         };
         down.Completed += (_, _) =>
         {
@@ -292,9 +300,12 @@ public partial class GuideAssistant : UserControl
             _retreating = false;
             _mode = Mode.Hidden;
             BubbleHost.Visibility = Visibility.Collapsed;
+            ImgBack.BeginAnimation(OpacityProperty, null);
+            ImgBack.Source = null;
             Visibility = Visibility.Collapsed;
         };
         CharShift.BeginAnimation(TranslateTransform.YProperty, down);
+        Character.BeginAnimation(OpacityProperty, new DoubleAnimation(0, TimeSpan.FromMilliseconds(280)) { BeginTime = TimeSpan.FromMilliseconds(200) });
     }
 
     void StartBob()
