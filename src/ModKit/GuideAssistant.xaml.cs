@@ -119,6 +119,8 @@ public partial class GuideAssistant : UserControl
         BubbleHost.BeginAnimation(OpacityProperty, null);
         BubbleHost.Opacity = 0;
         BubbleHost.Visibility = Visibility.Collapsed;
+        ImgBack.BeginAnimation(OpacityProperty, null);
+        ImgBack.Source = null;
         Visibility = Visibility.Collapsed;
     }
 
@@ -237,6 +239,7 @@ public partial class GuideAssistant : UserControl
         if (ImgFront.Source == null || Visibility != Visibility.Visible)
         {
             // Gizliyken: gecis animasyonu olmadan dogrudan koy
+            ImgBack.BeginAnimation(OpacityProperty, null);
             ImgBack.Source = null;
             ImgFront.BeginAnimation(OpacityProperty, null);
             ImgFront.Opacity = 1;
@@ -244,8 +247,13 @@ public partial class GuideAssistant : UserControl
             return;
         }
 
-        // Eski duygu arkada kalir, yenisi ustte belirir: ani ziplama olmaz.
-        ImgBack.Source = ImgFront.Source;
+        // Capraz gecis: yenisi belirirken eskisi kaybolur, gecis bitince eskisi tamamen kaldirilir.
+        // (Eskisi arkada kalirsa iki pozun farki yeni gorselin saydam yerlerinden gorunur: "iki Kira".)
+        var old = ImgFront.Source;
+        ImgBack.Source = old;
+        var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(220));
+        fadeOut.Completed += (_, _) => { if (ImgBack.Source == old) ImgBack.Source = null; };
+        ImgBack.BeginAnimation(OpacityProperty, fadeOut);
         ImgFront.Source = next;
         ImgFront.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)));
         var pop = new DoubleAnimation(0.97, 1, TimeSpan.FromMilliseconds(320)) { EasingFunction = new BackEase { Amplitude = 0.4, EasingMode = EasingMode.EaseOut } };
