@@ -539,5 +539,7 @@
  "Çok mod kurduysan 'Çakışmalar' sayfası hangisinin kazandığını gösterir.": "Много модов? Страница «Конфликты» покажет, какой из них побеждает.",
  "İyi akşamlar! Akşam oyunu için hazır mıyız?": "Добрый вечер! Готов к вечерней игре?",
  "İyi günler! Öğlen arası biraz mod mu kuruyoruz?": "Добрый день! Ставим пару модов в обеденный перерыв?",
- "İyi modlamalar! Ara sıra çıkıp bir şeyler söylerim. Turu Ayarlar'dan istediğin zaman tekrar başlatabilirsin.": "Удачного моддинга! Я буду иногда появляться и что-нибудь говорить. Тур можно снова запустить в Настройках."
+ "İyi modlamalar! Ara sıra çıkıp bir şeyler söylerim. Turu Ayarlar'dan istediğin zaman tekrar başlatabilirsin.": "Удачного моддинга! Я буду иногда появляться и что-нибудь говорить. Тур можно снова запустить в Настройках.",
+ "Mod yükleyici / DLL dosyaları oyunun exe klasörüne kurulacak: {0}": "Файлы загрузчика модов / DLL будут установлены в папку с exe игры: {0}",
+ "UE4SS script modu: {0}": "Скриптовый мод UE4SS: {0}"
 }

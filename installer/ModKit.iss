@@ -3,7 +3,7 @@
 ; Not: once publish.bat ile ..\publish klasoru olusturulmus olmali.
 
 #define MyAppName "ModKit"
-#define MyAppVersion "0.7.9"
+#define MyAppVersion "0.8.0"
 #define MyAppExe "modkit.exe"
 
 ; Oyun profilleri olmadan paket cikmasin (uygulama hicbir oyunu tanimaz, hepsi "Bilinmeyen" gorunur)

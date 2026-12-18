@@ -539,5 +539,7 @@
  "Çok mod kurduysan 'Çakışmalar' sayfası hangisinin kazandığını gösterir.": "¿Muchos mods? La página «Conflictos» muestra cuál gana.",
  "İyi akşamlar! Akşam oyunu için hazır mıyız?": "¡Buenas noches! ¿Listos para jugar un rato?",
  "İyi günler! Öğlen arası biraz mod mu kuruyoruz?": "¡Buenas tardes! ¿Unos mods en la hora del almuerzo?",
- "İyi modlamalar! Ara sıra çıkıp bir şeyler söylerim. Turu Ayarlar'dan istediğin zaman tekrar başlatabilirsin.": "¡Feliz modding! De vez en cuando apareceré para decir algo. Puedes reiniciar el tour desde Ajustes cuando quieras."
+ "İyi modlamalar! Ara sıra çıkıp bir şeyler söylerim. Turu Ayarlar'dan istediğin zaman tekrar başlatabilirsin.": "¡Feliz modding! De vez en cuando apareceré para decir algo. Puedes reiniciar el tour desde Ajustes cuando quieras.",
+ "Mod yükleyici / DLL dosyaları oyunun exe klasörüne kurulacak: {0}": "Los archivos del cargador de mods / DLL se instalarán en la carpeta del exe del juego: {0}",
+ "UE4SS script modu: {0}": "Mod de script de UE4SS: {0}"
 }

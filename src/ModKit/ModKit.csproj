@@ -8,7 +8,7 @@
     <RootNamespace>ModKit</RootNamespace>
     <AssemblyName>modkit</AssemblyName>
     <ApplicationIcon>Assets\modkit.ico</ApplicationIcon>
-    <Version>0.7.9</Version>
+    <Version>0.8.0</Version>
     <Product>ModKit</Product>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
