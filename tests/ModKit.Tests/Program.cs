@@ -39,6 +39,7 @@ global.AddRange(RobustnessTests(work));
 global.AddRange(UpdateTests());
 global.AddRange(PackageTests(work));
 global.AddRange(LanguageTests());
+global.AddRange(ArchiveTests());
 global.AddRange(await AccountTests(work));
 global.AddRange(await SiteLinkTests());
 
@@ -438,6 +439,33 @@ async Task<List<string>> AccountTests(string work)
     var me = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, "http://127.0.0.1:8787/api/me");
     me.Headers.Authorization = new("Bearer", stored.RootElement.GetProperty("Token").GetString());
     Check((await (await http.SendAsync(me)).Content.ReadAsStringAsync()).Contains("\"user\":null"), "hesap: cikista sunucudaki oturum da kapanir");
+    return r;
+}
+
+// 7z/rar/tar arsivleri SharpCompress ile zip'e cevrilir: icerik ve klasorler korunmali.
+List<string> ArchiveTests()
+{
+    var r = new List<string>();
+    foreach (var ext in new[] { ".tar", ".tar.gz" })
+    {
+        var arc = Path.Combine(Path.GetTempPath(), $"modkit_test_{Guid.NewGuid():N}{ext}");
+        string? zip = null;
+        try
+        {
+            using (var fs = File.Create(arc))
+            using (var body = ext == ".tar" ? (Stream)fs : new GZipStream(fs, CompressionLevel.Fastest))
+            using (var tw = new System.Formats.Tar.TarWriter(body, System.Formats.Tar.TarEntryFormat.Ustar))
+                foreach (var (name, text) in new[] { ("MyMod/Data/a.esp", "esp"), ("MyMod/readme.txt", "oku") })
+                    tw.WriteEntry(new System.Formats.Tar.UstarTarEntry(System.Formats.Tar.TarEntryType.RegularFile, name) { DataStream = new MemoryStream(Encoding.UTF8.GetBytes(text)) });
+            zip = ArchiveConverter.ConvertToZip(arc);
+            using var z = ZipFile.OpenRead(zip);
+            var got = z.Entries.ToDictionary(e => e.FullName, e => new StreamReader(e.Open()).ReadToEnd());
+            r.Add((got.Count == 2 && got.GetValueOrDefault("MyMod/Data/a.esp") == "esp" && got.GetValueOrDefault("MyMod/readme.txt") == "oku" ? "OK   " : "HATA ")
+                  + $"arsiv: {ext} zip'e cevrilir, klasor ve icerik korunur ({string.Join(", ", got.Keys)})");
+        }
+        catch (Exception ex) { r.Add($"HATA arsiv: {ext} donusturme patladi: " + ex.Message); }
+        finally { File.Delete(arc); if (zip != null) File.Delete(zip); }
+    }
     return r;
 }
 

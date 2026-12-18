@@ -430,7 +430,7 @@ public sealed class FrameworkManager
         var dest = toTemp ? Path.Combine(tmp, "x") : targetDir!;
         Directory.CreateDirectory(dest);
 
-        using var arc = ArchiveFactory.Open(archivePath);
+        using var arc = ArchiveFactory.OpenArchive(archivePath);
         var entries = arc.Entries.Where(e => !e.IsDirectory && e.Key != null).ToList();
         if (entries.Count == 0) return null;
 
