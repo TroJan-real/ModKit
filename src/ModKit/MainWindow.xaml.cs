@@ -793,14 +793,9 @@ public partial class MainWindow : Window
                 ExternalModBadge.Visibility = found.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
                 TxtExternalBadgeCount.Text = found.Count.ToString();
                 _hExternal = found.Count; UpdateHealth();
-                int vortexCount = found.Count(m => m.IsManagedElsewhere);
-                TxtExternalModsTitle.Text = vortexCount > 0
-                    ? L.F("Oyun Klasöründe Bulunan Mevcut Modlar ({0})  •  Vortex: {1}", found.Count, vortexCount)
-                    : L.F("Oyun Klasöründe Bulunan Mevcut Modlar ({0})", found.Count);
-                TxtExternalModsHint.Text = vortexCount > 0
-                    ? L.T("Vortex ile kurulan modlar salt okunur gösterilir; onları Vortex'ten yönetmeye devam et (ModKit dokunmaz). Elle kurulanları 'ModKit'e Aktar' ile yönetebilirsin.")
-                    : L.T("Bunlar ModKit dışından (önceden) kurulmuş. 'ModKit'e Aktar' ile tek tıkla yönetilebilir hale getirebilirsin.");
-                BtnImportAllExternal.Visibility = found.Any(m => !m.IsManagedElsewhere) ? Visibility.Visible : Visibility.Collapsed;
+                TxtExternalModsTitle.Text = L.F("Oyun Klasöründe Bulunan Mevcut Modlar ({0})", found.Count);
+                TxtExternalModsHint.Text = L.T("Bunlar ModKit dışından (önceden) kurulmuş. 'ModKit'e Aktar' ile tek tıkla yönetilebilir hale getirebilirsin.");
+                BtnImportAllExternal.Visibility = found.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
             });
         });
@@ -826,7 +821,7 @@ public partial class MainWindow : Window
 
     private async void ImportExternalMod_Click(object sender, RoutedEventArgs e)
     {
-        if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not DetectedExternalMod ext || ext.IsManagedElsewhere) return;
+        if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not DetectedExternalMod ext) return;
         bool copy = _settings.ForceCopy;
         if (await RunModOp(L.F("{0} ModKit'e aktarılıyor…", ext.Name), s =>
             {
@@ -840,7 +835,7 @@ public partial class MainWindow : Window
     private async void ImportAllExternalMods_Click(object sender, RoutedEventArgs e)
     {
         if (_activeGame == null) return;
-        var mods = _externalMods.Where(m => !m.IsManagedElsewhere).ToList();
+        var mods = _externalMods.ToList();
         if (mods.Count == 0) return;
         bool copy = _settings.ForceCopy;
         if (await RunModOp(L.F("{0} mod ModKit'e aktarılıyor…", mods.Count), s =>
@@ -854,7 +849,7 @@ public partial class MainWindow : Window
 
     private async void DeleteExternalMod_Click(object sender, RoutedEventArgs e)
     {
-        if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not DetectedExternalMod ext || ext.IsManagedElsewhere) return;
+        if (_activeGame == null || sender is not Button btn || btn.CommandParameter is not DetectedExternalMod ext) return;
         if (_settings.ConfirmDestructive)
         {
             var r = MessageBox.Show(this, L.F("'{0}' ({1} dosya) oyun klasöründen kalıcı olarak silinsin mi?", ext.Name, ext.RelativeFiles.Count),

@@ -12,17 +12,6 @@ public class DetectedExternalMod
     public string LocationLabel { get; set; } = "";
     public List<string> RelativeFiles { get; set; } = [];
     public long TotalBytes { get; set; }
-
-    /// <summary>Modu kuran arac ("Vortex" gibi). Bos ise kaynak bilinmiyor (elle kurulmus).</summary>
-    public string Source { get; set; } = "";
-    /// <summary>Baska bir mod yoneticisi (Vortex) yonetiyorsa true: ModKit bunlari tasimaz/silmez.</summary>
-    public bool IsManagedElsewhere { get; set; }
-
-    public string SourceLabel => string.IsNullOrEmpty(Source) ? L.T("Elle kurulmuş") : Source;
-    public System.Windows.Visibility OwnActionsVisibility =>
-        IsManagedElsewhere ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
-    public System.Windows.Visibility ManagedNoteVisibility =>
-        IsManagedElsewhere ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
     public string FileCountLabel => L.F("{0} dosya", RelativeFiles.Count);
     public string SizeLabel => TotalBytes >= 1024 * 1024
         ? $"{TotalBytes / (1024.0 * 1024.0):0.0} MB"
@@ -67,12 +56,6 @@ public static class ExistingModScanner
         if (string.IsNullOrWhiteSpace(gameRoot) || !Directory.Exists(gameRoot)) return results;
 
         var managedSet = new HashSet<string>(state.Deployed.Keys.Select(Norm), StringComparer.OrdinalIgnoreCase);
-
-        // Vortex ile kurulan modlar: manifestten okunur, listenin basina eklenir, genel taramadan cikarilir.
-        progress?.Report((0.05, L.T("Vortex kayıtları okunuyor…")));
-        var vortex = VortexScanner.Scan(gameRoot);
-        results.AddRange(vortex.Mods);
-        managedSet.UnionWith(vortex.OwnedFiles);
         var profileProtected = new HashSet<string>(profile.Files.Select(Norm), StringComparer.OrdinalIgnoreCase);
 
         var scanRelFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -186,15 +169,12 @@ public static class ExistingModScanner
         }
 
         return results
-            .OrderByDescending(m => m.IsManagedElsewhere)
-            .ThenBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
+            .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
 
     static bool IsVanillaOrSystemFile(string fileName) =>
-        VanillaExactFiles.Contains(fileName) || VanillaChunk.IsMatch(fileName) ||
-        fileName.StartsWith("vortex.deployment", StringComparison.OrdinalIgnoreCase) ||
-        fileName.StartsWith("__vortex", StringComparison.OrdinalIgnoreCase);
+        VanillaExactFiles.Contains(fileName) || VanillaChunk.IsMatch(fileName);
 
     static IEnumerable<string> SafeEnumerateFiles(string root)
     {

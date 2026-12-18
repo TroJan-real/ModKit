@@ -1,5 +1,9 @@
 # Changelog
 
+## Yayınlanmamış
+- **Vortex taraması kaldırıldı:** Vortex ile kurulmuş modlar artık ayrıca tanınmıyor; oyun klasöründeki tüm dışarıdan kurulmuş modlar "Mevcut Modlar" listesinde aynı şekilde görünür ve ModKit'e aktarılabilir.
+- **.tar.gz modlar kuruluyor:** `.tar.gz` arşivleri açılamıyordu, düzeltildi. Arşiv kütüphanesi (SharpCompress) güncellendi, bilinen bir güvenlik açığı kapandı.
+
 ## v0.8.0 - rehber asistan Kira
 - **Rehber asistan (Kira):** ModKit ilk kez açılınca sağ alt köşede Kira belirir ve uygulamayı 10 adımda anlatır: oyun bulma, mod kurma, kurulum planı, Dağıt / Geri Al, Sağlık Raporu, işlem geçmişi ve ayarlar. Her adımda ilgili sayfayı açar, anlattığı düğmeyi parlayan bir çerçeveyle gösterir ve duruma göre yüz ifadesi değişir (11 ifade). Tur istenince geçilebilir, bir daha kendiliğinden açılmaz.
 - **Kira konuşur:** Konuşmadığı zaman gizlidir; bir şey diyeceği zaman sağ alttan yükselir, birkaç saniye sonra iner (fare üstündeyse bekler, tıklayınca hemen kapanır). Açılışta saate göre hoş geldin der (sabah, öğlen, akşam, gece, hafta sonu). Oyun sayfası açılınca bazen oyuna özel bir laf eder (Skyrim, Stardew, Cyberpunk, Elden Ring ve 20'ye yakın oyun; diğerlerinde genel). "Oyunu Başlat"a basınca "açılıyor" der, gece geç saatte uyarır. Mod kurulunca, dağıtılınca, Geri Al'dan sonra ara sıra yorum yapar; kurulum hatasında üzülür. Ara sıra (7-14 dakikada bir, pencere öndeyken) saate göre bir şey söyler. Her seferinde konuşmaz: olaya göre şans ve bekleme süresi var, aynı cümleyi arka arkaya söylemez.

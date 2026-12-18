@@ -45,7 +45,7 @@ Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla ge
 | 🩺 **Sağlık raporu** | Her oyun için ayrı sayfa: eksik mod altyapıları, modların istediği eksik gereksinimler, dosya çakışmaları ve elle kurulmuş modlar. Sorun sayısı menüde rozet olarak görünür. |
 | ⚖️ **Öncelik ve çakışma** | Aynı dosyayı değiştiren modlar listelenir. Öncelik numarası büyük olan kazanır, sırayı değiştirmek yeter. |
 | 🧰 **Mod altyapıları** | 33 altyapı, 289 oyun eşlemesi. Mono/IL2CPP ve x64/x86 otomatik seçilir. Kendi GitHub deponu kaynak olarak verebilirsin. |
-| 🔍 **Mevcut mod taraması** | Elle kurulmuş modları bulur, ModKit'e aktarır. Unreal oyunlarında aynı adlı `.pak/.utoc/.ucas` dosyalarını tek mod olarak gruplar. Vortex modlarını (`vortex.deployment.json`) salt okunur gösterir. Steam Atölyesi modlarını adı ve görseliyle listeler. |
+| 🔍 **Mevcut mod taraması** | Elle kurulmuş modları bulur, ModKit'e aktarır. Unreal oyunlarında aynı adlı `.pak/.utoc/.ucas` dosyalarını tek mod olarak gruplar. Steam Atölyesi modlarını adı ve görseliyle listeler. |
 | 🖼️ **Poster kartlı arayüz** | Koyu tema, Steam kapak görselli oyun kartları, sanallaştırılmış liste (yüzlerce oyunda bile akıcı). |
 | ▶️ **Oyunu başlat** | Steam oyunları `steam://rungameid` ile açılır, böylece BepInEx gibi yükleyiciler doğru çalışır. |
 | 💬 **Rehber Kira** | İlk açılışta uygulamayı adım adım tanıtan rehber; ara sıra kısa ipuçları verir. Ayarlar'dan kapatılabilir, tur tekrar başlatılabilir. |
@@ -182,7 +182,7 @@ GitHub Actions bu sürüm için release yoksa testleri çalıştırır, kurulum 
 - [x] Zip yapısı analizi ve akıllı yerleşim
 - [x] Steam ve disk taramasıyla otomatik oyun bulma
 - [x] Sürükle-bırak masaüstü arayüzü, 7z/RAR desteği
-- [x] Vortex ve Steam Atölyesi taraması
+- [x] Elle kurulmuş mod ve Steam Atölyesi taraması
 - [x] Otomatik mod altyapısı kurulumu
 - [x] 634 oyunun hepsine profil dosyası
 - [x] Oyun başına sağlık raporu ve gereksinim kontrolü
@@ -198,4 +198,4 @@ GitHub Actions bu sürüm için release yoksa testleri çalıştırır, kurulum 
 Tüm değişiklikler: [CHANGELOG.md](CHANGELOG.md)
 
 ## Lisans
-[MIT](LICENSE). Kod sıfırdan C# (.NET 8 WPF) ile yazılmıştır. Mimari, Vortex gibi mod yöneticilerinin genel çalışma mantığından (staging, dağıtım, öncelik) esinlenmiştir; onlardan kod alınmamıştır.
+[MIT](LICENSE). Kod sıfırdan C# (.NET 8 WPF) ile yazılmıştır. Mimari, yaygın mod yöneticilerinin genel çalışma mantığından (staging, dağıtım, öncelik) esinlenmiştir; onlardan kod alınmamıştır.

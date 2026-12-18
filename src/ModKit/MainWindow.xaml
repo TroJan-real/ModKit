@@ -279,7 +279,7 @@
                                 <StackPanel>
                                     <TextBlock Text="Hoş geldin" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentLightBrush}" />
                                     <TextBlock Text="ModKit" FontSize="30" FontWeight="Bold" Margin="0,2,0,0" />
-                                    <TextBlock Text="Oyununu seç, mevcut modları (Vortex dahil) otomatik tara ve .zip modları güvenle yönet."
+                                    <TextBlock Text="Oyununu seç, mevcut modları otomatik tara ve .zip modları güvenle yönet."
                                                Foreground="{DynamicResource TextMutedBrush}" FontSize="13" Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" />
                                 </StackPanel>
                             </Grid>
@@ -719,7 +719,7 @@
                                         <TextBlock Text="Açılış ekranı" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Kapalıyken ModKit doğrudan ana pencereyle açılır." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <CheckBox x:Name="ChkSettingShowSplash" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingShowSplash" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                                 <Border Style="{StaticResource SettingsDivider}" />
                                 <Grid Style="{StaticResource SettingsRow}">
@@ -728,7 +728,7 @@
                                         <TextBlock Text="Açılış sesi" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Uygulama açılırken kısa bir ses çalar." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <CheckBox x:Name="ChkSettingStartupSound" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingStartupSound" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                                 <Border Style="{StaticResource SettingsDivider}" />
                                 <Grid Style="{StaticResource SettingsRow}">
@@ -737,7 +737,7 @@
                                         <TextBlock Text="Açılışta oyunları tara" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Steam, GOG, Epic ve tarama klasörlerindeki yeni oyunları her açılışta arar. Kapalıyken sadece 'Diski Tara' ile taranır." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <CheckBox x:Name="ChkSettingAutoScan" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingAutoScan" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                                 <Border Style="{StaticResource SettingsDivider}" />
                                 <Grid x:Name="GuideSettingsRow" Style="{StaticResource SettingsRow}">
@@ -747,7 +747,7 @@
                                         <TextBlock Text="Kira ara sıra sağ alttan çıkıp konuşur: açılışta, oyun açınca, oyunu başlatınca ve saate göre. Konuşmadığında gizlenir." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Content="Turu başlat" Style="{StaticResource SecondaryButton}" Margin="0,0,12,0" VerticalAlignment="Center" Click="StartGuideTour_Click" />
-                                    <CheckBox x:Name="ChkSettingGuide" Grid.Column="2" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingGuide" Grid.Column="2" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -797,7 +797,7 @@
                                         <TextBlock Text="Göreceli zaman" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Tarihleri '3 gün önce' gibi gösterir; kapalıyken tam tarih yazar." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <CheckBox x:Name="ChkSettingRelativeTimes" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingRelativeTimes" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -812,7 +812,7 @@
                                         <TextBlock Text="Kurulumdan sonra otomatik dağıt" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Yeni mod eklenince oyun klasörü hemen güncellenir. Kapalıyken 'Dağıt' düğmesi görünür." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <CheckBox x:Name="ChkSettingAutoDeploy" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingAutoDeploy" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                                 <Border Style="{StaticResource SettingsDivider}" />
                                 <Grid Style="{StaticResource SettingsRow}">
@@ -821,7 +821,7 @@
                                         <TextBlock Text="Sadece kopya kullan" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Dosyalar hardlink yerine kopyalanır. Biraz daha fazla disk kullanır ama oyun dosyayı değiştirse de staging kopyası bozulmaz." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <CheckBox x:Name="ChkSettingForceCopy" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingForceCopy" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                                 <Border Style="{StaticResource SettingsDivider}" />
                                 <Grid Style="{StaticResource SettingsRow}">
@@ -830,7 +830,7 @@
                                         <TextBlock Text="Silmeden önce onay sor" Style="{StaticResource SettingsTitle}" />
                                         <TextBlock Text="Mod kaldırma ve Purge öncesi onay penceresi açılır." Style="{StaticResource SettingsHint}" />
                                     </StackPanel>
-                                    <CheckBox x:Name="ChkSettingConfirm" Grid.Column="1" Style="{StaticResource VortexToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
+                                    <CheckBox x:Name="ChkSettingConfirm" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="SettingChanged" Unchecked="SettingChanged" />
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -1066,23 +1066,15 @@
                                                         <ColumnDefinition Width="95" />
                                                         <ColumnDefinition Width="Auto" />
                                                     </Grid.ColumnDefinitions>
-                                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="260" />
-                                                        <Border Background="#2A3A63" BorderBrush="#3F5CA8" BorderThickness="1" CornerRadius="9" Padding="7,1" Margin="8,0,0,0"
-                                                                Visibility="{Binding ManagedNoteVisibility}">
-                                                            <TextBlock Text="{Binding Source}" FontSize="10" FontWeight="SemiBold" Foreground="#9DB8F5" />
-                                                        </Border>
-                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                                     <TextBlock Grid.Column="1" Text="{Binding LocationLabel}" Foreground="#949BA4" FontFamily="Consolas" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0" />
                                                     <TextBlock Grid.Column="2" Text="{Binding FileCountLabel}" Foreground="#949BA4" FontSize="11" VerticalAlignment="Center" />
-                                                    <StackPanel Grid.Column="3" Orientation="Horizontal" Visibility="{Binding OwnActionsVisibility}">
+                                                    <StackPanel Grid.Column="3" Orientation="Horizontal">
                                                         <Button Content="ModKit'e Aktar" Style="{StaticResource GreenButton}" Padding="8,4" FontSize="11" Margin="0,0,6,0"
                                                                 Click="ImportExternalMod_Click" CommandParameter="{Binding}" />
                                                         <Button Content="Sil" Style="{StaticResource SecondaryButton}" Padding="8,4" FontSize="11"
                                                                 Click="DeleteExternalMod_Click" CommandParameter="{Binding}" />
                                                     </StackPanel>
-                                                    <TextBlock Grid.Column="3" Text="Vortex yönetiyor" Foreground="#6F86C4" FontSize="11" FontStyle="Italic" VerticalAlignment="Center"
-                                                               Visibility="{Binding ManagedNoteVisibility}" />
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>

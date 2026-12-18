@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Vortex-inspired dark palette -->
+    <!-- Koyu tema renkleri -->
     <SolidColorBrush x:Key="BgRailBrush" Color="#121215" />
     <SolidColorBrush x:Key="BgSidebarBrush" Color="#18181C" />
     <SolidColorBrush x:Key="BgCanvasBrush" Color="#1F1F23" />
@@ -496,7 +496,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="VortexToggleSwitch" TargetType="CheckBox">
+    <Style x:Key="ToggleSwitch" TargetType="CheckBox">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Template">
