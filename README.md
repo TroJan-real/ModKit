@@ -56,6 +56,8 @@ Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla ge
 - .NET kurulu olması **gerekmez**.
 - Masaüstü ve Başlat menüsü kısayolu ekler, Windows'tan kaldırılabilir.
 
+**Kod imzalama:** Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Ayrıntılar: [imza politikası](CODE_SIGNING_POLICY.md) · [gizlilik](PRIVACY.md).
+
 ### Kaynaktan derleme
 Gereken: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
