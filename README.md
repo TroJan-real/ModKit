@@ -8,7 +8,7 @@ Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla ge
 [![Sürüm](https://img.shields.io/badge/sürüm-0.8.0-orange)](CHANGELOG.md)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/8.0)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](#kurulum)
-[![Oyun](https://img.shields.io/badge/desteklenen%20oyun-633-brightgreen)](src/ModKit/profiles/games/INDEX.md)
+[![Oyun](https://img.shields.io/badge/desteklenen%20oyun-634-brightgreen)](src/ModKit/profiles/games/INDEX.md)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-yellow)](LICENSE)
 
 </div>
@@ -31,21 +31,25 @@ Oyunu tanır, modu doğru yere kurar, gereken altyapıyı indirir, tek tıkla ge
 - **Oyun dosyalarına dokunmadan kurar.** Modlar önce ayrı bir alana açılır, sen "dağıt" deyince oyuna yansır. Bozulan bir şey olursa **Purge** ile oyun ilk haline döner.
 - **Zip'in içini anlar.** Gereksiz üst klasörleri atlar, eksik `Data/` gibi klasörleri tamamlar, dosyaları uzantısına göre doğru yere koyar.
 - **Gereken altyapıyı kendisi getirir.** BepInEx, REFramework, UE4SS, SMAPI gibi mod yükleyicileri eksikse tek tıkla indirip kurar.
-- **Tamamen yerel.** Hesap yok, bulut yok. Sadece kapak görselleri ve altyapı indirmeleri için internete çıkar.
+- **Tamamen yerel.** Hesap gerekmez, veri toplamaz. Sadece kapak görselleri, güncelleme kontrolü ve altyapı indirmeleri için internete çıkar ([gizlilik](PRIVACY.md)).
 
 ## Özellikler
 
 | | |
 |---|---|
-| 🎮 **Oyun tanıma** | Steam kütüphanelerini ve diskleri tarar, 633 oyunu exe ve karakteristik dosyalardan tanır. Katalogda olmayan oyunlar genel profille eklenir. |
+| 🎮 **Oyun tanıma** | Steam kütüphanelerini ve diskleri tarar, 634 oyunu exe ve karakteristik dosyalardan tanır. Katalogda olmayan oyunlar genel profille eklenir. |
 | 🧠 **Akıllı yerleşim** | Wrapper klasörü atlama (`MyMod-1.2/Data/...` → `Data/...`), eksik üst klasör (`Meshes/...` → `Data/Meshes/...`), uzantı kuralları (`.esp` → `Data`). Her karar için güven yüzdesi. |
 | 👁️ **Kurulum planı** | Kurmadan önce her dosyanın nereye gideceğini gösterir. FOMOD veya seçenekli (Option A/B) modlarda durup sorar. |
 | 📦 **Arşiv desteği** | `.zip`, `.7z`, `.rar`, `.tar`, `.gz`. Sürükle-bırak ile kurulum. |
+| 🔌 **Yükleyici paketleri** | UE4SS, ASI loader, ENB gibi proxy DLL'li paketleri oyunun exe klasörüne (`Binaries/Win64` vb.), UE4SS script modlarını `ue4ss/Mods` altına kurar; aynı arşivdeki `.pak` dosyaları `~mods`'a gider. |
+| 🩺 **Sağlık raporu** | Her oyun için ayrı sayfa: eksik mod altyapıları, modların istediği eksik gereksinimler, dosya çakışmaları ve elle kurulmuş modlar. Sorun sayısı menüde rozet olarak görünür. |
 | ⚖️ **Öncelik ve çakışma** | Aynı dosyayı değiştiren modlar listelenir. Öncelik numarası büyük olan kazanır, sırayı değiştirmek yeter. |
-| 🧰 **Mod altyapıları** | 32 altyapı, 288 oyun eşlemesi. Mono/IL2CPP ve x64/x86 otomatik seçilir. Kendi GitHub deponu kaynak olarak verebilirsin. |
-| 🔍 **Mevcut mod taraması** | Elle kurulmuş modları bulur, ModKit'e aktarır. Vortex modlarını (`vortex.deployment.json`) salt okunur gösterir. Steam Atölyesi modlarını adı ve görseliyle listeler. |
+| 🧰 **Mod altyapıları** | 33 altyapı, 289 oyun eşlemesi. Mono/IL2CPP ve x64/x86 otomatik seçilir. Kendi GitHub deponu kaynak olarak verebilirsin. |
+| 🔍 **Mevcut mod taraması** | Elle kurulmuş modları bulur, ModKit'e aktarır. Unreal oyunlarında aynı adlı `.pak/.utoc/.ucas` dosyalarını tek mod olarak gruplar. Vortex modlarını (`vortex.deployment.json`) salt okunur gösterir. Steam Atölyesi modlarını adı ve görseliyle listeler. |
 | 🖼️ **Poster kartlı arayüz** | Koyu tema, Steam kapak görselli oyun kartları, sanallaştırılmış liste (yüzlerce oyunda bile akıcı). |
 | ▶️ **Oyunu başlat** | Steam oyunları `steam://rungameid` ile açılır, böylece BepInEx gibi yükleyiciler doğru çalışır. |
+| 💬 **Rehber Kira** | İlk açılışta uygulamayı adım adım tanıtan rehber; ara sıra kısa ipuçları verir. Ayarlar'dan kapatılabilir, tur tekrar başlatılabilir. |
+| 🔄 **Otomatik güncelleme** | Yeni sürümü uygulama içinden indirip kurar; kopan indirme kaldığı yerden devam eder. |
 | 🛡️ **Güvenlik** | Zip-slip koruması, ezilen her dosyanın yedeği, yarım kalan kurulumu geri alma, yazma izni kontrolü. |
 
 ## Kurulum
@@ -138,15 +142,16 @@ dotnet run --project src\ModKit\ModKit.csproj
 src/ModKit/
 ├─ Core/             # Oyun tanıma, yerleşim analizi, staging/dağıtım, altyapılar, tarayıcılar
 ├─ profiles/
-│  ├─ games/         # Oyun başına profiller (633)
+│  ├─ games/         # Oyun başına profiller (634)
 │  └─ frameworks/    # Mod altyapıları ve oyun eşlemeleri
 ├─ Styles/           # Koyu tema
 └─ *.xaml            # Pencereler (ana pencere, açılış, kurulum planı, altyapı, profil editörü)
-tests/ModKit.Tests/     # 636 oyunluk otomatik test
+tests/ModKit.Tests/     # Tüm oyun profilleri + çekirdek testler
 tools/
 ├─ gen_batch.py         # Katalogdan profil üretir (elle düzeltilmişleri ezmez)
 └─ validate_profiles.py # Her kuralın kaynağı var mı kontrol eder
 installer/ModKit.iss    # Inno Setup betiği
+.github/workflows/      # Otomatik derleme ve release
 ```
 
 Profil denetimi:
@@ -165,6 +170,13 @@ Her oyun profili için sahte bir Steam oyun klasörü kurar ve şunları dener: 
 
 Sahte klasörler ModKit'in kendi adımlarını doğrular; oyunun modu gerçekten yükleyip yüklemediğini sadece gerçek oyunda görebilirsin.
 
+### Sürüm çıkarma
+1. Sürümü 4 yerde artır: `src/ModKit/ModKit.csproj`, `installer/ModKit.iss`, `build-installer.bat`, `README.md`.
+2. `CHANGELOG.md` başına `## vX.Y.Z - başlık` girdisi yaz.
+3. `main`'e pushla.
+
+GitHub Actions bu sürüm için release yoksa testleri çalıştırır, kurulum dosyasını derler ve release'i exe'siyle yayınlar (notlar CHANGELOG'dan). Testlerden biri kalırsa release çıkmaz. Sürüm değişmeyen push'larda bir şey yapmaz.
+
 ## Yol haritası
 - [x] Staging, dağıtım/purge, öncelik ve çakışma yönetimi
 - [x] Zip yapısı analizi ve akıllı yerleşim
@@ -172,7 +184,12 @@ Sahte klasörler ModKit'in kendi adımlarını doğrular; oyunun modu gerçekten
 - [x] Sürükle-bırak masaüstü arayüzü, 7z/RAR desteği
 - [x] Vortex ve Steam Atölyesi taraması
 - [x] Otomatik mod altyapısı kurulumu
-- [x] 633 oyunun hepsine profil dosyası
+- [x] 634 oyunun hepsine profil dosyası
+- [x] Oyun başına sağlık raporu ve gereksinim kontrolü
+- [x] Mod yükleyici paketlerini (UE4SS, proxy DLL) exe klasörüne kurma
+- [x] Uygulama içi güncelleme ve otomatik release
+- [x] İlk açılış rehberi (Kira)
+- [ ] Kod imzalama (SignPath başvurusu yapıldı)
 - [ ] `catalog` seviyesindeki profilleri kaynaklarla doldurmak
 - [ ] Seçenekli modlarda klasör seçimi ve tam FOMOD desteği
 - [ ] Dışarıdan değiştirilen dosyaları algılama (içe aktar / geri al)
