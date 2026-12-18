@@ -1,0 +1,72 @@
+# ModKit derleme: v* etiketi atilinca derler, test eder, kurulum dosyasini TASLAK release'e koyar
+# (taslagi GitHub'da gozden gecirip "Publish release" ile yayinlarsin; yayinlanmadan uygulamalara guncelleme gitmez).
+# Elle calistirma (Actions > Derle ve yayinla > Run workflow): sadece derler, exe'yi indirilebilir dosya olarak birakir.
+name: Derle ve yayinla
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Surum kontrolu
+        id: ver
+        shell: pwsh
+        run: |
+          $v = ([xml](Get-Content src/ModKit/ModKit.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          $iss = (Select-String installer/ModKit.iss -Pattern '#define MyAppVersion "(.+)"').Matches[0].Groups[1].Value
+          if ($v -ne $iss) { throw "Surum uyusmuyor: csproj $v, ModKit.iss $iss" }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw "Etiket $env:GITHUB_REF_NAME ama csproj surumu $v" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Testler
+        shell: pwsh
+        run: |
+          dotnet run --project tests/ModKit.Tests -c Release
+          $bad = Select-String tests/out/report.md -Pattern '^- HATA'
+          if ($bad) { $bad | ForEach-Object { $_.Line }; throw "Testlerde hata var" }
+          (Get-Content tests/out/report.md)[2]
+
+      - name: Derle
+        run: dotnet publish src/ModKit/ModKit.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
+
+      - name: Kurulum dosyasi
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer/ModKit.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup hatasi" }
+          Get-Item dist/ModKit-Setup-*.exe | ForEach-Object { "$($_.Name): $([math]::Round($_.Length/1MB,1)) MB" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModKit-Setup-${{ steps.ver.outputs.version }}
+          path: dist/ModKit-Setup-*.exe
+
+      - name: Taslak release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          $log = Get-Content CHANGELOG.md -Raw -Encoding utf8
+          $m = [regex]::Match($log, "(?ms)^## v$([regex]::Escape($v)) - (.*?)\r?\n(.*?)(?=^## )")
+          $title = if ($m.Success) { "ModKit $v — $($m.Groups[1].Value.Trim())" } else { "ModKit $v" }
+          $notes = if ($m.Success) { $m.Groups[2].Value.Trim() } else { "" }
+          $notes += "`n`n**Kurulum:** ``ModKit-Setup-$v.exe`` dosyasını indirip çalıştır; eski sürüm otomatik kaldırılır, modlar ve ayarlar korunur."
+          Set-Content notes.md $notes -Encoding utf8
+          gh release create "v$v" "dist/ModKit-Setup-$v.exe" --draft --title $title --notes-file notes.md
