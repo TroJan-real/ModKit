@@ -680,7 +680,6 @@ List<string> DependencyTests(string work)
         var esp = Path.Combine(work, "test.esp");
         using (var bw = new BinaryWriter(File.Create(esp)))
         {
-            void Sub(string type, byte[] data) { bw.Write(Encoding.ASCII.GetBytes(type)); bw.Write((ushort)data.Length); bw.Write(data); }
             var body = new MemoryStream();
             using (var b2 = new BinaryWriter(body, Encoding.ASCII, leaveOpen: true))
             {

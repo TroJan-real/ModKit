@@ -21,7 +21,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Surum kontrolu
         id: ver
@@ -38,7 +38,7 @@ jobs:
           else { "v$v icin release yok: derlenip yayinlanacak."; "skip=false" >> $env:GITHUB_OUTPUT }
           $global:LASTEXITCODE = 0
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         if: steps.ver.outputs.skip != 'true'
         with:
           dotnet-version: 8.0.x
@@ -81,7 +81,7 @@ jobs:
           gh release create "v$v" "dist/ModKit-Setup-$v.exe" --target $env:GITHUB_SHA --title $title --notes-file notes.md --latest
 
       # Elle calistirmada release yok; exe Actions sayfasindan indirilebilir
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: steps.ver.outputs.skip != 'true' && github.event_name != 'push'
         with:
           name: ModKit-Setup-${{ steps.ver.outputs.version }}
